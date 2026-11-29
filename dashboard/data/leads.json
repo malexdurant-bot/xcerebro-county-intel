@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27T17:13:16Z",
+  "generated_at": "2026-11-29T17:08:15Z",
   "build_label": "PARTIAL_BUILD",
   "mode": "incremental",
   "county": "Richland",
@@ -7,8 +7,8 @@
   "semantic_verdict": "DEPLOY_OK",
   "lead_total": 2899,
   "enrichment_breakdown": {
-    "ENRICHED": 2572,
-    "UNENRICHED": 327
+    "ENRICHED": 2558,
+    "UNENRICHED": 341
   },
   "pattern_counts": {
     "estate": 469,
@@ -18,12 +18,12 @@
     "tax": 2265
   },
   "attribute_counts": {
-    "absentee": 1519,
-    "entity_owned": 511,
-    "free_and_clear": 427,
-    "high_equity": 1042,
-    "long_term_owned": 838,
-    "out_of_state": 221,
+    "absentee": 1509,
+    "entity_owned": 510,
+    "free_and_clear": 425,
+    "high_equity": 1035,
+    "long_term_owned": 834,
+    "out_of_state": 219,
     "senior_owner": 60,
     "vacant": 10
   },
@@ -36,8 +36,8 @@
     "Archive": 18,
     "Hot": 1,
     "Low": 82,
-    "Strong": 602,
-    "Workable": 2196
+    "Strong": 600,
+    "Workable": 2198
   },
   "deal_path_distribution": {
     "messy_title": 78,
@@ -2213,16 +2213,16 @@
     },
     {
       "lead_id": "lead_parcel_R01500-01-02",
-      "scored_lead_id": "scored_3d0ef9487b996993",
+      "scored_lead_id": "scored_3076a95fcc9db135",
       "primary_parcel_id": "R01500-01-02",
-      "display_address": "121 HOLLY BICKLEY RD, CHAPIN, SC",
-      "display_address_street": "121 HOLLY BICKLEY RD",
-      "display_address_city": "CHAPIN",
-      "display_address_state": "SC",
-      "display_address_zip": "29036",
+      "display_address": "",
+      "display_address_street": null,
+      "display_address_city": null,
+      "display_address_state": null,
+      "display_address_zip": null,
       "display_owner": "SPRINGER KATERINE TUCKER JTW",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 63,
+      "display_score": 55,
       "display_tier": "Workable",
       "display_patterns": [
         "tax"
@@ -2236,10 +2236,7 @@
       "display_doc_types": [
         "tax_foreclosure_notice"
       ],
-      "display_attributes": [
-        "absentee",
-        "high_equity"
-      ],
+      "display_attributes": [],
       "display_deal_paths": [
         "wholesale"
       ],
@@ -2252,17 +2249,17 @@
       ],
       "display_title_complexity_tier": "None",
       "display_lead_status": "APPROVED_FOR_DASHBOARD",
-      "display_assessed_value": 222600.0,
-      "display_last_sale_price": 5.0,
-      "display_last_sale_date": "2024-03-08",
+      "display_assessed_value": null,
+      "display_last_sale_price": null,
+      "display_last_sale_date": null,
       "display_year_built": null,
-      "display_is_absentee_owner": true,
-      "display_is_out_of_state_owner": false,
-      "display_owner_mailing_address": "248 HOLLINGSWORTH LN",
-      "display_owner_mailing_city": "LEXINGTON",
-      "display_owner_mailing_state": "SC",
-      "display_owner_mailing_zip": "290727135",
-      "display_owner_mailing": "248 HOLLINGSWORTH LN, LEXINGTON, SC 29072-7135",
+      "display_is_absentee_owner": null,
+      "display_is_out_of_state_owner": null,
+      "display_owner_mailing_address": null,
+      "display_owner_mailing_city": null,
+      "display_owner_mailing_state": null,
+      "display_owner_mailing_zip": null,
+      "display_owner_mailing": "",
       "display_years_tax_delinquent": null,
       "display_match_confidence": 0,
       "stack_depth": 1,
@@ -2270,16 +2267,12 @@
         {
           "factor": "base_TAX_FORECLOSURE_NOTICE",
           "delta": 55
-        },
-        {
-          "factor": "attribute_bonus",
-          "delta": 8
         }
       ],
       "evidence_ids": [],
       "primary_event_date": null,
       "review_flags": [],
-      "enrichment_status": "ENRICHED",
+      "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
         "https://richlandmaps.com/apps/delinquent/"
       ],
@@ -3029,7 +3022,7 @@
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-910/"
       ],
-      "display_recency_bucket": "Active"
+      "display_recency_bucket": "Aged"
     },
     {
       "lead_id": "lead_parcel_R01900-01-35",
@@ -8665,16 +8658,16 @@
     },
     {
       "lead_id": "lead_parcel_R04912-02-02",
-      "scored_lead_id": "scored_ccf660b40dfaaa77",
+      "scored_lead_id": "scored_0965166e5ea6a289",
       "primary_parcel_id": "R04912-02-02",
-      "display_address": "24 WOODSPRING CT, COLUMBIA, SC",
-      "display_address_street": "24 WOODSPRING CT",
-      "display_address_city": "COLUMBIA",
-      "display_address_state": "SC",
-      "display_address_zip": "29212",
+      "display_address": "",
+      "display_address_street": null,
+      "display_address_city": null,
+      "display_address_state": null,
+      "display_address_zip": null,
       "display_owner": "BRACKETT DERRICK",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 60,
+      "display_score": 55,
       "display_tier": "Workable",
       "display_patterns": [
         "tax"
@@ -8688,9 +8681,7 @@
       "display_doc_types": [
         "tax_foreclosure_notice"
       ],
-      "display_attributes": [
-        "high_equity"
-      ],
+      "display_attributes": [],
       "display_deal_paths": [
         "wholesale"
       ],
@@ -8703,17 +8694,17 @@
       ],
       "display_title_complexity_tier": "None",
       "display_lead_status": "APPROVED_FOR_DASHBOARD",
-      "display_assessed_value": 170000.0,
-      "display_last_sale_price": 5.0,
-      "display_last_sale_date": "2023-12-01",
-      "display_year_built": 1979,
-      "display_is_absentee_owner": false,
-      "display_is_out_of_state_owner": false,
-      "display_owner_mailing_address": "24 WOODSPRING CT",
-      "display_owner_mailing_city": "COLUMBIA",
-      "display_owner_mailing_state": "SC",
-      "display_owner_mailing_zip": "292122320",
-      "display_owner_mailing": "24 WOODSPRING CT, COLUMBIA, SC 29212-2320",
+      "display_assessed_value": null,
+      "display_last_sale_price": null,
+      "display_last_sale_date": null,
+      "display_year_built": null,
+      "display_is_absentee_owner": null,
+      "display_is_out_of_state_owner": null,
+      "display_owner_mailing_address": null,
+      "display_owner_mailing_city": null,
+      "display_owner_mailing_state": null,
+      "display_owner_mailing_zip": null,
+      "display_owner_mailing": "",
       "display_years_tax_delinquent": null,
       "display_match_confidence": 0,
       "stack_depth": 1,
@@ -8721,16 +8712,12 @@
         {
           "factor": "base_TAX_FORECLOSURE_NOTICE",
           "delta": 55
-        },
-        {
-          "factor": "attribute_bonus",
-          "delta": 5
         }
       ],
       "evidence_ids": [],
       "primary_event_date": null,
       "review_flags": [],
-      "enrichment_status": "ENRICHED",
+      "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
         "https://richlandmaps.com/apps/delinquent/"
       ],
@@ -15036,16 +15023,16 @@
     },
     {
       "lead_id": "lead_parcel_R06108-04-88",
-      "scored_lead_id": "scored_f78f14789ae7dbfe",
+      "scored_lead_id": "scored_07bf88de1827a0bb",
       "primary_parcel_id": "R06108-04-88",
-      "display_address": "1001 PINEY WOODS RD, COLUMBIA, SC",
-      "display_address_street": "1001 PINEY WOODS RD",
-      "display_address_city": "COLUMBIA",
-      "display_address_state": "SC",
-      "display_address_zip": "29210",
+      "display_address": "",
+      "display_address_street": null,
+      "display_address_city": null,
+      "display_address_state": null,
+      "display_address_zip": null,
       "display_owner": "HIGH RISE PROPERTIES LLC",
       "display_owner_type": "ENTITY",
-      "display_score": 60,
+      "display_score": 55,
       "display_tier": "Workable",
       "display_patterns": [
         "tax"
@@ -15059,10 +15046,7 @@
       "display_doc_types": [
         "tax_foreclosure_notice"
       ],
-      "display_attributes": [
-        "absentee",
-        "entity_owned"
-      ],
+      "display_attributes": [],
       "display_deal_paths": [
         "wholesale"
       ],
@@ -15075,17 +15059,17 @@
       ],
       "display_title_complexity_tier": "None",
       "display_lead_status": "APPROVED_FOR_DASHBOARD",
-      "display_assessed_value": 220000.0,
-      "display_last_sale_price": 220000.0,
-      "display_last_sale_date": "2024-10-25",
-      "display_year_built": 1975,
-      "display_is_absentee_owner": true,
-      "display_is_out_of_state_owner": false,
-      "display_owner_mailing_address": "836 BRONCO LN",
-      "display_owner_mailing_city": "LEXINGTON",
-      "display_owner_mailing_state": "SC",
-      "display_owner_mailing_zip": "290722383",
-      "display_owner_mailing": "836 BRONCO LN, LEXINGTON, SC 29072-2383",
+      "display_assessed_value": null,
+      "display_last_sale_price": null,
+      "display_last_sale_date": null,
+      "display_year_built": null,
+      "display_is_absentee_owner": null,
+      "display_is_out_of_state_owner": null,
+      "display_owner_mailing_address": null,
+      "display_owner_mailing_city": null,
+      "display_owner_mailing_state": null,
+      "display_owner_mailing_zip": null,
+      "display_owner_mailing": "",
       "display_years_tax_delinquent": null,
       "display_match_confidence": 0,
       "stack_depth": 1,
@@ -15093,16 +15077,12 @@
         {
           "factor": "base_TAX_FORECLOSURE_NOTICE",
           "delta": 55
-        },
-        {
-          "factor": "attribute_bonus",
-          "delta": 5
         }
       ],
       "evidence_ids": [],
       "primary_event_date": null,
       "review_flags": [],
-      "enrichment_status": "ENRICHED",
+      "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
         "https://richlandmaps.com/apps/delinquent/"
       ],
@@ -20553,16 +20533,16 @@
     },
     {
       "lead_id": "lead_parcel_R07413-03-04",
-      "scored_lead_id": "scored_d3ad21f4c13ef14a",
+      "scored_lead_id": "scored_dca55306b7e9e26a",
       "primary_parcel_id": "R07413-03-04",
-      "display_address": "4408 WILLIAMSBURG DR, COLUMBIA, SC",
-      "display_address_street": "4408 WILLIAMSBURG DR",
-      "display_address_city": "COLUMBIA",
-      "display_address_state": "SC",
-      "display_address_zip": "29203",
+      "display_address": "",
+      "display_address_street": null,
+      "display_address_city": null,
+      "display_address_state": null,
+      "display_address_zip": null,
       "display_owner": "FOULKS RHONDA LENOR",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 61,
+      "display_score": 55,
       "display_tier": "Workable",
       "display_patterns": [
         "tax"
@@ -20576,10 +20556,7 @@
       "display_doc_types": [
         "tax_foreclosure_notice"
       ],
-      "display_attributes": [
-        "absentee",
-        "long_term_owned"
-      ],
+      "display_attributes": [],
       "display_deal_paths": [
         "wholesale"
       ],
@@ -20592,17 +20569,17 @@
       ],
       "display_title_complexity_tier": "None",
       "display_lead_status": "APPROVED_FOR_DASHBOARD",
-      "display_assessed_value": 800.0,
-      "display_last_sale_price": 406.0,
-      "display_last_sale_date": "2000-12-07",
+      "display_assessed_value": null,
+      "display_last_sale_price": null,
+      "display_last_sale_date": null,
       "display_year_built": null,
-      "display_is_absentee_owner": true,
-      "display_is_out_of_state_owner": false,
-      "display_owner_mailing_address": "4233 MELBOURNE DR",
-      "display_owner_mailing_city": "COLUMBIA",
-      "display_owner_mailing_state": "SC",
-      "display_owner_mailing_zip": "292035423",
-      "display_owner_mailing": "4233 MELBOURNE DR, COLUMBIA, SC 29203-5423",
+      "display_is_absentee_owner": null,
+      "display_is_out_of_state_owner": null,
+      "display_owner_mailing_address": null,
+      "display_owner_mailing_city": null,
+      "display_owner_mailing_state": null,
+      "display_owner_mailing_zip": null,
+      "display_owner_mailing": "",
       "display_years_tax_delinquent": null,
       "display_match_confidence": 0,
       "stack_depth": 1,
@@ -20610,16 +20587,12 @@
         {
           "factor": "base_TAX_FORECLOSURE_NOTICE",
           "delta": 55
-        },
-        {
-          "factor": "attribute_bonus",
-          "delta": 6
         }
       ],
       "evidence_ids": [],
       "primary_event_date": null,
       "review_flags": [],
-      "enrichment_status": "ENRICHED",
+      "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
         "https://richlandmaps.com/apps/delinquent/"
       ],
@@ -42233,16 +42206,16 @@
     },
     {
       "lead_id": "lead_parcel_R09608-04-12",
-      "scored_lead_id": "scored_fb9889d4d3a23e3f",
+      "scored_lead_id": "scored_7a0d637e976b60b7",
       "primary_parcel_id": "R09608-04-12",
-      "display_address": "220 DUBARD BOYLE RD, COLUMBIA, SC",
-      "display_address_street": "220 DUBARD BOYLE RD",
-      "display_address_city": "COLUMBIA",
-      "display_address_state": "SC",
-      "display_address_zip": "29203",
+      "display_address": "",
+      "display_address_street": null,
+      "display_address_city": null,
+      "display_address_state": null,
+      "display_address_zip": null,
       "display_owner": "BOYLES ROY RUSSELL",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 60,
+      "display_score": 55,
       "display_tier": "Workable",
       "display_patterns": [
         "tax"
@@ -42256,10 +42229,7 @@
       "display_doc_types": [
         "tax_foreclosure_notice"
       ],
-      "display_attributes": [
-        "absentee",
-        "out_of_state"
-      ],
+      "display_attributes": [],
       "display_deal_paths": [
         "wholesale"
       ],
@@ -42272,17 +42242,17 @@
       ],
       "display_title_complexity_tier": "None",
       "display_lead_status": "APPROVED_FOR_DASHBOARD",
-      "display_assessed_value": 2900.0,
+      "display_assessed_value": null,
       "display_last_sale_price": null,
       "display_last_sale_date": null,
       "display_year_built": null,
-      "display_is_absentee_owner": true,
-      "display_is_out_of_state_owner": true,
-      "display_owner_mailing_address": "25799 LATHRUP ST",
-      "display_owner_mailing_city": "SOUTHFIELD",
-      "display_owner_mailing_state": "MI",
-      "display_owner_mailing_zip": "480750000",
-      "display_owner_mailing": "25799 LATHRUP ST, SOUTHFIELD, MI 48075-0000",
+      "display_is_absentee_owner": null,
+      "display_is_out_of_state_owner": null,
+      "display_owner_mailing_address": null,
+      "display_owner_mailing_city": null,
+      "display_owner_mailing_state": null,
+      "display_owner_mailing_zip": null,
+      "display_owner_mailing": "",
       "display_years_tax_delinquent": null,
       "display_match_confidence": 0,
       "stack_depth": 1,
@@ -42290,16 +42260,12 @@
         {
           "factor": "base_TAX_FORECLOSURE_NOTICE",
           "delta": 55
-        },
-        {
-          "factor": "attribute_bonus",
-          "delta": 5
         }
       ],
       "evidence_ids": [],
       "primary_event_date": null,
       "review_flags": [],
-      "enrichment_status": "ENRICHED",
+      "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
         "https://richlandmaps.com/apps/delinquent/"
       ],
@@ -48876,16 +48842,16 @@
     },
     {
       "lead_id": "lead_parcel_R11286-01-45",
-      "scored_lead_id": "scored_ba998d80f329a4fb",
+      "scored_lead_id": "scored_0dfe1f3c230c149a",
       "primary_parcel_id": "R11286-01-45",
-      "display_address": "1100 KEY RD N LOT, COLUMBIA, SC",
-      "display_address_street": "1100 KEY RD N LOT",
-      "display_address_city": "COLUMBIA",
-      "display_address_state": "SC",
-      "display_address_zip": "29201",
+      "display_address": "",
+      "display_address_street": null,
+      "display_address_city": null,
+      "display_address_state": null,
+      "display_address_zip": null,
       "display_owner": "STEWART TIMOTHY L &",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 63,
+      "display_score": 55,
       "display_tier": "Workable",
       "display_patterns": [
         "tax"
@@ -48899,11 +48865,7 @@
       "display_doc_types": [
         "tax_foreclosure_notice"
       ],
-      "display_attributes": [
-        "absentee",
-        "long_term_owned",
-        "out_of_state"
-      ],
+      "display_attributes": [],
       "display_deal_paths": [
         "wholesale"
       ],
@@ -48916,17 +48878,17 @@
       ],
       "display_title_complexity_tier": "None",
       "display_lead_status": "APPROVED_FOR_DASHBOARD",
-      "display_assessed_value": 5500.0,
-      "display_last_sale_price": 8000.0,
-      "display_last_sale_date": "2004-12-16",
+      "display_assessed_value": null,
+      "display_last_sale_price": null,
+      "display_last_sale_date": null,
       "display_year_built": null,
-      "display_is_absentee_owner": true,
-      "display_is_out_of_state_owner": true,
-      "display_owner_mailing_address": "424 OLDE CHARTER CIR",
-      "display_owner_mailing_city": "JEFFERSON",
-      "display_owner_mailing_state": "NC",
-      "display_owner_mailing_zip": "286409413",
-      "display_owner_mailing": "424 OLDE CHARTER CIR, JEFFERSON, NC 28640-9413",
+      "display_is_absentee_owner": null,
+      "display_is_out_of_state_owner": null,
+      "display_owner_mailing_address": null,
+      "display_owner_mailing_city": null,
+      "display_owner_mailing_state": null,
+      "display_owner_mailing_zip": null,
+      "display_owner_mailing": "",
       "display_years_tax_delinquent": null,
       "display_match_confidence": 0,
       "stack_depth": 1,
@@ -48934,16 +48896,12 @@
         {
           "factor": "base_TAX_FORECLOSURE_NOTICE",
           "delta": 55
-        },
-        {
-          "factor": "attribute_bonus",
-          "delta": 8
         }
       ],
       "evidence_ids": [],
       "primary_event_date": null,
       "review_flags": [],
-      "enrichment_status": "ENRICHED",
+      "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
         "https://richlandmaps.com/apps/delinquent/"
       ],
@@ -57244,16 +57202,16 @@
     },
     {
       "lead_id": "lead_parcel_R11508-08-05",
-      "scored_lead_id": "scored_c7eda02698ac8ced",
+      "scored_lead_id": "scored_1c3efdc694b286ac",
       "primary_parcel_id": "R11508-08-05",
-      "display_address": "3522 BEAUMONT AVE, COLUMBIA, SC",
-      "display_address_street": "3522 BEAUMONT AVE",
-      "display_address_city": "COLUMBIA",
-      "display_address_state": "SC",
-      "display_address_zip": "29203",
+      "display_address": "",
+      "display_address_street": null,
+      "display_address_city": null,
+      "display_address_state": null,
+      "display_address_zip": null,
       "display_owner": "KHA REE BERNARD LATRE GOLDEN",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 63,
+      "display_score": 55,
       "display_tier": "Workable",
       "display_patterns": [
         "tax"
@@ -57267,10 +57225,7 @@
       "display_doc_types": [
         "tax_foreclosure_notice"
       ],
-      "display_attributes": [
-        "absentee",
-        "high_equity"
-      ],
+      "display_attributes": [],
       "display_deal_paths": [
         "wholesale"
       ],
@@ -57283,17 +57238,17 @@
       ],
       "display_title_complexity_tier": "None",
       "display_lead_status": "APPROVED_FOR_DASHBOARD",
-      "display_assessed_value": 26400.0,
-      "display_last_sale_price": 10.0,
-      "display_last_sale_date": "2020-02-14",
-      "display_year_built": 1940,
-      "display_is_absentee_owner": true,
-      "display_is_out_of_state_owner": false,
-      "display_owner_mailing_address": "2112 ACADEMY ST",
-      "display_owner_mailing_city": "COLUMBIA",
-      "display_owner_mailing_state": "SC",
-      "display_owner_mailing_zip": "292036919",
-      "display_owner_mailing": "2112 ACADEMY ST, COLUMBIA, SC 29203-6919",
+      "display_assessed_value": null,
+      "display_last_sale_price": null,
+      "display_last_sale_date": null,
+      "display_year_built": null,
+      "display_is_absentee_owner": null,
+      "display_is_out_of_state_owner": null,
+      "display_owner_mailing_address": null,
+      "display_owner_mailing_city": null,
+      "display_owner_mailing_state": null,
+      "display_owner_mailing_zip": null,
+      "display_owner_mailing": "",
       "display_years_tax_delinquent": null,
       "display_match_confidence": 0,
       "stack_depth": 1,
@@ -57301,16 +57256,12 @@
         {
           "factor": "base_TAX_FORECLOSURE_NOTICE",
           "delta": 55
-        },
-        {
-          "factor": "attribute_bonus",
-          "delta": 8
         }
       ],
       "evidence_ids": [],
       "primary_event_date": null,
       "review_flags": [],
-      "enrichment_status": "ENRICHED",
+      "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
         "https://richlandmaps.com/apps/delinquent/"
       ],
@@ -63705,17 +63656,17 @@
     },
     {
       "lead_id": "lead_parcel_R11608-14-01",
-      "scored_lead_id": "scored_badf40460840477b",
+      "scored_lead_id": "scored_aececd7ed4929062",
       "primary_parcel_id": "R11608-14-01",
-      "display_address": "5022 MIDDLETON ST, COLUMBIA, SC",
-      "display_address_street": "5022 MIDDLETON ST",
-      "display_address_city": "COLUMBIA",
-      "display_address_state": "SC",
-      "display_address_zip": "29203",
+      "display_address": "",
+      "display_address_street": null,
+      "display_address_city": null,
+      "display_address_state": null,
+      "display_address_zip": null,
       "display_owner": "STINSON NECOLE M",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 67,
-      "display_tier": "Strong",
+      "display_score": 55,
+      "display_tier": "Workable",
       "display_patterns": [
         "tax"
       ],
@@ -63728,12 +63679,7 @@
       "display_doc_types": [
         "tax_foreclosure_notice"
       ],
-      "display_attributes": [
-        "absentee",
-        "free_and_clear",
-        "high_equity",
-        "long_term_owned"
-      ],
+      "display_attributes": [],
       "display_deal_paths": [
         "wholesale"
       ],
@@ -63746,17 +63692,17 @@
       ],
       "display_title_complexity_tier": "None",
       "display_lead_status": "APPROVED_FOR_DASHBOARD",
-      "display_assessed_value": 53000.0,
-      "display_last_sale_price": 1.0,
-      "display_last_sale_date": "2007-08-30",
-      "display_year_built": 1930,
-      "display_is_absentee_owner": true,
-      "display_is_out_of_state_owner": false,
-      "display_owner_mailing_address": "532 HILLCREST AVE",
-      "display_owner_mailing_city": "COLUMBIA",
-      "display_owner_mailing_state": "SC",
-      "display_owner_mailing_zip": "292035656",
-      "display_owner_mailing": "532 HILLCREST AVE, COLUMBIA, SC 29203-5656",
+      "display_assessed_value": null,
+      "display_last_sale_price": null,
+      "display_last_sale_date": null,
+      "display_year_built": null,
+      "display_is_absentee_owner": null,
+      "display_is_out_of_state_owner": null,
+      "display_owner_mailing_address": null,
+      "display_owner_mailing_city": null,
+      "display_owner_mailing_state": null,
+      "display_owner_mailing_zip": null,
+      "display_owner_mailing": "",
       "display_years_tax_delinquent": null,
       "display_match_confidence": 0,
       "stack_depth": 1,
@@ -63764,16 +63710,12 @@
         {
           "factor": "base_TAX_FORECLOSURE_NOTICE",
           "delta": 55
-        },
-        {
-          "factor": "attribute_bonus",
-          "delta": 12
         }
       ],
       "evidence_ids": [],
       "primary_event_date": null,
       "review_flags": [],
-      "enrichment_status": "ENRICHED",
+      "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
         "https://richlandmaps.com/apps/delinquent/"
       ],
@@ -69783,17 +69725,17 @@
     },
     {
       "lead_id": "lead_parcel_R11714-01-31",
-      "scored_lead_id": "scored_869cd6d24b3474ef",
+      "scored_lead_id": "scored_1a254f511fd94542",
       "primary_parcel_id": "R11714-01-31",
-      "display_address": "5851 AMES RD, COLUMBIA, SC",
-      "display_address_street": "5851 AMES RD",
-      "display_address_city": "COLUMBIA",
-      "display_address_state": "SC",
-      "display_address_zip": "29203",
+      "display_address": "",
+      "display_address_street": null,
+      "display_address_city": null,
+      "display_address_state": null,
+      "display_address_zip": null,
       "display_owner": "FISHER JERRY",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 67,
-      "display_tier": "Strong",
+      "display_score": 55,
+      "display_tier": "Workable",
       "display_patterns": [
         "tax"
       ],
@@ -69806,12 +69748,7 @@
       "display_doc_types": [
         "tax_foreclosure_notice"
       ],
-      "display_attributes": [
-        "absentee",
-        "free_and_clear",
-        "high_equity",
-        "long_term_owned"
-      ],
+      "display_attributes": [],
       "display_deal_paths": [
         "wholesale"
       ],
@@ -69824,17 +69761,17 @@
       ],
       "display_title_complexity_tier": "None",
       "display_lead_status": "APPROVED_FOR_DASHBOARD",
-      "display_assessed_value": 90800.0,
-      "display_last_sale_price": 5500.0,
-      "display_last_sale_date": "2005-01-05",
-      "display_year_built": 1988,
-      "display_is_absentee_owner": true,
-      "display_is_out_of_state_owner": false,
-      "display_owner_mailing_address": "752 FOUNTAIN LAKE RD",
-      "display_owner_mailing_city": "COLUMBIA",
-      "display_owner_mailing_state": "SC",
-      "display_owner_mailing_zip": "292095712",
-      "display_owner_mailing": "752 FOUNTAIN LAKE RD, COLUMBIA, SC 29209-5712",
+      "display_assessed_value": null,
+      "display_last_sale_price": null,
+      "display_last_sale_date": null,
+      "display_year_built": null,
+      "display_is_absentee_owner": null,
+      "display_is_out_of_state_owner": null,
+      "display_owner_mailing_address": null,
+      "display_owner_mailing_city": null,
+      "display_owner_mailing_state": null,
+      "display_owner_mailing_zip": null,
+      "display_owner_mailing": "",
       "display_years_tax_delinquent": null,
       "display_match_confidence": 0,
       "stack_depth": 1,
@@ -69842,16 +69779,12 @@
         {
           "factor": "base_TAX_FORECLOSURE_NOTICE",
           "delta": 55
-        },
-        {
-          "factor": "attribute_bonus",
-          "delta": 12
         }
       ],
       "evidence_ids": [],
       "primary_event_date": null,
       "review_flags": [],
-      "enrichment_status": "ENRICHED",
+      "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
         "https://richlandmaps.com/apps/delinquent/"
       ],
@@ -76063,16 +75996,16 @@
     },
     {
       "lead_id": "lead_parcel_R12003-01-05",
-      "scored_lead_id": "scored_ff9d2cbe2fca14f8",
+      "scored_lead_id": "scored_cd1a7a5a69b5ee97",
       "primary_parcel_id": "R12003-01-05",
-      "display_address": "7525 FAIRFIELD RD, COLUMBIA, SC",
-      "display_address_street": "7525 FAIRFIELD RD",
-      "display_address_city": "COLUMBIA",
-      "display_address_state": "SC",
-      "display_address_zip": "29203",
+      "display_address": "",
+      "display_address_street": null,
+      "display_address_city": null,
+      "display_address_state": null,
+      "display_address_zip": null,
       "display_owner": "KHAN NOOR",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 63,
+      "display_score": 55,
       "display_tier": "Workable",
       "display_patterns": [
         "tax"
@@ -76086,10 +76019,7 @@
       "display_doc_types": [
         "tax_foreclosure_notice"
       ],
-      "display_attributes": [
-        "absentee",
-        "high_equity"
-      ],
+      "display_attributes": [],
       "display_deal_paths": [
         "wholesale"
       ],
@@ -76102,17 +76032,17 @@
       ],
       "display_title_complexity_tier": "None",
       "display_lead_status": "APPROVED_FOR_DASHBOARD",
-      "display_assessed_value": 49400.0,
-      "display_last_sale_price": 750.0,
-      "display_last_sale_date": "2018-05-02",
-      "display_year_built": 1989,
-      "display_is_absentee_owner": true,
-      "display_is_out_of_state_owner": false,
-      "display_owner_mailing_address": "724 LOCKNER RD",
-      "display_owner_mailing_city": "COLUMBIA",
-      "display_owner_mailing_state": "SC",
-      "display_owner_mailing_zip": "292123245",
-      "display_owner_mailing": "724 LOCKNER RD, COLUMBIA, SC 29212-3245",
+      "display_assessed_value": null,
+      "display_last_sale_price": null,
+      "display_last_sale_date": null,
+      "display_year_built": null,
+      "display_is_absentee_owner": null,
+      "display_is_out_of_state_owner": null,
+      "display_owner_mailing_address": null,
+      "display_owner_mailing_city": null,
+      "display_owner_mailing_state": null,
+      "display_owner_mailing_zip": null,
+      "display_owner_mailing": "",
       "display_years_tax_delinquent": null,
       "display_match_confidence": 0,
       "stack_depth": 1,
@@ -76120,16 +76050,12 @@
         {
           "factor": "base_TAX_FORECLOSURE_NOTICE",
           "delta": 55
-        },
-        {
-          "factor": "attribute_bonus",
-          "delta": 8
         }
       ],
       "evidence_ids": [],
       "primary_event_date": null,
       "review_flags": [],
-      "enrichment_status": "ENRICHED",
+      "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
         "https://richlandmaps.com/apps/delinquent/"
       ],
@@ -81476,16 +81402,16 @@
     },
     {
       "lead_id": "lead_parcel_R13513-08-33",
-      "scored_lead_id": "scored_6dd83490cec5de72",
+      "scored_lead_id": "scored_9b29ca4c14343437",
       "primary_parcel_id": "R13513-08-33",
-      "display_address": "4309 MELLOWOOD DR, COLUMBIA, SC",
-      "display_address_street": "4309 MELLOWOOD DR",
-      "display_address_city": "COLUMBIA",
-      "display_address_state": "SC",
-      "display_address_zip": "29209",
+      "display_address": "",
+      "display_address_street": null,
+      "display_address_city": null,
+      "display_address_state": null,
+      "display_address_zip": null,
       "display_owner": "JOHNSON CHARLINE",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 63,
+      "display_score": 55,
       "display_tier": "Workable",
       "display_patterns": [
         "tax"
@@ -81499,10 +81425,7 @@
       "display_doc_types": [
         "tax_foreclosure_notice"
       ],
-      "display_attributes": [
-        "absentee",
-        "high_equity"
-      ],
+      "display_attributes": [],
       "display_deal_paths": [
         "wholesale"
       ],
@@ -81515,17 +81438,17 @@
       ],
       "display_title_complexity_tier": "None",
       "display_lead_status": "APPROVED_FOR_DASHBOARD",
-      "display_assessed_value": 35900.0,
-      "display_last_sale_price": 5.0,
-      "display_last_sale_date": "2023-06-30",
-      "display_year_built": 1971,
-      "display_is_absentee_owner": true,
-      "display_is_out_of_state_owner": false,
-      "display_owner_mailing_address": "69 JAGGERS PLZ",
-      "display_owner_mailing_city": "COLUMBIA",
-      "display_owner_mailing_state": "SC",
-      "display_owner_mailing_zip": "292041267",
-      "display_owner_mailing": "69 JAGGERS PLZ, COLUMBIA, SC 29204-1267",
+      "display_assessed_value": null,
+      "display_last_sale_price": null,
+      "display_last_sale_date": null,
+      "display_year_built": null,
+      "display_is_absentee_owner": null,
+      "display_is_out_of_state_owner": null,
+      "display_owner_mailing_address": null,
+      "display_owner_mailing_city": null,
+      "display_owner_mailing_state": null,
+      "display_owner_mailing_zip": null,
+      "display_owner_mailing": "",
       "display_years_tax_delinquent": null,
       "display_match_confidence": 0,
       "stack_depth": 1,
@@ -81533,16 +81456,12 @@
         {
           "factor": "base_TAX_FORECLOSURE_NOTICE",
           "delta": 55
-        },
-        {
-          "factor": "attribute_bonus",
-          "delta": 8
         }
       ],
       "evidence_ids": [],
       "primary_event_date": null,
       "review_flags": [],
-      "enrichment_status": "ENRICHED",
+      "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
         "https://richlandmaps.com/apps/delinquent/"
       ],
@@ -103752,13 +103671,13 @@
     },
     {
       "lead_id": "lead_parcel_R16302-04-04",
-      "scored_lead_id": "scored_c13ed418111c96de",
+      "scored_lead_id": "scored_a4ddefda0390be5a",
       "primary_parcel_id": "R16302-04-04",
-      "display_address": "7209 COACHMAKER RD, COLUMBIA, SC",
-      "display_address_street": "7209 COACHMAKER RD",
-      "display_address_city": "COLUMBIA",
-      "display_address_state": "SC",
-      "display_address_zip": "29209",
+      "display_address": "",
+      "display_address_street": null,
+      "display_address_city": null,
+      "display_address_state": null,
+      "display_address_zip": null,
       "display_owner": "ALLAN MICHAEL LINDSEY",
       "display_owner_type": "INDIVIDUAL",
       "display_score": 55,
@@ -103788,17 +103707,17 @@
       ],
       "display_title_complexity_tier": "None",
       "display_lead_status": "APPROVED_FOR_DASHBOARD",
-      "display_assessed_value": 236300.0,
+      "display_assessed_value": null,
       "display_last_sale_price": null,
       "display_last_sale_date": null,
-      "display_year_built": 1968,
-      "display_is_absentee_owner": false,
-      "display_is_out_of_state_owner": false,
-      "display_owner_mailing_address": "7209 COACHMAKER RD",
-      "display_owner_mailing_city": "COLUMBIA",
-      "display_owner_mailing_state": "SC",
-      "display_owner_mailing_zip": "292092311",
-      "display_owner_mailing": "7209 COACHMAKER RD, COLUMBIA, SC 29209-2311",
+      "display_year_built": null,
+      "display_is_absentee_owner": null,
+      "display_is_out_of_state_owner": null,
+      "display_owner_mailing_address": null,
+      "display_owner_mailing_city": null,
+      "display_owner_mailing_state": null,
+      "display_owner_mailing_zip": null,
+      "display_owner_mailing": "",
       "display_years_tax_delinquent": null,
       "display_match_confidence": 0,
       "stack_depth": 1,
@@ -103811,7 +103730,7 @@
       "evidence_ids": [],
       "primary_event_date": "2026-05-21",
       "review_flags": [],
-      "enrichment_status": "ENRICHED",
+      "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-887/",
         "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-888/"
@@ -126348,13 +126267,13 @@
     },
     {
       "lead_id": "lead_parcel_R19116-05-16",
-      "scored_lead_id": "scored_32d0af7af9120746",
+      "scored_lead_id": "scored_a35cbc02c3fa5d05",
       "primary_parcel_id": "R19116-05-16",
-      "display_address": "2818 BERKELEY FOREST DR, COLUMBIA, SC",
-      "display_address_street": "2818 BERKELEY FOREST DR",
-      "display_address_city": "COLUMBIA",
-      "display_address_state": "SC",
-      "display_address_zip": "29209",
+      "display_address": "",
+      "display_address_street": null,
+      "display_address_city": null,
+      "display_address_state": null,
+      "display_address_zip": null,
       "display_owner": "MULLEN TERESA",
       "display_owner_type": "INDIVIDUAL",
       "display_score": 55,
@@ -126384,17 +126303,17 @@
       ],
       "display_title_complexity_tier": "None",
       "display_lead_status": "APPROVED_FOR_DASHBOARD",
-      "display_assessed_value": 144800.0,
+      "display_assessed_value": null,
       "display_last_sale_price": null,
       "display_last_sale_date": null,
-      "display_year_built": 1974,
-      "display_is_absentee_owner": false,
-      "display_is_out_of_state_owner": false,
-      "display_owner_mailing_address": "2818 BERKELEY FOREST DR",
-      "display_owner_mailing_city": "COLUMBIA",
-      "display_owner_mailing_state": "SC",
-      "display_owner_mailing_zip": "292094155",
-      "display_owner_mailing": "2818 BERKELEY FOREST DR, COLUMBIA, SC 29209-4155",
+      "display_year_built": null,
+      "display_is_absentee_owner": null,
+      "display_is_out_of_state_owner": null,
+      "display_owner_mailing_address": null,
+      "display_owner_mailing_city": null,
+      "display_owner_mailing_state": null,
+      "display_owner_mailing_zip": null,
+      "display_owner_mailing": "",
       "display_years_tax_delinquent": null,
       "display_match_confidence": 0,
       "stack_depth": 1,
@@ -126407,7 +126326,7 @@
       "evidence_ids": [],
       "primary_event_date": null,
       "review_flags": [],
-      "enrichment_status": "ENRICHED",
+      "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
         "https://richlandmaps.com/apps/delinquent/"
       ],
@@ -147992,13 +147911,13 @@
     },
     {
       "lead_id": "lead_parcel_R22608-03-04",
-      "scored_lead_id": "scored_a742e44af71b6b48",
+      "scored_lead_id": "scored_a213a8b75c85b3fd",
       "primary_parcel_id": "R22608-03-04",
-      "display_address": "230 SORREL TREE DR, COLUMBIA, SC",
-      "display_address_street": "230 SORREL TREE DR",
-      "display_address_city": "COLUMBIA",
-      "display_address_state": "SC",
-      "display_address_zip": "29223",
+      "display_address": "",
+      "display_address_street": null,
+      "display_address_city": null,
+      "display_address_state": null,
+      "display_address_zip": null,
       "display_owner": "MYERS CHAD",
       "display_owner_type": "INDIVIDUAL",
       "display_score": 55,
@@ -148028,17 +147947,17 @@
       ],
       "display_title_complexity_tier": "None",
       "display_lead_status": "APPROVED_FOR_DASHBOARD",
-      "display_assessed_value": 163300.0,
-      "display_last_sale_price": 142000.0,
-      "display_last_sale_date": "2020-08-06",
-      "display_year_built": 2009,
-      "display_is_absentee_owner": false,
-      "display_is_out_of_state_owner": false,
-      "display_owner_mailing_address": "230 SORREL TREE DR",
-      "display_owner_mailing_city": "COLUMBIA",
-      "display_owner_mailing_state": "SC",
-      "display_owner_mailing_zip": "292234260",
-      "display_owner_mailing": "230 SORREL TREE DR, COLUMBIA, SC 29223-4260",
+      "display_assessed_value": null,
+      "display_last_sale_price": null,
+      "display_last_sale_date": null,
+      "display_year_built": null,
+      "display_is_absentee_owner": null,
+      "display_is_out_of_state_owner": null,
+      "display_owner_mailing_address": null,
+      "display_owner_mailing_city": null,
+      "display_owner_mailing_state": null,
+      "display_owner_mailing_zip": null,
+      "display_owner_mailing": "",
       "display_years_tax_delinquent": null,
       "display_match_confidence": 0,
       "stack_depth": 1,
@@ -148051,7 +147970,7 @@
       "evidence_ids": [],
       "primary_event_date": null,
       "review_flags": [],
-      "enrichment_status": "ENRICHED",
+      "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
         "https://richlandmaps.com/apps/delinquent/"
       ],
@@ -211568,7 +211487,7 @@
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-910/"
       ],
-      "display_recency_bucket": "Active"
+      "display_recency_bucket": "Aged"
     },
     {
       "lead_id": "lead_unresolved_26ES400850",
@@ -211984,7 +211903,7 @@
     }
   ],
   "recency_distribution": {
-    "Active": 2386,
-    "Aged": 513
+    "Active": 2384,
+    "Aged": 515
   }
 }
