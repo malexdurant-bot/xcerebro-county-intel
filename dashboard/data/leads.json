@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T16:36:39Z",
+  "generated_at": "2026-12-04T20:27:29Z",
   "build_label": "PARTIAL_BUILD",
   "mode": "incremental",
   "county": "Richland",
@@ -7,8 +7,8 @@
   "semantic_verdict": "DEPLOY_OK",
   "lead_total": 2917,
   "enrichment_breakdown": {
-    "ENRICHED": 2581,
-    "UNENRICHED": 336
+    "ENRICHED": 2580,
+    "UNENRICHED": 337
   },
   "pattern_counts": {
     "estate": 483,
@@ -22,7 +22,7 @@
     "entity_owned": 511,
     "free_and_clear": 428,
     "high_equity": 1045,
-    "long_term_owned": 842,
+    "long_term_owned": 841,
     "out_of_state": 222,
     "senior_owner": 61,
     "vacant": 10
@@ -158511,16 +158511,16 @@
     },
     {
       "lead_id": "lead_parcel_R24505-06-04",
-      "scored_lead_id": "scored_61625977fc20f230",
+      "scored_lead_id": "scored_f2f0cb45a3f302b9",
       "primary_parcel_id": "R24505-06-04",
-      "display_address": "222 AULT RD, HOPKINS, SC",
-      "display_address_street": "222 AULT RD",
-      "display_address_city": "HOPKINS",
-      "display_address_state": "SC",
-      "display_address_zip": "29061",
+      "display_address": "",
+      "display_address_street": null,
+      "display_address_city": null,
+      "display_address_state": null,
+      "display_address_zip": null,
       "display_owner": "HARRIS CHERYL Y & ROBERT L",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 58,
+      "display_score": 55,
       "display_tier": "Workable",
       "display_patterns": [
         "tax"
@@ -158534,9 +158534,7 @@
       "display_doc_types": [
         "tax_foreclosure_notice"
       ],
-      "display_attributes": [
-        "long_term_owned"
-      ],
+      "display_attributes": [],
       "display_deal_paths": [
         "wholesale"
       ],
@@ -158549,17 +158547,17 @@
       ],
       "display_title_complexity_tier": "None",
       "display_lead_status": "APPROVED_FOR_DASHBOARD",
-      "display_assessed_value": 5800.0,
-      "display_last_sale_price": 13000.0,
-      "display_last_sale_date": "1999-03-24",
+      "display_assessed_value": null,
+      "display_last_sale_price": null,
+      "display_last_sale_date": null,
       "display_year_built": null,
-      "display_is_absentee_owner": false,
-      "display_is_out_of_state_owner": false,
-      "display_owner_mailing_address": "222 AULT RD",
-      "display_owner_mailing_city": "HOPKINS",
-      "display_owner_mailing_state": "SC",
-      "display_owner_mailing_zip": "290610000",
-      "display_owner_mailing": "222 AULT RD, HOPKINS, SC 29061-0000",
+      "display_is_absentee_owner": null,
+      "display_is_out_of_state_owner": null,
+      "display_owner_mailing_address": null,
+      "display_owner_mailing_city": null,
+      "display_owner_mailing_state": null,
+      "display_owner_mailing_zip": null,
+      "display_owner_mailing": "",
       "display_years_tax_delinquent": null,
       "display_match_confidence": 0,
       "stack_depth": 1,
@@ -158567,16 +158565,12 @@
         {
           "factor": "base_TAX_FORECLOSURE_NOTICE",
           "delta": 55
-        },
-        {
-          "factor": "attribute_bonus",
-          "delta": 3
         }
       ],
       "evidence_ids": [],
       "primary_event_date": null,
       "review_flags": [],
-      "enrichment_status": "ENRICHED",
+      "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
         "https://richlandmaps.com/apps/delinquent/"
       ],
