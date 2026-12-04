@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T15:26:21Z",
+  "generated_at": "2026-12-04T16:36:39Z",
   "build_label": "PARTIAL_BUILD",
   "mode": "incremental",
   "county": "Richland",
@@ -7,8 +7,8 @@
   "semantic_verdict": "DEPLOY_OK",
   "lead_total": 2917,
   "enrichment_breakdown": {
-    "ENRICHED": 2580,
-    "UNENRICHED": 337
+    "ENRICHED": 2581,
+    "UNENRICHED": 336
   },
   "pattern_counts": {
     "estate": 483,
@@ -18,11 +18,11 @@
     "tax": 2265
   },
   "attribute_counts": {
-    "absentee": 1519,
+    "absentee": 1520,
     "entity_owned": 511,
-    "free_and_clear": 427,
-    "high_equity": 1044,
-    "long_term_owned": 841,
+    "free_and_clear": 428,
+    "high_equity": 1045,
+    "long_term_owned": 842,
     "out_of_state": 222,
     "senior_owner": 61,
     "vacant": 10
@@ -36,8 +36,8 @@
     "Archive": 18,
     "Hot": 1,
     "Low": 86,
-    "Strong": 603,
-    "Workable": 2209
+    "Strong": 604,
+    "Workable": 2208
   },
   "deal_path_distribution": {
     "messy_title": 82,
@@ -141476,17 +141476,17 @@
     },
     {
       "lead_id": "lead_parcel_R21707-01-07",
-      "scored_lead_id": "scored_077e2ff69f534bd7",
+      "scored_lead_id": "scored_56a58f3f7c63c78e",
       "primary_parcel_id": "R21707-01-07",
-      "display_address": "",
-      "display_address_street": null,
-      "display_address_city": null,
-      "display_address_state": null,
-      "display_address_zip": null,
+      "display_address": "205 WILLOW WIND RD, HOPKINS, SC",
+      "display_address_street": "205 WILLOW WIND RD",
+      "display_address_city": "HOPKINS",
+      "display_address_state": "SC",
+      "display_address_zip": "29061",
       "display_owner": "LABRADOR THOMAS JR",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 55,
-      "display_tier": "Workable",
+      "display_score": 67,
+      "display_tier": "Strong",
       "display_patterns": [
         "tax"
       ],
@@ -141499,7 +141499,12 @@
       "display_doc_types": [
         "tax_foreclosure_notice"
       ],
-      "display_attributes": [],
+      "display_attributes": [
+        "absentee",
+        "free_and_clear",
+        "high_equity",
+        "long_term_owned"
+      ],
       "display_deal_paths": [
         "wholesale"
       ],
@@ -141512,17 +141517,17 @@
       ],
       "display_title_complexity_tier": "None",
       "display_lead_status": "APPROVED_FOR_DASHBOARD",
-      "display_assessed_value": null,
-      "display_last_sale_price": null,
-      "display_last_sale_date": null,
-      "display_year_built": null,
-      "display_is_absentee_owner": null,
-      "display_is_out_of_state_owner": null,
-      "display_owner_mailing_address": null,
-      "display_owner_mailing_city": null,
-      "display_owner_mailing_state": null,
-      "display_owner_mailing_zip": null,
-      "display_owner_mailing": "",
+      "display_assessed_value": 31900.0,
+      "display_last_sale_price": 10000.0,
+      "display_last_sale_date": "1988-05-01",
+      "display_year_built": 1994,
+      "display_is_absentee_owner": true,
+      "display_is_out_of_state_owner": false,
+      "display_owner_mailing_address": "1505 ARALIA DR",
+      "display_owner_mailing_city": "COLUMBIA",
+      "display_owner_mailing_state": "SC",
+      "display_owner_mailing_zip": "292059798",
+      "display_owner_mailing": "1505 ARALIA DR, COLUMBIA, SC 29205-9798",
       "display_years_tax_delinquent": null,
       "display_match_confidence": 0,
       "stack_depth": 1,
@@ -141530,12 +141535,16 @@
         {
           "factor": "base_TAX_FORECLOSURE_NOTICE",
           "delta": 55
+        },
+        {
+          "factor": "attribute_bonus",
+          "delta": 12
         }
       ],
       "evidence_ids": [],
       "primary_event_date": null,
       "review_flags": [],
-      "enrichment_status": "UNENRICHED",
+      "enrichment_status": "ENRICHED",
       "primary_source_urls": [
         "https://richlandmaps.com/apps/delinquent/"
       ],
