@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-12-09T06:11:18Z",
+  "generated_at": "2026-12-10T08:37:48Z",
   "build_label": "PARTIAL_BUILD",
   "mode": "incremental",
   "county": "Richland",
   "state": "SC",
   "semantic_verdict": "DEPLOY_OK",
-  "lead_total": 2856,
+  "lead_total": 2844,
   "enrichment_breakdown": {
-    "ENRICHED": 2545,
-    "UNENRICHED": 311
+    "ENRICHED": 2541,
+    "UNENRICHED": 303
   },
   "pattern_counts": {
     "estate": 483,
-    "foreclosure": 23,
+    "foreclosure": 11,
     "lien": 31,
     "lis_pendens": 63,
     "tax": 2265
   },
   "attribute_counts": {
-    "absentee": 1492,
+    "absentee": 1491,
     "entity_owned": 495,
     "free_and_clear": 424,
-    "high_equity": 1031,
+    "high_equity": 1029,
     "long_term_owned": 836,
     "out_of_state": 209,
     "senior_owner": 61,
     "vacant": 5
   },
   "stack_depth_distribution": {
-    "1": 2848,
+    "1": 2836,
     "2": 7,
     "3": 1
   },
   "score_tier_distribution": {
     "Archive": 18,
     "Low": 66,
-    "Strong": 579,
-    "Workable": 2193
+    "Strong": 577,
+    "Workable": 2183
   },
   "deal_path_distribution": {
     "messy_title": 62,
     "partial_interest": 102,
-    "sub_to": 5,
-    "wholesale": 2856
+    "sub_to": 4,
+    "wholesale": 2844
   },
   "records": [
     {
@@ -566,81 +566,6 @@
         "https://www.thecolumbiastar.com/articles/masters-sales-311/",
         "https://www.thecolumbiastar.com/articles/masters-sales-312/",
         "https://www.thecolumbiastar.com/articles/masters-sales-313/"
-      ],
-      "display_recency_bucket": "Active"
-    },
-    {
-      "lead_id": "lead_parcel_17800-01-02",
-      "scored_lead_id": "scored_d65c09327ce53433",
-      "primary_parcel_id": "17800-01-02",
-      "display_address": "323 LANGFORD RD, BLYTHEWOOD, SC",
-      "display_address_street": "323 LANGFORD RD",
-      "display_address_city": "BLYTHEWOOD",
-      "display_address_state": "SC",
-      "display_address_zip": "29016",
-      "display_owner": "Cynthia Renee McFadden",
-      "display_owner_type": "INDIVIDUAL",
-      "display_score": 65,
-      "display_tier": "Strong",
-      "display_patterns": [
-        "foreclosure"
-      ],
-      "stack_contrib_patterns": [
-        "foreclosure"
-      ],
-      "display_pattern_set": [
-        "foreclosure"
-      ],
-      "display_doc_types": [
-        "notice_of_sale"
-      ],
-      "display_attributes": [
-        "high_equity"
-      ],
-      "display_deal_paths": [
-        "wholesale"
-      ],
-      "display_deal_path_details": [
-        {
-          "path": "wholesale",
-          "confidence": "moderate",
-          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
-        }
-      ],
-      "display_title_complexity_tier": "None",
-      "display_lead_status": "APPROVED_FOR_DASHBOARD",
-      "display_assessed_value": 356500.0,
-      "display_last_sale_price": 5.0,
-      "display_last_sale_date": "2025-04-17",
-      "display_year_built": 2005,
-      "display_is_absentee_owner": false,
-      "display_is_out_of_state_owner": false,
-      "display_owner_mailing_address": "323 LANGFORD RD",
-      "display_owner_mailing_city": "BLYTHEWOOD",
-      "display_owner_mailing_state": "SC",
-      "display_owner_mailing_zip": "290169540",
-      "display_owner_mailing": "323 LANGFORD RD, BLYTHEWOOD, SC 29016-9540",
-      "display_years_tax_delinquent": null,
-      "display_match_confidence": 0,
-      "stack_depth": 1,
-      "score_reasons": [
-        {
-          "factor": "base_NOTICE_OF_SALE",
-          "delta": 60
-        },
-        {
-          "factor": "attribute_bonus",
-          "delta": 5
-        }
-      ],
-      "evidence_ids": [],
-      "primary_event_date": "2026-12-07",
-      "review_flags": [],
-      "enrichment_status": "ENRICHED",
-      "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/masters-sales-314/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-315/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-316/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -63340,87 +63265,6 @@
       "display_recency_bucket": "Active"
     },
     {
-      "lead_id": "lead_parcel_R11613-12-30",
-      "scored_lead_id": "scored_d07ab6a2d8743535",
-      "primary_parcel_id": "R11613-12-30",
-      "display_address": "TWO NOTCH RD SC, SC",
-      "display_address_street": "TWO NOTCH RD SC",
-      "display_address_city": "",
-      "display_address_state": "SC",
-      "display_address_zip": "",
-      "display_owner": "Elonda Mack I the undersigned as Masterin Equity for Richland County, will sell on December 7, 2026 at 12:00 PM 2500 Decker Boulevard Courtroom #1, Columbia, South Carolina 29206 to the highest bidder",
-      "display_owner_type": "INDIVIDUAL",
-      "display_score": 63,
-      "display_tier": "Workable",
-      "display_patterns": [
-        "foreclosure"
-      ],
-      "stack_contrib_patterns": [
-        "foreclosure"
-      ],
-      "display_pattern_set": [
-        "foreclosure"
-      ],
-      "display_doc_types": [
-        "notice_of_sale"
-      ],
-      "display_attributes": [
-        "absentee"
-      ],
-      "display_deal_paths": [
-        "sub_to",
-        "wholesale"
-      ],
-      "display_deal_path_details": [
-        {
-          "path": "sub_to",
-          "confidence": "high",
-          "rationale": "Foreclosure paired with bankruptcy stay or absentee owner; subject-to acquisition pattern fits."
-        },
-        {
-          "path": "wholesale",
-          "confidence": "moderate",
-          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
-        }
-      ],
-      "display_title_complexity_tier": "None",
-      "display_lead_status": "APPROVED_FOR_DASHBOARD",
-      "display_assessed_value": 73000.0,
-      "display_last_sale_price": 73000.0,
-      "display_last_sale_date": "2020-08-20",
-      "display_year_built": null,
-      "display_is_absentee_owner": true,
-      "display_is_out_of_state_owner": false,
-      "display_owner_mailing_address": "2905 TWO NOTCH RD",
-      "display_owner_mailing_city": "COLUMBIA",
-      "display_owner_mailing_state": "SC",
-      "display_owner_mailing_zip": "292041437",
-      "display_owner_mailing": "2905 TWO NOTCH RD, COLUMBIA, SC 29204-1437",
-      "display_years_tax_delinquent": null,
-      "display_match_confidence": 0,
-      "stack_depth": 1,
-      "score_reasons": [
-        {
-          "factor": "base_NOTICE_OF_SALE",
-          "delta": 60
-        },
-        {
-          "factor": "attribute_bonus",
-          "delta": 3
-        }
-      ],
-      "evidence_ids": [],
-      "primary_event_date": "2026-12-07",
-      "review_flags": [],
-      "enrichment_status": "ENRICHED",
-      "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/masters-sales-314/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-315/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-316/"
-      ],
-      "display_recency_bucket": "Active"
-    },
-    {
       "lead_id": "lead_parcel_R11613-13-07",
       "scored_lead_id": "scored_19c4a7249dc40382",
       "primary_parcel_id": "R11613-13-07",
@@ -125321,75 +125165,6 @@
       "display_recency_bucket": "Active"
     },
     {
-      "lead_id": "lead_parcel_R19203-02-02",
-      "scored_lead_id": "scored_58c2e544cc00d7aa",
-      "primary_parcel_id": "R19203-02-02",
-      "display_address": "1610 JOINER RD, COLUMBIA, SC",
-      "display_address_street": "1610 JOINER RD",
-      "display_address_city": "COLUMBIA",
-      "display_address_state": "SC",
-      "display_address_zip": "29209",
-      "display_owner": "Hannah P Harmon",
-      "display_owner_type": "INDIVIDUAL",
-      "display_score": 60,
-      "display_tier": "Workable",
-      "display_patterns": [
-        "foreclosure"
-      ],
-      "stack_contrib_patterns": [
-        "foreclosure"
-      ],
-      "display_pattern_set": [
-        "foreclosure"
-      ],
-      "display_doc_types": [
-        "notice_of_sale"
-      ],
-      "display_attributes": [],
-      "display_deal_paths": [
-        "wholesale"
-      ],
-      "display_deal_path_details": [
-        {
-          "path": "wholesale",
-          "confidence": "moderate",
-          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
-        }
-      ],
-      "display_title_complexity_tier": "None",
-      "display_lead_status": "APPROVED_FOR_DASHBOARD",
-      "display_assessed_value": 302000.0,
-      "display_last_sale_price": 302000.0,
-      "display_last_sale_date": "2023-10-25",
-      "display_year_built": 1959,
-      "display_is_absentee_owner": false,
-      "display_is_out_of_state_owner": false,
-      "display_owner_mailing_address": "1610 JOINER RD",
-      "display_owner_mailing_city": "Columbia",
-      "display_owner_mailing_state": "SC",
-      "display_owner_mailing_zip": "29209",
-      "display_owner_mailing": "1610 JOINER RD, Columbia, SC 29209",
-      "display_years_tax_delinquent": null,
-      "display_match_confidence": 0,
-      "stack_depth": 1,
-      "score_reasons": [
-        {
-          "factor": "base_NOTICE_OF_SALE",
-          "delta": 60
-        }
-      ],
-      "evidence_ids": [],
-      "primary_event_date": "2026-12-07",
-      "review_flags": [],
-      "enrichment_status": "ENRICHED",
-      "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/masters-sales-314/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-315/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-316/"
-      ],
-      "display_recency_bucket": "Active"
-    },
-    {
       "lead_id": "lead_parcel_R19203-08-09",
       "scored_lead_id": "scored_cf0e7afdefc466b5",
       "primary_parcel_id": "R19203-08-09",
@@ -146245,81 +146020,6 @@
         "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-904/"
       ],
       "display_recency_bucket": "Aged"
-    },
-    {
-      "lead_id": "lead_parcel_R22612-08-52",
-      "scored_lead_id": "scored_83e6197e53a826f9",
-      "primary_parcel_id": "R22612-08-52",
-      "display_address": "8729 OLD PERCIVAL RD, COLUMBIA, SC",
-      "display_address_street": "8729 OLD PERCIVAL RD",
-      "display_address_city": "COLUMBIA",
-      "display_address_state": "SC",
-      "display_address_zip": "29223",
-      "display_owner": "Kanisha Wall",
-      "display_owner_type": "INDIVIDUAL",
-      "display_score": 65,
-      "display_tier": "Strong",
-      "display_patterns": [
-        "foreclosure"
-      ],
-      "stack_contrib_patterns": [
-        "foreclosure"
-      ],
-      "display_pattern_set": [
-        "foreclosure"
-      ],
-      "display_doc_types": [
-        "notice_of_sale"
-      ],
-      "display_attributes": [
-        "high_equity"
-      ],
-      "display_deal_paths": [
-        "wholesale"
-      ],
-      "display_deal_path_details": [
-        {
-          "path": "wholesale",
-          "confidence": "moderate",
-          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
-        }
-      ],
-      "display_title_complexity_tier": "None",
-      "display_lead_status": "APPROVED_FOR_DASHBOARD",
-      "display_assessed_value": 269000.0,
-      "display_last_sale_price": 5.0,
-      "display_last_sale_date": "2024-05-14",
-      "display_year_built": 2019,
-      "display_is_absentee_owner": false,
-      "display_is_out_of_state_owner": false,
-      "display_owner_mailing_address": "8729 OLD PERCIVAL RD",
-      "display_owner_mailing_city": "COLUMBIA",
-      "display_owner_mailing_state": "SC",
-      "display_owner_mailing_zip": "292234212",
-      "display_owner_mailing": "8729 OLD PERCIVAL RD, COLUMBIA, SC 29223-4212",
-      "display_years_tax_delinquent": null,
-      "display_match_confidence": 0,
-      "stack_depth": 1,
-      "score_reasons": [
-        {
-          "factor": "base_NOTICE_OF_SALE",
-          "delta": 60
-        },
-        {
-          "factor": "attribute_bonus",
-          "delta": 5
-        }
-      ],
-      "evidence_ids": [],
-      "primary_event_date": "2026-12-07",
-      "review_flags": [],
-      "enrichment_status": "ENRICHED",
-      "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/masters-sales-314/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-315/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-316/"
-      ],
-      "display_recency_bucket": "Active"
     },
     {
       "lead_id": "lead_parcel_R22706-01-38",
@@ -187205,78 +186905,6 @@
       "display_recency_bucket": "Active"
     },
     {
-      "lead_id": "lead_unresolved_2024-CP-40-01779",
-      "scored_lead_id": "scored_33ee58e29d925179",
-      "primary_parcel_id": null,
-      "display_address": "",
-      "display_address_street": null,
-      "display_address_city": null,
-      "display_address_state": null,
-      "display_address_zip": null,
-      "display_owner": "notice_of_sale against unidentified party",
-      "display_owner_type": "UNKNOWN",
-      "display_score": 60,
-      "display_tier": "Workable",
-      "display_patterns": [
-        "foreclosure"
-      ],
-      "stack_contrib_patterns": [
-        "foreclosure"
-      ],
-      "display_pattern_set": [
-        "foreclosure"
-      ],
-      "display_doc_types": [
-        "notice_of_sale"
-      ],
-      "display_attributes": [],
-      "display_deal_paths": [
-        "wholesale"
-      ],
-      "display_deal_path_details": [
-        {
-          "path": "wholesale",
-          "confidence": "moderate",
-          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
-        }
-      ],
-      "display_title_complexity_tier": "None",
-      "display_lead_status": "REVIEW_REQUIRED",
-      "display_assessed_value": null,
-      "display_last_sale_price": null,
-      "display_last_sale_date": null,
-      "display_year_built": null,
-      "display_is_absentee_owner": null,
-      "display_is_out_of_state_owner": null,
-      "display_owner_mailing_address": null,
-      "display_owner_mailing_city": null,
-      "display_owner_mailing_state": null,
-      "display_owner_mailing_zip": null,
-      "display_owner_mailing": "",
-      "display_years_tax_delinquent": null,
-      "display_match_confidence": 0,
-      "stack_depth": 1,
-      "score_reasons": [
-        {
-          "factor": "base_NOTICE_OF_SALE",
-          "delta": 60
-        }
-      ],
-      "evidence_ids": [],
-      "primary_event_date": "2026-12-07",
-      "review_flags": [
-        "parcel_resolution_review_required",
-        "matched_lead_review_reason:expected_debtor_name_type DF missing"
-      ],
-      "enrichment_status": "UNENRICHED",
-      "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/masters-sales-314/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-315/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-316/"
-      ],
-      "display_recency_bucket": "Active"
-    },
-    {
       "lead_id": "lead_unresolved_2024-ES-40-01533",
       "scored_lead_id": "scored_432eb97c26e0cd02",
       "primary_parcel_id": null,
@@ -187425,78 +187053,6 @@
       "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/public-notices-1825/"
-      ],
-      "display_recency_bucket": "Active"
-    },
-    {
-      "lead_id": "lead_unresolved_2025-CP-40-03930",
-      "scored_lead_id": "scored_387e2e1428f485f7",
-      "primary_parcel_id": null,
-      "display_address": "",
-      "display_address_street": null,
-      "display_address_city": null,
-      "display_address_state": null,
-      "display_address_zip": null,
-      "display_owner": "notice_of_sale against unidentified party",
-      "display_owner_type": "UNKNOWN",
-      "display_score": 60,
-      "display_tier": "Workable",
-      "display_patterns": [
-        "foreclosure"
-      ],
-      "stack_contrib_patterns": [
-        "foreclosure"
-      ],
-      "display_pattern_set": [
-        "foreclosure"
-      ],
-      "display_doc_types": [
-        "notice_of_sale"
-      ],
-      "display_attributes": [],
-      "display_deal_paths": [
-        "wholesale"
-      ],
-      "display_deal_path_details": [
-        {
-          "path": "wholesale",
-          "confidence": "moderate",
-          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
-        }
-      ],
-      "display_title_complexity_tier": "None",
-      "display_lead_status": "REVIEW_REQUIRED",
-      "display_assessed_value": null,
-      "display_last_sale_price": null,
-      "display_last_sale_date": null,
-      "display_year_built": null,
-      "display_is_absentee_owner": null,
-      "display_is_out_of_state_owner": null,
-      "display_owner_mailing_address": null,
-      "display_owner_mailing_city": null,
-      "display_owner_mailing_state": null,
-      "display_owner_mailing_zip": null,
-      "display_owner_mailing": "",
-      "display_years_tax_delinquent": null,
-      "display_match_confidence": 0,
-      "stack_depth": 1,
-      "score_reasons": [
-        {
-          "factor": "base_NOTICE_OF_SALE",
-          "delta": 60
-        }
-      ],
-      "evidence_ids": [],
-      "primary_event_date": "2026-12-07",
-      "review_flags": [
-        "parcel_resolution_review_required",
-        "matched_lead_review_reason:expected_debtor_name_type DF missing"
-      ],
-      "enrichment_status": "UNENRICHED",
-      "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/masters-sales-314/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-315/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-316/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -187654,147 +187210,6 @@
       "display_recency_bucket": "Active"
     },
     {
-      "lead_id": "lead_unresolved_2025CP4003666",
-      "scored_lead_id": "scored_b315192a4857140a",
-      "primary_parcel_id": null,
-      "display_address": "",
-      "display_address_street": null,
-      "display_address_city": null,
-      "display_address_state": null,
-      "display_address_zip": null,
-      "display_owner": "LVNV Funding LLC and Shon Dell Culpepper, C/A No. 2025CP4003666. The following property will be sold on December 7, 2026, at 12:00 am at Richland County Judicial Center, Courtroom 1, 2500 Decker Blvd.",
-      "display_owner_type": "ENTITY",
-      "display_score": 60,
-      "display_tier": "Workable",
-      "display_patterns": [
-        "foreclosure"
-      ],
-      "stack_contrib_patterns": [
-        "foreclosure"
-      ],
-      "display_pattern_set": [
-        "foreclosure"
-      ],
-      "display_doc_types": [
-        "notice_of_sale"
-      ],
-      "display_attributes": [],
-      "display_deal_paths": [
-        "wholesale"
-      ],
-      "display_deal_path_details": [
-        {
-          "path": "wholesale",
-          "confidence": "moderate",
-          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
-        }
-      ],
-      "display_title_complexity_tier": "None",
-      "display_lead_status": "APPROVED_FOR_DASHBOARD",
-      "display_assessed_value": null,
-      "display_last_sale_price": null,
-      "display_last_sale_date": null,
-      "display_year_built": null,
-      "display_is_absentee_owner": null,
-      "display_is_out_of_state_owner": null,
-      "display_owner_mailing_address": null,
-      "display_owner_mailing_city": null,
-      "display_owner_mailing_state": null,
-      "display_owner_mailing_zip": null,
-      "display_owner_mailing": "",
-      "display_years_tax_delinquent": null,
-      "display_match_confidence": 0,
-      "stack_depth": 1,
-      "score_reasons": [
-        {
-          "factor": "base_NOTICE_OF_SALE",
-          "delta": 60
-        }
-      ],
-      "evidence_ids": [],
-      "primary_event_date": "2026-12-07",
-      "review_flags": [],
-      "enrichment_status": "UNENRICHED",
-      "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/masters-sales-314/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-315/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-316/"
-      ],
-      "display_recency_bucket": "Active"
-    },
-    {
-      "lead_id": "lead_unresolved_2025CP4004239",
-      "scored_lead_id": "scored_020208cfaed24bab",
-      "primary_parcel_id": null,
-      "display_address": "",
-      "display_address_street": null,
-      "display_address_city": null,
-      "display_address_state": null,
-      "display_address_zip": null,
-      "display_owner": "notice_of_sale against unidentified party",
-      "display_owner_type": "UNKNOWN",
-      "display_score": 60,
-      "display_tier": "Workable",
-      "display_patterns": [
-        "foreclosure"
-      ],
-      "stack_contrib_patterns": [
-        "foreclosure"
-      ],
-      "display_pattern_set": [
-        "foreclosure"
-      ],
-      "display_doc_types": [
-        "notice_of_sale"
-      ],
-      "display_attributes": [],
-      "display_deal_paths": [
-        "wholesale"
-      ],
-      "display_deal_path_details": [
-        {
-          "path": "wholesale",
-          "confidence": "moderate",
-          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
-        }
-      ],
-      "display_title_complexity_tier": "None",
-      "display_lead_status": "REVIEW_REQUIRED",
-      "display_assessed_value": null,
-      "display_last_sale_price": null,
-      "display_last_sale_date": null,
-      "display_year_built": null,
-      "display_is_absentee_owner": null,
-      "display_is_out_of_state_owner": null,
-      "display_owner_mailing_address": null,
-      "display_owner_mailing_city": null,
-      "display_owner_mailing_state": null,
-      "display_owner_mailing_zip": null,
-      "display_owner_mailing": "",
-      "display_years_tax_delinquent": null,
-      "display_match_confidence": 0,
-      "stack_depth": 1,
-      "score_reasons": [
-        {
-          "factor": "base_NOTICE_OF_SALE",
-          "delta": 60
-        }
-      ],
-      "evidence_ids": [],
-      "primary_event_date": "2026-12-07",
-      "review_flags": [
-        "parcel_resolution_review_required",
-        "matched_lead_review_reason:expected_debtor_name_type DF missing"
-      ],
-      "enrichment_status": "UNENRICHED",
-      "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/masters-sales-314/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-315/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-316/"
-      ],
-      "display_recency_bucket": "Active"
-    },
-    {
       "lead_id": "lead_unresolved_2025CP4006020",
       "scored_lead_id": "scored_c0efb7e6af50e1d6",
       "primary_parcel_id": null,
@@ -187935,78 +187350,6 @@
         "https://www.thecolumbiastar.com/articles/masters-sales-311/",
         "https://www.thecolumbiastar.com/articles/masters-sales-312/",
         "https://www.thecolumbiastar.com/articles/masters-sales-313/"
-      ],
-      "display_recency_bucket": "Active"
-    },
-    {
-      "lead_id": "lead_unresolved_2025CP4008511",
-      "scored_lead_id": "scored_89d2cdd4af72b482",
-      "primary_parcel_id": null,
-      "display_address": "",
-      "display_address_street": null,
-      "display_address_city": null,
-      "display_address_state": null,
-      "display_address_zip": null,
-      "display_owner": "notice_of_sale against unidentified party",
-      "display_owner_type": "UNKNOWN",
-      "display_score": 60,
-      "display_tier": "Workable",
-      "display_patterns": [
-        "foreclosure"
-      ],
-      "stack_contrib_patterns": [
-        "foreclosure"
-      ],
-      "display_pattern_set": [
-        "foreclosure"
-      ],
-      "display_doc_types": [
-        "notice_of_sale"
-      ],
-      "display_attributes": [],
-      "display_deal_paths": [
-        "wholesale"
-      ],
-      "display_deal_path_details": [
-        {
-          "path": "wholesale",
-          "confidence": "moderate",
-          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
-        }
-      ],
-      "display_title_complexity_tier": "None",
-      "display_lead_status": "REVIEW_REQUIRED",
-      "display_assessed_value": null,
-      "display_last_sale_price": null,
-      "display_last_sale_date": null,
-      "display_year_built": null,
-      "display_is_absentee_owner": null,
-      "display_is_out_of_state_owner": null,
-      "display_owner_mailing_address": null,
-      "display_owner_mailing_city": null,
-      "display_owner_mailing_state": null,
-      "display_owner_mailing_zip": null,
-      "display_owner_mailing": "",
-      "display_years_tax_delinquent": null,
-      "display_match_confidence": 0,
-      "stack_depth": 1,
-      "score_reasons": [
-        {
-          "factor": "base_NOTICE_OF_SALE",
-          "delta": 60
-        }
-      ],
-      "evidence_ids": [],
-      "primary_event_date": "2026-12-07",
-      "review_flags": [
-        "parcel_resolution_review_required",
-        "matched_lead_review_reason:known_filer_pattern match: government_entity:UNITED STATES OF AMERICA"
-      ],
-      "enrichment_status": "UNENRICHED",
-      "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/masters-sales-314/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-315/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-316/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -188239,78 +187582,6 @@
       "display_recency_bucket": "Active"
     },
     {
-      "lead_id": "lead_unresolved_2026-CP-40-00821",
-      "scored_lead_id": "scored_14e0fe0426612eb5",
-      "primary_parcel_id": null,
-      "display_address": "",
-      "display_address_street": null,
-      "display_address_city": null,
-      "display_address_state": null,
-      "display_address_zip": null,
-      "display_owner": "notice_of_sale against unidentified party",
-      "display_owner_type": "UNKNOWN",
-      "display_score": 60,
-      "display_tier": "Workable",
-      "display_patterns": [
-        "foreclosure"
-      ],
-      "stack_contrib_patterns": [
-        "foreclosure"
-      ],
-      "display_pattern_set": [
-        "foreclosure"
-      ],
-      "display_doc_types": [
-        "notice_of_sale"
-      ],
-      "display_attributes": [],
-      "display_deal_paths": [
-        "wholesale"
-      ],
-      "display_deal_path_details": [
-        {
-          "path": "wholesale",
-          "confidence": "moderate",
-          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
-        }
-      ],
-      "display_title_complexity_tier": "None",
-      "display_lead_status": "REVIEW_REQUIRED",
-      "display_assessed_value": null,
-      "display_last_sale_price": null,
-      "display_last_sale_date": null,
-      "display_year_built": null,
-      "display_is_absentee_owner": null,
-      "display_is_out_of_state_owner": null,
-      "display_owner_mailing_address": null,
-      "display_owner_mailing_city": null,
-      "display_owner_mailing_state": null,
-      "display_owner_mailing_zip": null,
-      "display_owner_mailing": "",
-      "display_years_tax_delinquent": null,
-      "display_match_confidence": 0,
-      "stack_depth": 1,
-      "score_reasons": [
-        {
-          "factor": "base_NOTICE_OF_SALE",
-          "delta": 60
-        }
-      ],
-      "evidence_ids": [],
-      "primary_event_date": "2026-12-07",
-      "review_flags": [
-        "parcel_resolution_review_required",
-        "matched_lead_review_reason:expected_debtor_name_type DF missing"
-      ],
-      "enrichment_status": "UNENRICHED",
-      "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/masters-sales-314/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-315/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-316/"
-      ],
-      "display_recency_bucket": "Active"
-    },
-    {
       "lead_id": "lead_unresolved_2026-CP-40-01294",
       "scored_lead_id": "scored_eac4642b42f39acb",
       "primary_parcel_id": null,
@@ -188383,77 +187654,6 @@
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/public-notices-1859/",
         "https://www.thecolumbiastar.com/articles/public-notices-1861/"
-      ],
-      "display_recency_bucket": "Active"
-    },
-    {
-      "lead_id": "lead_unresolved_2026-CP-40-01640",
-      "scored_lead_id": "scored_0ae3435f00767093",
-      "primary_parcel_id": null,
-      "display_address": "",
-      "display_address_street": null,
-      "display_address_city": null,
-      "display_address_state": null,
-      "display_address_zip": null,
-      "display_owner": "notice_of_sale against unidentified party",
-      "display_owner_type": "UNKNOWN",
-      "display_score": 60,
-      "display_tier": "Workable",
-      "display_patterns": [
-        "foreclosure"
-      ],
-      "stack_contrib_patterns": [
-        "foreclosure"
-      ],
-      "display_pattern_set": [
-        "foreclosure"
-      ],
-      "display_doc_types": [
-        "notice_of_sale"
-      ],
-      "display_attributes": [],
-      "display_deal_paths": [
-        "wholesale"
-      ],
-      "display_deal_path_details": [
-        {
-          "path": "wholesale",
-          "confidence": "moderate",
-          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
-        }
-      ],
-      "display_title_complexity_tier": "None",
-      "display_lead_status": "REVIEW_REQUIRED",
-      "display_assessed_value": null,
-      "display_last_sale_price": null,
-      "display_last_sale_date": null,
-      "display_year_built": null,
-      "display_is_absentee_owner": null,
-      "display_is_out_of_state_owner": null,
-      "display_owner_mailing_address": null,
-      "display_owner_mailing_city": null,
-      "display_owner_mailing_state": null,
-      "display_owner_mailing_zip": null,
-      "display_owner_mailing": "",
-      "display_years_tax_delinquent": null,
-      "display_match_confidence": 0,
-      "stack_depth": 1,
-      "score_reasons": [
-        {
-          "factor": "base_NOTICE_OF_SALE",
-          "delta": 60
-        }
-      ],
-      "evidence_ids": [],
-      "primary_event_date": "2026-12-07",
-      "review_flags": [
-        "parcel_resolution_review_required",
-        "matched_lead_review_reason:expected_debtor_name_type DF missing"
-      ],
-      "enrichment_status": "UNENRICHED",
-      "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/masters-sales-314/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-315/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -192662,75 +191862,6 @@
         "https://www7.richlandcountysc.gov/rodpublicviewer/viewer.aspx"
       ],
       "display_recency_bucket": "Aged"
-    },
-    {
-      "lead_id": "lead_unresolved_2026CP4002454",
-      "scored_lead_id": "scored_ff8a7f60bb6ed67c",
-      "primary_parcel_id": null,
-      "display_address": "",
-      "display_address_street": null,
-      "display_address_city": null,
-      "display_address_state": null,
-      "display_address_zip": null,
-      "display_owner": "IVERY BALDWIN, C/A No. 2026CP4002454. The following property will be sold on December 7, 2026, at 12:00 PM at Richland County Judicial Center, Courtroom 1, 2500 Decker Blvd., Columbia, SC 29206 to the",
-      "display_owner_type": "INDIVIDUAL",
-      "display_score": 60,
-      "display_tier": "Workable",
-      "display_patterns": [
-        "foreclosure"
-      ],
-      "stack_contrib_patterns": [
-        "foreclosure"
-      ],
-      "display_pattern_set": [
-        "foreclosure"
-      ],
-      "display_doc_types": [
-        "notice_of_sale"
-      ],
-      "display_attributes": [],
-      "display_deal_paths": [
-        "wholesale"
-      ],
-      "display_deal_path_details": [
-        {
-          "path": "wholesale",
-          "confidence": "moderate",
-          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
-        }
-      ],
-      "display_title_complexity_tier": "None",
-      "display_lead_status": "APPROVED_FOR_DASHBOARD",
-      "display_assessed_value": null,
-      "display_last_sale_price": null,
-      "display_last_sale_date": null,
-      "display_year_built": null,
-      "display_is_absentee_owner": null,
-      "display_is_out_of_state_owner": null,
-      "display_owner_mailing_address": null,
-      "display_owner_mailing_city": null,
-      "display_owner_mailing_state": null,
-      "display_owner_mailing_zip": null,
-      "display_owner_mailing": "",
-      "display_years_tax_delinquent": null,
-      "display_match_confidence": 0,
-      "stack_depth": 1,
-      "score_reasons": [
-        {
-          "factor": "base_NOTICE_OF_SALE",
-          "delta": 60
-        }
-      ],
-      "evidence_ids": [],
-      "primary_event_date": "2026-12-07",
-      "review_flags": [],
-      "enrichment_status": "UNENRICHED",
-      "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/masters-sales-314/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-315/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-316/"
-      ],
-      "display_recency_bucket": "Active"
     },
     {
       "lead_id": "lead_unresolved_2026CP4004028",
@@ -208555,7 +207686,7 @@
     }
   ],
   "recency_distribution": {
-    "Active": 2390,
+    "Active": 2378,
     "Aged": 466
   }
 }
