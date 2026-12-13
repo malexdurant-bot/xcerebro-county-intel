@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T16:31:07Z",
+  "generated_at": "2026-12-13T06:23:15Z",
   "build_label": "PARTIAL_BUILD",
   "mode": "incremental",
   "county": "Richland",
@@ -20,9 +20,9 @@
   "attribute_counts": {
     "absentee": 1493,
     "entity_owned": 494,
-    "free_and_clear": 427,
+    "free_and_clear": 426,
     "high_equity": 1036,
-    "long_term_owned": 842,
+    "long_term_owned": 841,
     "out_of_state": 209,
     "senior_owner": 62,
     "vacant": 5
@@ -35,12 +35,12 @@
   "score_tier_distribution": {
     "Archive": 18,
     "Low": 69,
-    "Strong": 580,
-    "Workable": 2195
+    "Strong": 579,
+    "Workable": 2196
   },
   "deal_path_distribution": {
     "messy_title": 65,
-    "partial_interest": 106,
+    "partial_interest": 105,
     "sub_to": 4,
     "wholesale": 2862
   },
@@ -168825,7 +168825,7 @@
     },
     {
       "lead_id": "lead_parcel_R28903-03-38",
-      "scored_lead_id": "scored_9bb328bacc55d8eb",
+      "scored_lead_id": "scored_b6c77e24b62a451d",
       "primary_parcel_id": "R28903-03-38",
       "display_address": "402 FETTERBUSH RD, ELGIN, SC",
       "display_address_street": "402 FETTERBUSH RD",
@@ -168834,8 +168834,8 @@
       "display_address_zip": "29045",
       "display_owner": "IRMA RATCHFORD PRINGLE BROOKS",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 66,
-      "display_tier": "Strong",
+      "display_score": 60,
+      "display_tier": "Workable",
       "display_patterns": [
         "estate"
       ],
@@ -168849,20 +168849,12 @@
         "letters_testamentary"
       ],
       "display_attributes": [
-        "free_and_clear",
-        "high_equity",
-        "long_term_owned"
+        "high_equity"
       ],
       "display_deal_paths": [
-        "partial_interest",
         "wholesale"
       ],
       "display_deal_path_details": [
-        {
-          "path": "partial_interest",
-          "confidence": "high",
-          "rationale": "Estate pattern paired with intra-family transfer or long-held parcel; multiple heirs likely."
-        },
         {
           "path": "wholesale",
           "confidence": "moderate",
@@ -168873,15 +168865,15 @@
       "display_lead_status": "APPROVED_FOR_DASHBOARD",
       "display_assessed_value": 477100.0,
       "display_last_sale_price": 5.0,
-      "display_last_sale_date": "2006-03-31",
+      "display_last_sale_date": "2026-12-09",
       "display_year_built": 2002,
       "display_is_absentee_owner": false,
       "display_is_out_of_state_owner": false,
       "display_owner_mailing_address": "402 FETTERBUSH RD",
       "display_owner_mailing_city": "ELGIN",
       "display_owner_mailing_state": "SC",
-      "display_owner_mailing_zip": "290450000",
-      "display_owner_mailing": "402 FETTERBUSH RD, ELGIN, SC 29045-0000",
+      "display_owner_mailing_zip": "290459195",
+      "display_owner_mailing": "402 FETTERBUSH RD, ELGIN, SC 29045-9195",
       "display_years_tax_delinquent": null,
       "display_match_confidence": 0,
       "stack_depth": 1,
@@ -168892,7 +168884,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 11
+          "delta": 5
         }
       ],
       "evidence_ids": [],
