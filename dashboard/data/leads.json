@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T06:23:15Z",
+  "generated_at": "2026-12-14T06:26:52Z",
   "build_label": "PARTIAL_BUILD",
   "mode": "incremental",
   "county": "Richland",
@@ -20,11 +20,11 @@
   "attribute_counts": {
     "absentee": 1493,
     "entity_owned": 494,
-    "free_and_clear": 426,
+    "free_and_clear": 425,
     "high_equity": 1036,
-    "long_term_owned": 841,
+    "long_term_owned": 840,
     "out_of_state": 209,
-    "senior_owner": 62,
+    "senior_owner": 61,
     "vacant": 5
   },
   "stack_depth_distribution": {
@@ -35,12 +35,12 @@
   "score_tier_distribution": {
     "Archive": 18,
     "Low": 69,
-    "Strong": 579,
-    "Workable": 2196
+    "Strong": 578,
+    "Workable": 2197
   },
   "deal_path_distribution": {
     "messy_title": 65,
-    "partial_interest": 105,
+    "partial_interest": 104,
     "sub_to": 4,
     "wholesale": 2862
   },
@@ -26650,7 +26650,7 @@
     },
     {
       "lead_id": "lead_parcel_R09113-02-03",
-      "scored_lead_id": "scored_64b16b375bc1352c",
+      "scored_lead_id": "scored_5b229eb25a3a2d40",
       "primary_parcel_id": "R09113-02-03",
       "display_address": "1307 SUMMERVILLE AVE, COLUMBIA, SC",
       "display_address_street": "1307 SUMMERVILLE AVE",
@@ -26659,8 +26659,8 @@
       "display_address_zip": "29201",
       "display_owner": "TOBY R. BURLESON",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 67,
-      "display_tier": "Strong",
+      "display_score": 60,
+      "display_tier": "Workable",
       "display_patterns": [
         "estate"
       ],
@@ -26674,21 +26674,12 @@
         "letters_testamentary"
       ],
       "display_attributes": [
-        "free_and_clear",
-        "high_equity",
-        "long_term_owned",
-        "senior_owner"
+        "high_equity"
       ],
       "display_deal_paths": [
-        "partial_interest",
         "wholesale"
       ],
       "display_deal_path_details": [
-        {
-          "path": "partial_interest",
-          "confidence": "high",
-          "rationale": "Estate pattern paired with intra-family transfer or long-held parcel; multiple heirs likely."
-        },
         {
           "path": "wholesale",
           "confidence": "moderate",
@@ -26698,8 +26689,8 @@
       "display_title_complexity_tier": "None",
       "display_lead_status": "APPROVED_FOR_DASHBOARD",
       "display_assessed_value": 247600.0,
-      "display_last_sale_price": 71500.0,
-      "display_last_sale_date": "1985-11-01",
+      "display_last_sale_price": 5.0,
+      "display_last_sale_date": "2026-10-27",
       "display_year_built": 1925,
       "display_is_absentee_owner": false,
       "display_is_out_of_state_owner": false,
@@ -26718,7 +26709,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 12
+          "delta": 5
         }
       ],
       "evidence_ids": [],
