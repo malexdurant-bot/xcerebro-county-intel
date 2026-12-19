@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T06:32:20Z",
+  "generated_at": "2026-12-19T06:12:51Z",
   "build_label": "PARTIAL_BUILD",
   "mode": "incremental",
   "county": "Richland",
@@ -25466,7 +25466,7 @@
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-913/"
       ],
-      "display_recency_bucket": "Active"
+      "display_recency_bucket": "Aged"
     },
     {
       "lead_id": "lead_parcel_R09103-04-02",
@@ -210993,7 +210993,7 @@
     }
   ],
   "recency_distribution": {
-    "Active": 2404,
-    "Aged": 485
+    "Active": 2403,
+    "Aged": 486
   }
 }
