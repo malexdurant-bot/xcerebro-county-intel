@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T06:30:08Z",
+  "generated_at": "2026-12-21T06:41:42Z",
   "build_label": "PARTIAL_BUILD",
   "mode": "incremental",
   "county": "Richland",
@@ -19,7 +19,7 @@
   },
   "attribute_counts": {
     "absentee": 1495,
-    "entity_owned": 494,
+    "entity_owned": 495,
     "free_and_clear": 425,
     "high_equity": 1037,
     "long_term_owned": 844,
@@ -147380,7 +147380,7 @@
     },
     {
       "lead_id": "lead_parcel_R22105-03-06",
-      "scored_lead_id": "scored_13423168ad94768f",
+      "scored_lead_id": "scored_1229ec36d2ddbf86",
       "primary_parcel_id": "R22105-03-06",
       "display_address": "3644 LEESBURG RD, HOPKINS, SC",
       "display_address_street": "3644 LEESBURG RD",
@@ -147389,7 +147389,7 @@
       "display_address_zip": "29061",
       "display_owner": "FOUR STAR REALTY INC",
       "display_owner_type": "ENTITY",
-      "display_score": 58,
+      "display_score": 60,
       "display_tier": "Workable",
       "display_patterns": [
         "tax"
@@ -147404,7 +147404,8 @@
         "tax_foreclosure_notice"
       ],
       "display_attributes": [
-        "absentee"
+        "absentee",
+        "entity_owned"
       ],
       "display_deal_paths": [
         "wholesale"
@@ -147420,15 +147421,15 @@
       "display_lead_status": "APPROVED_FOR_DASHBOARD",
       "display_assessed_value": 73800.0,
       "display_last_sale_price": 130000.0,
-      "display_last_sale_date": "2013-07-26",
+      "display_last_sale_date": "2026-09-23",
       "display_year_built": 1940,
       "display_is_absentee_owner": true,
       "display_is_out_of_state_owner": false,
-      "display_owner_mailing_address": "128 GRANT RD",
-      "display_owner_mailing_city": "HOPKINS",
+      "display_owner_mailing_address": "6134 YORKRIDGE DR",
+      "display_owner_mailing_city": "WEDGEFIELD",
       "display_owner_mailing_state": "SC",
-      "display_owner_mailing_zip": "290618871",
-      "display_owner_mailing": "128 GRANT RD, HOPKINS, SC 29061-8871",
+      "display_owner_mailing_zip": "291689736",
+      "display_owner_mailing": "6134 YORKRIDGE DR, WEDGEFIELD, SC 29168-9736",
       "display_years_tax_delinquent": null,
       "display_match_confidence": 0,
       "stack_depth": 1,
@@ -147439,7 +147440,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 3
+          "delta": 5
         }
       ],
       "evidence_ids": [],
