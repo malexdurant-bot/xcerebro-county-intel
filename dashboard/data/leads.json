@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-12-23T14:33:07Z",
+  "generated_at": "2026-12-24T18:29:54Z",
   "build_label": "PARTIAL_BUILD",
   "mode": "incremental",
   "county": "Richland",
   "state": "SC",
   "semantic_verdict": "DEPLOY_OK",
-  "lead_total": 2889,
+  "lead_total": 2891,
   "enrichment_breakdown": {
-    "ENRICHED": 2570,
-    "UNENRICHED": 319
+    "ENRICHED": 2571,
+    "UNENRICHED": 320
   },
   "pattern_counts": {
     "estate": 504,
     "foreclosure": 26,
     "lien": 31,
-    "lis_pendens": 72,
+    "lis_pendens": 74,
     "tax": 2265
   },
   "attribute_counts": {
-    "absentee": 1495,
+    "absentee": 1496,
     "entity_owned": 495,
     "free_and_clear": 425,
     "high_equity": 1037,
     "long_term_owned": 844,
     "out_of_state": 210,
     "senior_owner": 61,
-    "vacant": 5
+    "vacant": 6
   },
   "stack_depth_distribution": {
-    "1": 2881,
+    "1": 2883,
     "2": 7,
     "3": 1
   },
   "score_tier_distribution": {
     "Archive": 18,
-    "Low": 75,
+    "Low": 77,
     "Strong": 580,
     "Workable": 2216
   },
   "deal_path_distribution": {
-    "messy_title": 71,
+    "messy_title": 73,
     "partial_interest": 105,
     "sub_to": 6,
-    "wholesale": 2889
+    "wholesale": 2891
   },
   "records": [
     {
@@ -108,7 +108,8 @@
       "review_flags": [],
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/masters-sales-317/"
+        "https://www.thecolumbiastar.com/articles/masters-sales-317/",
+        "https://www.thecolumbiastar.com/articles/masters-sales-318/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -630,7 +631,8 @@
       "review_flags": [],
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/masters-sales-317/"
+        "https://www.thecolumbiastar.com/articles/masters-sales-317/",
+        "https://www.thecolumbiastar.com/articles/masters-sales-318/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -926,6 +928,88 @@
       "display_recency_bucket": "Active"
     },
     {
+      "lead_id": "lead_parcel_22713-01-03",
+      "scored_lead_id": "scored_5bdb7d65bf8f7a14",
+      "primary_parcel_id": "22713-01-03",
+      "display_address": "3851 PERCIVAL RD, COLUMBIA, SC",
+      "display_address_street": "3851 PERCIVAL RD",
+      "display_address_city": "COLUMBIA",
+      "display_address_state": "SC",
+      "display_address_zip": "29223",
+      "display_owner": "Jaylin Cunningham-Smith",
+      "display_owner_type": "INDIVIDUAL",
+      "display_score": 43,
+      "display_tier": "Low",
+      "display_patterns": [
+        "lis_pendens"
+      ],
+      "stack_contrib_patterns": [
+        "lis_pendens"
+      ],
+      "display_pattern_set": [
+        "lis_pendens"
+      ],
+      "display_doc_types": [
+        "lis_pendens"
+      ],
+      "display_attributes": [
+        "absentee",
+        "vacant"
+      ],
+      "display_deal_paths": [
+        "messy_title",
+        "wholesale"
+      ],
+      "display_deal_path_details": [
+        {
+          "path": "messy_title",
+          "confidence": "moderate",
+          "rationale": "Lis pendens filed — pending litigation clouds title; curative work required before closing."
+        },
+        {
+          "path": "wholesale",
+          "confidence": "moderate",
+          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
+        }
+      ],
+      "display_title_complexity_tier": "None",
+      "display_lead_status": "REVIEW_REQUIRED",
+      "display_assessed_value": 168000.0,
+      "display_last_sale_price": 139900.0,
+      "display_last_sale_date": "2013-09-27",
+      "display_year_built": 2013,
+      "display_is_absentee_owner": true,
+      "display_is_out_of_state_owner": false,
+      "display_owner_mailing_address": "101 DEER LAKE DR",
+      "display_owner_mailing_city": "COLUMBIA",
+      "display_owner_mailing_state": "SC",
+      "display_owner_mailing_zip": "292290000",
+      "display_owner_mailing": "101 DEER LAKE DR, COLUMBIA, SC 29229-0000",
+      "display_years_tax_delinquent": null,
+      "display_match_confidence": 0,
+      "stack_depth": 1,
+      "score_reasons": [
+        {
+          "factor": "base_LIS_PENDENS",
+          "delta": 35
+        },
+        {
+          "factor": "attribute_bonus",
+          "delta": 8
+        }
+      ],
+      "evidence_ids": [],
+      "primary_event_date": "2026-08-18",
+      "review_flags": [
+        "lis_pendens_review"
+      ],
+      "enrichment_status": "ENRICHED",
+      "primary_source_urls": [
+        "https://www.thecolumbiastar.com/articles/public-notices-1868/"
+      ],
+      "display_recency_bucket": "Aged"
+    },
+    {
       "lead_id": "lead_parcel_22713-01-35",
       "scored_lead_id": "scored_b6d230e06b1ab446",
       "primary_parcel_id": "22713-01-35",
@@ -1002,7 +1086,8 @@
       ],
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/public-notices-1866/"
+        "https://www.thecolumbiastar.com/articles/public-notices-1866/",
+        "https://www.thecolumbiastar.com/articles/public-notices-1868/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -1276,7 +1361,8 @@
       "review_flags": [],
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/masters-sales-317/"
+        "https://www.thecolumbiastar.com/articles/masters-sales-317/",
+        "https://www.thecolumbiastar.com/articles/masters-sales-318/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -7757,7 +7843,8 @@
       "review_flags": [],
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/masters-sales-317/"
+        "https://www.thecolumbiastar.com/articles/masters-sales-317/",
+        "https://www.thecolumbiastar.com/articles/masters-sales-318/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -19388,7 +19475,8 @@
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/masters-sales-311/",
         "https://www.thecolumbiastar.com/articles/masters-sales-312/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-317/"
+        "https://www.thecolumbiastar.com/articles/masters-sales-317/",
+        "https://www.thecolumbiastar.com/articles/masters-sales-318/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -41051,7 +41139,8 @@
       ],
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/public-notices-1866/"
+        "https://www.thecolumbiastar.com/articles/public-notices-1866/",
+        "https://www.thecolumbiastar.com/articles/public-notices-1868/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -93159,6 +93248,81 @@
       "display_recency_bucket": "Active"
     },
     {
+      "lead_id": "lead_parcel_R14208-",
+      "scored_lead_id": "scored_83723f581ddbf962",
+      "primary_parcel_id": "R14208-",
+      "display_address": "",
+      "display_address_street": null,
+      "display_address_city": null,
+      "display_address_state": null,
+      "display_address_zip": null,
+      "display_owner": "IDA TAYLOR BRITTINGHAM",
+      "display_owner_type": "INDIVIDUAL",
+      "display_score": 35,
+      "display_tier": "Low",
+      "display_patterns": [
+        "lis_pendens"
+      ],
+      "stack_contrib_patterns": [
+        "lis_pendens"
+      ],
+      "display_pattern_set": [
+        "lis_pendens"
+      ],
+      "display_doc_types": [
+        "lis_pendens"
+      ],
+      "display_attributes": [],
+      "display_deal_paths": [
+        "messy_title",
+        "wholesale"
+      ],
+      "display_deal_path_details": [
+        {
+          "path": "messy_title",
+          "confidence": "moderate",
+          "rationale": "Lis pendens filed — pending litigation clouds title; curative work required before closing."
+        },
+        {
+          "path": "wholesale",
+          "confidence": "moderate",
+          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
+        }
+      ],
+      "display_title_complexity_tier": "None",
+      "display_lead_status": "REVIEW_REQUIRED",
+      "display_assessed_value": null,
+      "display_last_sale_price": null,
+      "display_last_sale_date": null,
+      "display_year_built": null,
+      "display_is_absentee_owner": null,
+      "display_is_out_of_state_owner": null,
+      "display_owner_mailing_address": null,
+      "display_owner_mailing_city": null,
+      "display_owner_mailing_state": null,
+      "display_owner_mailing_zip": null,
+      "display_owner_mailing": "",
+      "display_years_tax_delinquent": null,
+      "display_match_confidence": 0,
+      "stack_depth": 1,
+      "score_reasons": [
+        {
+          "factor": "base_LIS_PENDENS",
+          "delta": 35
+        }
+      ],
+      "evidence_ids": [],
+      "primary_event_date": null,
+      "review_flags": [
+        "lis_pendens_review"
+      ],
+      "enrichment_status": "UNENRICHED",
+      "primary_source_urls": [
+        "https://www.thecolumbiastar.com/articles/public-notices-1868/"
+      ],
+      "display_recency_bucket": "Active"
+    },
+    {
       "lead_id": "lead_parcel_R14208-02-21",
       "scored_lead_id": "scored_27aeac04d496ec48",
       "primary_parcel_id": "R14208-02-21",
@@ -105514,7 +105678,8 @@
       "review_flags": [],
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/masters-sales-317/"
+        "https://www.thecolumbiastar.com/articles/masters-sales-317/",
+        "https://www.thecolumbiastar.com/articles/masters-sales-318/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -120238,7 +120403,8 @@
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/public-notices-1864/",
-        "https://www.thecolumbiastar.com/articles/public-notices-1866/"
+        "https://www.thecolumbiastar.com/articles/public-notices-1866/",
+        "https://www.thecolumbiastar.com/articles/public-notices-1868/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -122657,7 +122823,8 @@
       "review_flags": [],
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/masters-sales-317/"
+        "https://www.thecolumbiastar.com/articles/masters-sales-317/",
+        "https://www.thecolumbiastar.com/articles/masters-sales-318/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -130652,7 +130819,8 @@
       "review_flags": [],
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/masters-sales-317/"
+        "https://www.thecolumbiastar.com/articles/masters-sales-317/",
+        "https://www.thecolumbiastar.com/articles/masters-sales-318/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -130918,11 +131086,11 @@
       "display_year_built": null,
       "display_is_absentee_owner": true,
       "display_is_out_of_state_owner": false,
-      "display_owner_mailing_address": "130 MCSWAIN D",
-      "display_owner_mailing_city": "WEST COLUMBIA",
+      "display_owner_mailing_address": "PO BOX 626",
+      "display_owner_mailing_city": "BLYTHEWOOD",
       "display_owner_mailing_state": "SC",
-      "display_owner_mailing_zip": "291690000",
-      "display_owner_mailing": "130 MCSWAIN D, WEST COLUMBIA, SC 29169-0000",
+      "display_owner_mailing_zip": "290160626",
+      "display_owner_mailing": "PO BOX 626, BLYTHEWOOD, SC 29016-0626",
       "display_years_tax_delinquent": null,
       "display_match_confidence": 0,
       "stack_depth": 1,
@@ -134298,7 +134466,8 @@
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/public-notices-1864/",
-        "https://www.thecolumbiastar.com/articles/public-notices-1866/"
+        "https://www.thecolumbiastar.com/articles/public-notices-1866/",
+        "https://www.thecolumbiastar.com/articles/public-notices-1868/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -151384,7 +151553,8 @@
       ],
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/public-notices-1866/"
+        "https://www.thecolumbiastar.com/articles/public-notices-1866/",
+        "https://www.thecolumbiastar.com/articles/public-notices-1868/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -189292,7 +189462,8 @@
       "review_flags": [],
       "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/masters-sales-317/"
+        "https://www.thecolumbiastar.com/articles/masters-sales-317/",
+        "https://www.thecolumbiastar.com/articles/masters-sales-318/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -189512,7 +189683,8 @@
       "review_flags": [],
       "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/masters-sales-317/"
+        "https://www.thecolumbiastar.com/articles/masters-sales-317/",
+        "https://www.thecolumbiastar.com/articles/masters-sales-318/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -190495,7 +190667,8 @@
       ],
       "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/public-notices-1866/"
+        "https://www.thecolumbiastar.com/articles/public-notices-1866/",
+        "https://www.thecolumbiastar.com/articles/public-notices-1868/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -190714,7 +190887,8 @@
       "review_flags": [],
       "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/masters-sales-317/"
+        "https://www.thecolumbiastar.com/articles/masters-sales-317/",
+        "https://www.thecolumbiastar.com/articles/masters-sales-318/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -194451,7 +194625,8 @@
       "review_flags": [],
       "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/masters-sales-317/"
+        "https://www.thecolumbiastar.com/articles/masters-sales-317/",
+        "https://www.thecolumbiastar.com/articles/masters-sales-318/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -194605,8 +194780,8 @@
       "display_address_city": null,
       "display_address_state": null,
       "display_address_zip": null,
-      "display_owner": "Francine Rich as trustee of the Harbison Land Trust, Joel Nelson as trustee of the Harbison Land Trust, Willie Rich aka Willie Rich Sr, O.D.D. Family Revocable Trust, Harbison Community Association Inc, Unknown beneficiaries of the Harbison Land Trust",
-      "display_owner_type": "ENTITY",
+      "display_owner": "lis_pendens against unidentified party",
+      "display_owner_type": "UNKNOWN",
       "display_score": 35,
       "display_tier": "Low",
       "display_patterns": [
@@ -194663,12 +194838,15 @@
       "evidence_ids": [],
       "primary_event_date": null,
       "review_flags": [
-        "lis_pendens_commercial"
+        "parcel_resolution_review_required",
+        "matched_lead_review_reason:expected_debtor_name_type DF missing",
+        "lis_pendens_review"
       ],
       "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/public-notices-1864/",
-        "https://www.thecolumbiastar.com/articles/public-notices-1866/"
+        "https://www.thecolumbiastar.com/articles/public-notices-1866/",
+        "https://www.thecolumbiastar.com/articles/public-notices-1868/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -210994,7 +211172,7 @@
     }
   ],
   "recency_distribution": {
-    "Active": 2403,
-    "Aged": 486
+    "Active": 2404,
+    "Aged": 487
   }
 }
