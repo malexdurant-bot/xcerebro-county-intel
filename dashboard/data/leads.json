@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T22:27:52Z",
+  "generated_at": "2026-12-27T02:30:26Z",
   "build_label": "PARTIAL_BUILD",
   "mode": "incremental",
   "county": "Richland",
@@ -20,8 +20,8 @@
   "attribute_counts": {
     "absentee": 1499,
     "entity_owned": 496,
-    "free_and_clear": 428,
-    "high_equity": 1046,
+    "free_and_clear": 427,
+    "high_equity": 1045,
     "long_term_owned": 852,
     "out_of_state": 210,
     "senior_owner": 65,
@@ -35,8 +35,8 @@
   "score_tier_distribution": {
     "Archive": 18,
     "Low": 77,
-    "Strong": 583,
-    "Workable": 2250
+    "Strong": 582,
+    "Workable": 2251
   },
   "deal_path_distribution": {
     "messy_title": 73,
@@ -51081,7 +51081,7 @@
     },
     {
       "lead_id": "lead_parcel_R11406-10-03",
-      "scored_lead_id": "scored_81b5a479a7b258f3",
+      "scored_lead_id": "scored_555cc16ee416f175",
       "primary_parcel_id": "R11406-10-03",
       "display_address": "1116 PINE ST, COLUMBIA, SC",
       "display_address_street": "1116 PINE ST",
@@ -51090,8 +51090,8 @@
       "display_address_zip": "29205",
       "display_owner": "SMITH JOHN I & JOAN",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 66,
-      "display_tier": "Strong",
+      "display_score": 58,
+      "display_tier": "Workable",
       "display_patterns": [
         "tax"
       ],
@@ -51105,8 +51105,6 @@
         "tax_foreclosure_notice"
       ],
       "display_attributes": [
-        "free_and_clear",
-        "high_equity",
         "long_term_owned"
       ],
       "display_deal_paths": [
@@ -51121,7 +51119,7 @@
       ],
       "display_title_complexity_tier": "None",
       "display_lead_status": "APPROVED_FOR_DASHBOARD",
-      "display_assessed_value": 95400.0,
+      "display_assessed_value": 10600.0,
       "display_last_sale_price": 34000.0,
       "display_last_sale_date": "1980-11-01",
       "display_year_built": 1940,
@@ -51142,7 +51140,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 11
+          "delta": 3
         }
       ],
       "evidence_ids": [],
