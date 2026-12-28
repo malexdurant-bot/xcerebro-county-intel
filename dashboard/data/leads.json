@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T06:15:47Z",
+  "generated_at": "2026-12-28T06:29:58Z",
   "build_label": "PARTIAL_BUILD",
   "mode": "incremental",
   "county": "Richland",
@@ -18,11 +18,11 @@
     "tax": 2265
   },
   "attribute_counts": {
-    "absentee": 1499,
+    "absentee": 1498,
     "entity_owned": 496,
     "free_and_clear": 427,
     "high_equity": 1045,
-    "long_term_owned": 852,
+    "long_term_owned": 851,
     "out_of_state": 210,
     "senior_owner": 65,
     "vacant": 6
@@ -50446,7 +50446,7 @@
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
       ],
-      "display_recency_bucket": "Active"
+      "display_recency_bucket": "Aged"
     },
     {
       "lead_id": "lead_parcel_R11394-01-18",
@@ -142874,7 +142874,7 @@
     },
     {
       "lead_id": "lead_parcel_R21900-11-05",
-      "scored_lead_id": "scored_a5669d7eb096e4ad",
+      "scored_lead_id": "scored_5c9a5d828273ebe3",
       "primary_parcel_id": "R21900-11-05",
       "display_address": "W OF TROTTER RD SC, SC",
       "display_address_street": "W OF TROTTER RD SC",
@@ -142883,7 +142883,7 @@
       "display_address_zip": "",
       "display_owner": "DAVIS HAROLD S &",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 61,
+      "display_score": 55,
       "display_tier": "Workable",
       "display_patterns": [
         "tax"
@@ -142897,10 +142897,7 @@
       "display_doc_types": [
         "tax_foreclosure_notice"
       ],
-      "display_attributes": [
-        "absentee",
-        "long_term_owned"
-      ],
+      "display_attributes": [],
       "display_deal_paths": [
         "wholesale"
       ],
@@ -142913,17 +142910,17 @@
       ],
       "display_title_complexity_tier": "None",
       "display_lead_status": "APPROVED_FOR_DASHBOARD",
-      "display_assessed_value": 3800.0,
-      "display_last_sale_price": 65845.0,
-      "display_last_sale_date": "1991-10-16",
+      "display_assessed_value": null,
+      "display_last_sale_price": null,
+      "display_last_sale_date": null,
       "display_year_built": null,
-      "display_is_absentee_owner": true,
-      "display_is_out_of_state_owner": false,
-      "display_owner_mailing_address": "1628 LAKE RD",
-      "display_owner_mailing_city": "RIDGEWAY",
-      "display_owner_mailing_state": "SC",
-      "display_owner_mailing_zip": "291300000",
-      "display_owner_mailing": "1628 LAKE RD, RIDGEWAY, SC 29130-0000",
+      "display_is_absentee_owner": null,
+      "display_is_out_of_state_owner": null,
+      "display_owner_mailing_address": "",
+      "display_owner_mailing_city": "",
+      "display_owner_mailing_state": "",
+      "display_owner_mailing_zip": "",
+      "display_owner_mailing": "",
       "display_years_tax_delinquent": null,
       "display_match_confidence": 0,
       "stack_depth": 1,
@@ -142931,10 +142928,6 @@
         {
           "factor": "base_TAX_FORECLOSURE_NOTICE",
           "delta": 55
-        },
-        {
-          "factor": "attribute_bonus",
-          "delta": 6
         }
       ],
       "evidence_ids": [],
@@ -213827,7 +213820,7 @@
     }
   ],
   "recency_distribution": {
-    "Active": 2411,
-    "Aged": 517
+    "Active": 2410,
+    "Aged": 518
   }
 }
