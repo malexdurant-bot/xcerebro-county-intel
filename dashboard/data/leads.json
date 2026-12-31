@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T06:28:03Z",
+  "generated_at": "2026-12-31T06:31:28Z",
   "build_label": "PARTIAL_BUILD",
   "mode": "incremental",
   "county": "Richland",
@@ -19,11 +19,11 @@
   },
   "attribute_counts": {
     "absentee": 1498,
-    "entity_owned": 496,
+    "entity_owned": 495,
     "free_and_clear": 427,
     "high_equity": 1045,
     "long_term_owned": 851,
-    "out_of_state": 210,
+    "out_of_state": 211,
     "senior_owner": 65,
     "vacant": 6
   },
@@ -121319,10 +121319,10 @@
       ],
       "display_attributes": [
         "absentee",
-        "entity_owned",
         "free_and_clear",
         "high_equity",
-        "long_term_owned"
+        "long_term_owned",
+        "out_of_state"
       ],
       "display_deal_paths": [
         "wholesale"
@@ -121341,12 +121341,12 @@
       "display_last_sale_date": "2011-09-08",
       "display_year_built": null,
       "display_is_absentee_owner": true,
-      "display_is_out_of_state_owner": false,
-      "display_owner_mailing_address": "PO BOX 50830",
-      "display_owner_mailing_city": "COLUMBIA",
-      "display_owner_mailing_state": "SC",
-      "display_owner_mailing_zip": "292500830",
-      "display_owner_mailing": "PO BOX 50830, COLUMBIA, SC 29250-0830",
+      "display_is_out_of_state_owner": true,
+      "display_owner_mailing_address": "1300 SOUTH BLVD STE 30934",
+      "display_owner_mailing_city": "CHARLOTTE",
+      "display_owner_mailing_state": "NC",
+      "display_owner_mailing_zip": "282034280",
+      "display_owner_mailing": "1300 SOUTH BLVD STE 30934, CHARLOTTE, NC 28203-4280",
       "display_years_tax_delinquent": null,
       "display_match_confidence": 0,
       "stack_depth": 1,
