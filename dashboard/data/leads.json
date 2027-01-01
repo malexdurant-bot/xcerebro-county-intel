@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-12-31T06:31:28Z",
+  "generated_at": "2027-01-01T06:32:44Z",
   "build_label": "PARTIAL_BUILD",
   "mode": "incremental",
   "county": "Richland",
   "state": "SC",
   "semantic_verdict": "DEPLOY_OK",
-  "lead_total": 2928,
+  "lead_total": 2946,
   "enrichment_breakdown": {
-    "ENRICHED": 2591,
-    "UNENRICHED": 337
+    "ENRICHED": 2600,
+    "UNENRICHED": 346
   },
   "pattern_counts": {
-    "estate": 542,
+    "estate": 560,
     "foreclosure": 26,
     "lien": 31,
     "lis_pendens": 74,
     "tax": 2265
   },
   "attribute_counts": {
-    "absentee": 1498,
+    "absentee": 1501,
     "entity_owned": 495,
-    "free_and_clear": 427,
-    "high_equity": 1045,
-    "long_term_owned": 851,
+    "free_and_clear": 429,
+    "high_equity": 1050,
+    "long_term_owned": 857,
     "out_of_state": 211,
-    "senior_owner": 65,
+    "senior_owner": 70,
     "vacant": 6
   },
   "stack_depth_distribution": {
-    "1": 2919,
+    "1": 2937,
     "2": 8,
     "3": 1
   },
   "score_tier_distribution": {
     "Archive": 18,
     "Low": 77,
-    "Strong": 582,
-    "Workable": 2251
+    "Strong": 584,
+    "Workable": 2267
   },
   "deal_path_distribution": {
     "messy_title": 73,
-    "partial_interest": 113,
+    "partial_interest": 119,
     "sub_to": 6,
-    "wholesale": 2928
+    "wholesale": 2946
   },
   "records": [
     {
@@ -109,7 +109,8 @@
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/masters-sales-317/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-318/"
+        "https://www.thecolumbiastar.com/articles/masters-sales-318/",
+        "https://www.thecolumbiastar.com/articles/masters-sales-319/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -632,7 +633,8 @@
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/masters-sales-317/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-318/"
+        "https://www.thecolumbiastar.com/articles/masters-sales-318/",
+        "https://www.thecolumbiastar.com/articles/masters-sales-319/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -1005,7 +1007,8 @@
       ],
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/public-notices-1868/"
+        "https://www.thecolumbiastar.com/articles/public-notices-1868/",
+        "https://www.thecolumbiastar.com/articles/public-notices-1870/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -1087,7 +1090,8 @@
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/public-notices-1866/",
-        "https://www.thecolumbiastar.com/articles/public-notices-1868/"
+        "https://www.thecolumbiastar.com/articles/public-notices-1868/",
+        "https://www.thecolumbiastar.com/articles/public-notices-1870/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -1362,7 +1366,8 @@
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/masters-sales-317/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-318/"
+        "https://www.thecolumbiastar.com/articles/masters-sales-318/",
+        "https://www.thecolumbiastar.com/articles/masters-sales-319/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -5325,6 +5330,79 @@
       "display_recency_bucket": "Aged"
     },
     {
+      "lead_id": "lead_parcel_R03407-06-06",
+      "scored_lead_id": "scored_0ec6670a82d4bb36",
+      "primary_parcel_id": "R03407-06-06",
+      "display_address": "110 GLEN ROSE CIR, IRMO, SC",
+      "display_address_street": "110 GLEN ROSE CIR",
+      "display_address_city": "IRMO",
+      "display_address_state": "SC",
+      "display_address_zip": "29063",
+      "display_owner": "MARY LYNN ROTOLO",
+      "display_owner_type": "INDIVIDUAL",
+      "display_score": 60,
+      "display_tier": "Workable",
+      "display_patterns": [
+        "estate"
+      ],
+      "stack_contrib_patterns": [
+        "estate"
+      ],
+      "display_pattern_set": [
+        "estate"
+      ],
+      "display_doc_types": [
+        "letters_testamentary"
+      ],
+      "display_attributes": [
+        "high_equity"
+      ],
+      "display_deal_paths": [
+        "wholesale"
+      ],
+      "display_deal_path_details": [
+        {
+          "path": "wholesale",
+          "confidence": "moderate",
+          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
+        }
+      ],
+      "display_title_complexity_tier": "None",
+      "display_lead_status": "APPROVED_FOR_DASHBOARD",
+      "display_assessed_value": 172200.0,
+      "display_last_sale_price": 5.0,
+      "display_last_sale_date": "2016-08-17",
+      "display_year_built": 1996,
+      "display_is_absentee_owner": false,
+      "display_is_out_of_state_owner": false,
+      "display_owner_mailing_address": "110 GLEN ROSE CIR",
+      "display_owner_mailing_city": "IRMO",
+      "display_owner_mailing_state": "SC",
+      "display_owner_mailing_zip": "290630000",
+      "display_owner_mailing": "110 GLEN ROSE CIR, IRMO, SC 29063-0000",
+      "display_years_tax_delinquent": null,
+      "display_match_confidence": 0,
+      "stack_depth": 1,
+      "score_reasons": [
+        {
+          "factor": "base_LETTERS_TESTAMENTARY",
+          "delta": 55
+        },
+        {
+          "factor": "attribute_bonus",
+          "delta": 5
+        }
+      ],
+      "evidence_ids": [],
+      "primary_event_date": "2026-12-21",
+      "review_flags": [],
+      "enrichment_status": "ENRICHED",
+      "primary_source_urls": [
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
+      ],
+      "display_recency_bucket": "Active"
+    },
+    {
       "lead_id": "lead_parcel_R03407-06-63",
       "scored_lead_id": "scored_4a3b3cd9a7057807",
       "primary_parcel_id": "R03407-06-63",
@@ -7549,7 +7627,8 @@
       "review_flags": [],
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -7771,7 +7850,8 @@
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-913/",
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -7924,9 +8004,90 @@
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/masters-sales-317/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-318/"
+        "https://www.thecolumbiastar.com/articles/masters-sales-318/",
+        "https://www.thecolumbiastar.com/articles/masters-sales-319/"
       ],
       "display_recency_bucket": "Active"
+    },
+    {
+      "lead_id": "lead_parcel_R04116-08-04",
+      "scored_lead_id": "scored_4c8d6c12ad9d5035",
+      "primary_parcel_id": "R04116-08-04",
+      "display_address": "105 BITHYNIA CIR, IRMO, SC",
+      "display_address_street": "105 BITHYNIA CIR",
+      "display_address_city": "IRMO",
+      "display_address_state": "SC",
+      "display_address_zip": "29063",
+      "display_owner": "NAN BRIGGS",
+      "display_owner_type": "INDIVIDUAL",
+      "display_score": 61,
+      "display_tier": "Workable",
+      "display_patterns": [
+        "estate"
+      ],
+      "stack_contrib_patterns": [
+        "estate"
+      ],
+      "display_pattern_set": [
+        "estate"
+      ],
+      "display_doc_types": [
+        "letters_testamentary"
+      ],
+      "display_attributes": [
+        "long_term_owned",
+        "senior_owner"
+      ],
+      "display_deal_paths": [
+        "partial_interest",
+        "wholesale"
+      ],
+      "display_deal_path_details": [
+        {
+          "path": "partial_interest",
+          "confidence": "high",
+          "rationale": "Estate pattern paired with intra-family transfer or long-held parcel; multiple heirs likely."
+        },
+        {
+          "path": "wholesale",
+          "confidence": "moderate",
+          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
+        }
+      ],
+      "display_title_complexity_tier": "None",
+      "display_lead_status": "APPROVED_FOR_DASHBOARD",
+      "display_assessed_value": 404500.0,
+      "display_last_sale_price": 356000.0,
+      "display_last_sale_date": "2001-10-24",
+      "display_year_built": 2001,
+      "display_is_absentee_owner": false,
+      "display_is_out_of_state_owner": false,
+      "display_owner_mailing_address": "105 BITHYNIA CIR",
+      "display_owner_mailing_city": "IRMO",
+      "display_owner_mailing_state": "SC",
+      "display_owner_mailing_zip": "290630000",
+      "display_owner_mailing": "105 BITHYNIA CIR, IRMO, SC 29063-0000",
+      "display_years_tax_delinquent": null,
+      "display_match_confidence": 0,
+      "stack_depth": 1,
+      "score_reasons": [
+        {
+          "factor": "base_LETTERS_TESTAMENTARY",
+          "delta": 55
+        },
+        {
+          "factor": "attribute_bonus",
+          "delta": 6
+        }
+      ],
+      "evidence_ids": [],
+      "primary_event_date": "2026-11-20",
+      "review_flags": [],
+      "enrichment_status": "ENRICHED",
+      "primary_source_urls": [
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
+      ],
+      "display_recency_bucket": "Aged"
     },
     {
       "lead_id": "lead_parcel_R04200-01-15",
@@ -10213,7 +10374,8 @@
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-913/",
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -15072,6 +15234,87 @@
       "display_recency_bucket": "Active"
     },
     {
+      "lead_id": "lead_parcel_R06112-04-07",
+      "scored_lead_id": "scored_946d84bfec5d0a67",
+      "primary_parcel_id": "R06112-04-07",
+      "display_address": "1762 HAVILAND CIR, COLUMBIA, SC",
+      "display_address_street": "1762 HAVILAND CIR",
+      "display_address_city": "COLUMBIA",
+      "display_address_state": "SC",
+      "display_address_zip": "29210",
+      "display_owner": "LAWRENCE MICHAEL WURTZ",
+      "display_owner_type": "INDIVIDUAL",
+      "display_score": 64,
+      "display_tier": "Workable",
+      "display_patterns": [
+        "estate"
+      ],
+      "stack_contrib_patterns": [
+        "estate"
+      ],
+      "display_pattern_set": [
+        "estate"
+      ],
+      "display_doc_types": [
+        "letters_testamentary"
+      ],
+      "display_attributes": [
+        "absentee",
+        "long_term_owned",
+        "senior_owner"
+      ],
+      "display_deal_paths": [
+        "partial_interest",
+        "wholesale"
+      ],
+      "display_deal_path_details": [
+        {
+          "path": "partial_interest",
+          "confidence": "high",
+          "rationale": "Estate pattern paired with intra-family transfer or long-held parcel; multiple heirs likely."
+        },
+        {
+          "path": "wholesale",
+          "confidence": "moderate",
+          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
+        }
+      ],
+      "display_title_complexity_tier": "None",
+      "display_lead_status": "APPROVED_FOR_DASHBOARD",
+      "display_assessed_value": 85300.0,
+      "display_last_sale_price": 68900.0,
+      "display_last_sale_date": "1999-04-01",
+      "display_year_built": 1968,
+      "display_is_absentee_owner": true,
+      "display_is_out_of_state_owner": false,
+      "display_owner_mailing_address": "1762 HAVILAND CR",
+      "display_owner_mailing_city": "COLUMBIA",
+      "display_owner_mailing_state": "SC",
+      "display_owner_mailing_zip": "292230000",
+      "display_owner_mailing": "1762 HAVILAND CR, COLUMBIA, SC 29223-0000",
+      "display_years_tax_delinquent": null,
+      "display_match_confidence": 0,
+      "stack_depth": 1,
+      "score_reasons": [
+        {
+          "factor": "base_LETTERS_TESTAMENTARY",
+          "delta": 55
+        },
+        {
+          "factor": "attribute_bonus",
+          "delta": 9
+        }
+      ],
+      "evidence_ids": [],
+      "primary_event_date": "2026-12-18",
+      "review_flags": [],
+      "enrichment_status": "ENRICHED",
+      "primary_source_urls": [
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
+      ],
+      "display_recency_bucket": "Aged"
+    },
+    {
       "lead_id": "lead_parcel_R06112-06-78",
       "scored_lead_id": "scored_41f9953366e2e660",
       "primary_parcel_id": "R06112-06-78",
@@ -18225,6 +18468,87 @@
       "display_recency_bucket": "Active"
     },
     {
+      "lead_id": "lead_parcel_R07381-03-21",
+      "scored_lead_id": "scored_318ae10893bc378d",
+      "primary_parcel_id": "R07381-03-21",
+      "display_address": "1100 SKYLAND DR N6 APT, COLUMBIA, SC",
+      "display_address_street": "1100 SKYLAND DR N6 APT",
+      "display_address_city": "COLUMBIA",
+      "display_address_state": "SC",
+      "display_address_zip": "29210",
+      "display_owner": "SUSAN M. ERB",
+      "display_owner_type": "INDIVIDUAL",
+      "display_score": 64,
+      "display_tier": "Workable",
+      "display_patterns": [
+        "estate"
+      ],
+      "stack_contrib_patterns": [
+        "estate"
+      ],
+      "display_pattern_set": [
+        "estate"
+      ],
+      "display_doc_types": [
+        "letters_testamentary"
+      ],
+      "display_attributes": [
+        "absentee",
+        "long_term_owned",
+        "senior_owner"
+      ],
+      "display_deal_paths": [
+        "partial_interest",
+        "wholesale"
+      ],
+      "display_deal_path_details": [
+        {
+          "path": "partial_interest",
+          "confidence": "high",
+          "rationale": "Estate pattern paired with intra-family transfer or long-held parcel; multiple heirs likely."
+        },
+        {
+          "path": "wholesale",
+          "confidence": "moderate",
+          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
+        }
+      ],
+      "display_title_complexity_tier": "None",
+      "display_lead_status": "APPROVED_FOR_DASHBOARD",
+      "display_assessed_value": 39100.0,
+      "display_last_sale_price": 39990.0,
+      "display_last_sale_date": "1982-09-01",
+      "display_year_built": 1973,
+      "display_is_absentee_owner": true,
+      "display_is_out_of_state_owner": false,
+      "display_owner_mailing_address": "1100 SKYLAND DR UNIT N-6",
+      "display_owner_mailing_city": "COLUMBIA",
+      "display_owner_mailing_state": "SC",
+      "display_owner_mailing_zip": "292100000",
+      "display_owner_mailing": "1100 SKYLAND DR UNIT N-6, COLUMBIA, SC 29210-0000",
+      "display_years_tax_delinquent": null,
+      "display_match_confidence": 0,
+      "stack_depth": 1,
+      "score_reasons": [
+        {
+          "factor": "base_LETTERS_TESTAMENTARY",
+          "delta": 55
+        },
+        {
+          "factor": "attribute_bonus",
+          "delta": 9
+        }
+      ],
+      "evidence_ids": [],
+      "primary_event_date": "2026-12-31",
+      "review_flags": [],
+      "enrichment_status": "ENRICHED",
+      "primary_source_urls": [
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
+      ],
+      "display_recency_bucket": "Active"
+    },
+    {
       "lead_id": "lead_parcel_R07382-01-11",
       "scored_lead_id": "scored_e44757b87d49fc78",
       "primary_parcel_id": "R07382-01-11",
@@ -19557,7 +19881,8 @@
         "https://www.thecolumbiastar.com/articles/masters-sales-311/",
         "https://www.thecolumbiastar.com/articles/masters-sales-312/",
         "https://www.thecolumbiastar.com/articles/masters-sales-317/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-318/"
+        "https://www.thecolumbiastar.com/articles/masters-sales-318/",
+        "https://www.thecolumbiastar.com/articles/masters-sales-319/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -25634,7 +25959,8 @@
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-913/",
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -30873,7 +31199,8 @@
       "review_flags": [],
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -41289,7 +41616,8 @@
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/public-notices-1866/",
-        "https://www.thecolumbiastar.com/articles/public-notices-1868/"
+        "https://www.thecolumbiastar.com/articles/public-notices-1868/",
+        "https://www.thecolumbiastar.com/articles/public-notices-1870/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -50444,7 +50772,8 @@
       "review_flags": [],
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -54379,7 +54708,8 @@
       "review_flags": [],
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -78443,6 +78773,79 @@
       "display_recency_bucket": "Active"
     },
     {
+      "lead_id": "lead_parcel_R12300-02-28",
+      "scored_lead_id": "scored_a6422364f3264823",
+      "primary_parcel_id": "R12300-02-28",
+      "display_address": "118 SWYGERT LN, BLYTHEWOOD, SC",
+      "display_address_street": "118 SWYGERT LN",
+      "display_address_city": "BLYTHEWOOD",
+      "display_address_state": "SC",
+      "display_address_zip": "29016",
+      "display_owner": "JOEL EDWARD FULMER",
+      "display_owner_type": "INDIVIDUAL",
+      "display_score": 60,
+      "display_tier": "Workable",
+      "display_patterns": [
+        "estate"
+      ],
+      "stack_contrib_patterns": [
+        "estate"
+      ],
+      "display_pattern_set": [
+        "estate"
+      ],
+      "display_doc_types": [
+        "letters_testamentary"
+      ],
+      "display_attributes": [
+        "high_equity"
+      ],
+      "display_deal_paths": [
+        "wholesale"
+      ],
+      "display_deal_path_details": [
+        {
+          "path": "wholesale",
+          "confidence": "moderate",
+          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
+        }
+      ],
+      "display_title_complexity_tier": "None",
+      "display_lead_status": "APPROVED_FOR_DASHBOARD",
+      "display_assessed_value": 121400.0,
+      "display_last_sale_price": 5.0,
+      "display_last_sale_date": "2025-01-21",
+      "display_year_built": 1967,
+      "display_is_absentee_owner": false,
+      "display_is_out_of_state_owner": false,
+      "display_owner_mailing_address": "118 SWYGERT LN",
+      "display_owner_mailing_city": "BLYTHEWOOD",
+      "display_owner_mailing_state": "SC",
+      "display_owner_mailing_zip": "290167774",
+      "display_owner_mailing": "118 SWYGERT LN, BLYTHEWOOD, SC 29016-7774",
+      "display_years_tax_delinquent": null,
+      "display_match_confidence": 0,
+      "stack_depth": 1,
+      "score_reasons": [
+        {
+          "factor": "base_LETTERS_TESTAMENTARY",
+          "delta": 55
+        },
+        {
+          "factor": "attribute_bonus",
+          "delta": 5
+        }
+      ],
+      "evidence_ids": [],
+      "primary_event_date": "2026-12-18",
+      "review_flags": [],
+      "enrichment_status": "ENRICHED",
+      "primary_source_urls": [
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
+      ],
+      "display_recency_bucket": "Aged"
+    },
+    {
       "lead_id": "lead_parcel_R12300-08-09",
       "scored_lead_id": "scored_bcd6d1a29f299c88",
       "primary_parcel_id": "R12300-08-09",
@@ -82411,7 +82814,8 @@
       "review_flags": [],
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -84618,7 +85022,8 @@
       "review_flags": [],
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -85007,7 +85412,8 @@
       "review_flags": [],
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -93838,7 +94244,8 @@
       ],
       "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/public-notices-1868/"
+        "https://www.thecolumbiastar.com/articles/public-notices-1868/",
+        "https://www.thecolumbiastar.com/articles/public-notices-1870/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -100954,7 +101361,8 @@
       "review_flags": [],
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -106274,7 +106682,8 @@
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/masters-sales-317/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-318/"
+        "https://www.thecolumbiastar.com/articles/masters-sales-318/",
+        "https://www.thecolumbiastar.com/articles/masters-sales-319/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -123352,7 +123761,8 @@
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-913/",
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -123420,7 +123830,8 @@
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/masters-sales-317/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-318/"
+        "https://www.thecolumbiastar.com/articles/masters-sales-318/",
+        "https://www.thecolumbiastar.com/articles/masters-sales-319/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -124225,7 +124636,8 @@
       "review_flags": [],
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -131489,7 +131901,8 @@
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/masters-sales-317/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-318/"
+        "https://www.thecolumbiastar.com/articles/masters-sales-318/",
+        "https://www.thecolumbiastar.com/articles/masters-sales-319/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -133948,6 +134361,85 @@
       "display_recency_bucket": "Active"
     },
     {
+      "lead_id": "lead_parcel_R20016-06-01",
+      "scored_lead_id": "scored_ccfbf81a97614c3b",
+      "primary_parcel_id": "R20016-06-01",
+      "display_address": "2209 WESTBRANCH RD, COLUMBIA, SC",
+      "display_address_street": "2209 WESTBRANCH RD",
+      "display_address_city": "COLUMBIA",
+      "display_address_state": "SC",
+      "display_address_zip": "29223",
+      "display_owner": "LISA MARIE HINSBERG",
+      "display_owner_type": "INDIVIDUAL",
+      "display_score": 58,
+      "display_tier": "Workable",
+      "display_patterns": [
+        "estate"
+      ],
+      "stack_contrib_patterns": [
+        "estate"
+      ],
+      "display_pattern_set": [
+        "estate"
+      ],
+      "display_doc_types": [
+        "letters_testamentary"
+      ],
+      "display_attributes": [
+        "long_term_owned"
+      ],
+      "display_deal_paths": [
+        "partial_interest",
+        "wholesale"
+      ],
+      "display_deal_path_details": [
+        {
+          "path": "partial_interest",
+          "confidence": "high",
+          "rationale": "Estate pattern paired with intra-family transfer or long-held parcel; multiple heirs likely."
+        },
+        {
+          "path": "wholesale",
+          "confidence": "moderate",
+          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
+        }
+      ],
+      "display_title_complexity_tier": "None",
+      "display_lead_status": "APPROVED_FOR_DASHBOARD",
+      "display_assessed_value": 284900.0,
+      "display_last_sale_price": 300000.0,
+      "display_last_sale_date": "2008-06-07",
+      "display_year_built": 1974,
+      "display_is_absentee_owner": false,
+      "display_is_out_of_state_owner": false,
+      "display_owner_mailing_address": "2209 WESTBRANCH RD",
+      "display_owner_mailing_city": "COLUMBIA",
+      "display_owner_mailing_state": "SC",
+      "display_owner_mailing_zip": "292230000",
+      "display_owner_mailing": "2209 WESTBRANCH RD, COLUMBIA, SC 29223-0000",
+      "display_years_tax_delinquent": null,
+      "display_match_confidence": 0,
+      "stack_depth": 1,
+      "score_reasons": [
+        {
+          "factor": "base_LETTERS_TESTAMENTARY",
+          "delta": 55
+        },
+        {
+          "factor": "attribute_bonus",
+          "delta": 3
+        }
+      ],
+      "evidence_ids": [],
+      "primary_event_date": "2026-12-02",
+      "review_flags": [],
+      "enrichment_status": "ENRICHED",
+      "primary_source_urls": [
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
+      ],
+      "display_recency_bucket": "Aged"
+    },
+    {
       "lead_id": "lead_parcel_R20100-02-17",
       "scored_lead_id": "scored_7b77d08b891dbfb2",
       "primary_parcel_id": "R20100-02-17",
@@ -135134,7 +135626,8 @@
       "review_flags": [],
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -136118,7 +136611,8 @@
       "review_flags": [],
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -136197,7 +136691,8 @@
       "review_flags": [],
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -141855,6 +142350,89 @@
       "display_recency_bucket": "Active"
     },
     {
+      "lead_id": "lead_parcel_R21615-04-38",
+      "scored_lead_id": "scored_75c6bda2006ff56d",
+      "primary_parcel_id": "R21615-04-38",
+      "display_address": "1530 CROSSHILL RD, HOPKINS, SC",
+      "display_address_street": "1530 CROSSHILL RD",
+      "display_address_city": "HOPKINS",
+      "display_address_state": "SC",
+      "display_address_zip": "29061",
+      "display_owner": "JIMMIE MYERS SR",
+      "display_owner_type": "INDIVIDUAL",
+      "display_score": 67,
+      "display_tier": "Strong",
+      "display_patterns": [
+        "estate"
+      ],
+      "stack_contrib_patterns": [
+        "estate"
+      ],
+      "display_pattern_set": [
+        "estate"
+      ],
+      "display_doc_types": [
+        "letters_testamentary"
+      ],
+      "display_attributes": [
+        "absentee",
+        "free_and_clear",
+        "high_equity",
+        "long_term_owned",
+        "senior_owner"
+      ],
+      "display_deal_paths": [
+        "partial_interest",
+        "wholesale"
+      ],
+      "display_deal_path_details": [
+        {
+          "path": "partial_interest",
+          "confidence": "high",
+          "rationale": "Estate pattern paired with intra-family transfer or long-held parcel; multiple heirs likely."
+        },
+        {
+          "path": "wholesale",
+          "confidence": "moderate",
+          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
+        }
+      ],
+      "display_title_complexity_tier": "None",
+      "display_lead_status": "APPROVED_FOR_DASHBOARD",
+      "display_assessed_value": 11700.0,
+      "display_last_sale_price": 1000.0,
+      "display_last_sale_date": "1985-06-01",
+      "display_year_built": 1974,
+      "display_is_absentee_owner": true,
+      "display_is_out_of_state_owner": false,
+      "display_owner_mailing_address": "6157 CABIN CREEK RD",
+      "display_owner_mailing_city": "HOPKINS",
+      "display_owner_mailing_state": "SC",
+      "display_owner_mailing_zip": "290610000",
+      "display_owner_mailing": "6157 CABIN CREEK RD, HOPKINS, SC 29061-0000",
+      "display_years_tax_delinquent": null,
+      "display_match_confidence": 0,
+      "stack_depth": 1,
+      "score_reasons": [
+        {
+          "factor": "base_LETTERS_TESTAMENTARY",
+          "delta": 55
+        },
+        {
+          "factor": "attribute_bonus",
+          "delta": 12
+        }
+      ],
+      "evidence_ids": [],
+      "primary_event_date": null,
+      "review_flags": [],
+      "enrichment_status": "ENRICHED",
+      "primary_source_urls": [
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
+      ],
+      "display_recency_bucket": "Active"
+    },
+    {
       "lead_id": "lead_parcel_R21700-04-07",
       "scored_lead_id": "scored_6176a08d809f4ee9",
       "primary_parcel_id": "R21700-04-07",
@@ -145954,6 +146532,88 @@
       "display_recency_bucket": "Aged"
     },
     {
+      "lead_id": "lead_parcel_R21969-02-03",
+      "scored_lead_id": "scored_b819f3c70c87fc9d",
+      "primary_parcel_id": "R21969-02-03",
+      "display_address": "132 TWIN OAKS LN, COLUMBIA, SC",
+      "display_address_street": "132 TWIN OAKS LN",
+      "display_address_city": "COLUMBIA",
+      "display_address_state": "SC",
+      "display_address_zip": "29209",
+      "display_owner": "JUDITH A. DALY",
+      "display_owner_type": "INDIVIDUAL",
+      "display_score": 67,
+      "display_tier": "Strong",
+      "display_patterns": [
+        "estate"
+      ],
+      "stack_contrib_patterns": [
+        "estate"
+      ],
+      "display_pattern_set": [
+        "estate"
+      ],
+      "display_doc_types": [
+        "letters_testamentary"
+      ],
+      "display_attributes": [
+        "free_and_clear",
+        "high_equity",
+        "long_term_owned",
+        "senior_owner"
+      ],
+      "display_deal_paths": [
+        "partial_interest",
+        "wholesale"
+      ],
+      "display_deal_path_details": [
+        {
+          "path": "partial_interest",
+          "confidence": "high",
+          "rationale": "Estate pattern paired with intra-family transfer or long-held parcel; multiple heirs likely."
+        },
+        {
+          "path": "wholesale",
+          "confidence": "moderate",
+          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
+        }
+      ],
+      "display_title_complexity_tier": "None",
+      "display_lead_status": "APPROVED_FOR_DASHBOARD",
+      "display_assessed_value": 178300.0,
+      "display_last_sale_price": 73450.0,
+      "display_last_sale_date": "1993-03-31",
+      "display_year_built": 1993,
+      "display_is_absentee_owner": false,
+      "display_is_out_of_state_owner": false,
+      "display_owner_mailing_address": "132 TWIN OAKS LN",
+      "display_owner_mailing_city": "COLUMBIA",
+      "display_owner_mailing_state": "SC",
+      "display_owner_mailing_zip": "292090000",
+      "display_owner_mailing": "132 TWIN OAKS LN, COLUMBIA, SC 29209-0000",
+      "display_years_tax_delinquent": null,
+      "display_match_confidence": 0,
+      "stack_depth": 1,
+      "score_reasons": [
+        {
+          "factor": "base_LETTERS_TESTAMENTARY",
+          "delta": 55
+        },
+        {
+          "factor": "attribute_bonus",
+          "delta": 12
+        }
+      ],
+      "evidence_ids": [],
+      "primary_event_date": "2026-11-16",
+      "review_flags": [],
+      "enrichment_status": "ENRICHED",
+      "primary_source_urls": [
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
+      ],
+      "display_recency_bucket": "Aged"
+    },
+    {
       "lead_id": "lead_parcel_R22002-01-11",
       "scored_lead_id": "scored_885b13cc94daff1b",
       "primary_parcel_id": "R22002-01-11",
@@ -146687,7 +147347,8 @@
       "review_flags": [],
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -148519,7 +149180,8 @@
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-913/",
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -152285,7 +152947,8 @@
       "review_flags": [],
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -152598,7 +153261,8 @@
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/public-notices-1866/",
-        "https://www.thecolumbiastar.com/articles/public-notices-1868/"
+        "https://www.thecolumbiastar.com/articles/public-notices-1868/",
+        "https://www.thecolumbiastar.com/articles/public-notices-1870/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -154422,6 +155086,73 @@
       "display_recency_bucket": "Aged"
     },
     {
+      "lead_id": "lead_parcel_R23214-01-16",
+      "scored_lead_id": "scored_65b3911416fc9011",
+      "primary_parcel_id": "R23214-01-16",
+      "display_address": "2015 LAKE CAROLINA DR, COLUMBIA, SC",
+      "display_address_street": "2015 LAKE CAROLINA DR",
+      "display_address_city": "COLUMBIA",
+      "display_address_state": "SC",
+      "display_address_zip": "29229",
+      "display_owner": "TRACY RENEE BREWER",
+      "display_owner_type": "INDIVIDUAL",
+      "display_score": 55,
+      "display_tier": "Workable",
+      "display_patterns": [
+        "estate"
+      ],
+      "stack_contrib_patterns": [
+        "estate"
+      ],
+      "display_pattern_set": [
+        "estate"
+      ],
+      "display_doc_types": [
+        "letters_testamentary"
+      ],
+      "display_attributes": [],
+      "display_deal_paths": [
+        "wholesale"
+      ],
+      "display_deal_path_details": [
+        {
+          "path": "wholesale",
+          "confidence": "moderate",
+          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
+        }
+      ],
+      "display_title_complexity_tier": "None",
+      "display_lead_status": "APPROVED_FOR_DASHBOARD",
+      "display_assessed_value": 247400.0,
+      "display_last_sale_price": 215111.0,
+      "display_last_sale_date": "2021-06-28",
+      "display_year_built": 2007,
+      "display_is_absentee_owner": false,
+      "display_is_out_of_state_owner": false,
+      "display_owner_mailing_address": "2015 LAKE CAROLINA DR",
+      "display_owner_mailing_city": "COLUMBIA",
+      "display_owner_mailing_state": "SC",
+      "display_owner_mailing_zip": "292297030",
+      "display_owner_mailing": "2015 LAKE CAROLINA DR, COLUMBIA, SC 29229-7030",
+      "display_years_tax_delinquent": null,
+      "display_match_confidence": 0,
+      "stack_depth": 1,
+      "score_reasons": [
+        {
+          "factor": "base_LETTERS_TESTAMENTARY",
+          "delta": 55
+        }
+      ],
+      "evidence_ids": [],
+      "primary_event_date": "2026-11-20",
+      "review_flags": [],
+      "enrichment_status": "ENRICHED",
+      "primary_source_urls": [
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
+      ],
+      "display_recency_bucket": "Aged"
+    },
+    {
       "lead_id": "lead_parcel_R23214-09-57",
       "scored_lead_id": "scored_ad5026f296449e6e",
       "primary_parcel_id": "R23214-09-57",
@@ -155287,7 +156018,8 @@
       "review_flags": [],
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -159728,7 +160460,8 @@
       "review_flags": [],
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -162714,7 +163447,8 @@
       "review_flags": [],
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -169310,7 +170044,8 @@
       "review_flags": [],
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -171809,7 +172544,7 @@
     },
     {
       "lead_id": "lead_parcel_R28906-15-10",
-      "scored_lead_id": "scored_4097fe30827d0ea5",
+      "scored_lead_id": "scored_83d5d29bc5ed8d51",
       "primary_parcel_id": "R28906-15-10",
       "display_address": "207 DOE MEADOW LN, ELGIN, SC",
       "display_address_street": "207 DOE MEADOW LN",
@@ -171818,7 +172553,7 @@
       "display_address_zip": "29045",
       "display_owner": "CECELIA EADON MOONEYHAN",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 55,
+      "display_score": 60,
       "display_tier": "Workable",
       "display_patterns": [
         "estate"
@@ -171832,7 +172567,9 @@
       "display_doc_types": [
         "letters_testamentary"
       ],
-      "display_attributes": [],
+      "display_attributes": [
+        "high_equity"
+      ],
       "display_deal_paths": [
         "wholesale"
       ],
@@ -171846,8 +172583,8 @@
       "display_title_complexity_tier": "None",
       "display_lead_status": "APPROVED_FOR_DASHBOARD",
       "display_assessed_value": 366600.0,
-      "display_last_sale_price": 318815.0,
-      "display_last_sale_date": "2022-04-19",
+      "display_last_sale_price": 5.0,
+      "display_last_sale_date": "2026-12-02",
       "display_year_built": 2022,
       "display_is_absentee_owner": false,
       "display_is_out_of_state_owner": false,
@@ -171863,6 +172600,10 @@
         {
           "factor": "base_LETTERS_TESTAMENTARY",
           "delta": 55
+        },
+        {
+          "factor": "attribute_bonus",
+          "delta": 5
         }
       ],
       "evidence_ids": [],
@@ -176498,7 +177239,8 @@
       "review_flags": [],
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -185640,11 +186382,11 @@
       "display_year_built": 1960,
       "display_is_absentee_owner": true,
       "display_is_out_of_state_owner": false,
-      "display_owner_mailing_address": "PO BOX 45",
-      "display_owner_mailing_city": "EASTOVER",
+      "display_owner_mailing_address": "351 LEMON GROVE RD",
+      "display_owner_mailing_city": "SAINT GEORGE",
       "display_owner_mailing_state": "SC",
-      "display_owner_mailing_zip": "290440045",
-      "display_owner_mailing": "PO BOX 45, EASTOVER, SC 29044-0045",
+      "display_owner_mailing_zip": "294775909",
+      "display_owner_mailing": "351 LEMON GROVE RD, SAINT GEORGE, SC 29477-5909",
       "display_years_tax_delinquent": null,
       "display_match_confidence": 0,
       "stack_depth": 1,
@@ -188234,7 +188976,8 @@
       "review_flags": [],
       "enrichment_status": "ENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -190964,7 +191707,8 @@
       "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/masters-sales-317/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-318/"
+        "https://www.thecolumbiastar.com/articles/masters-sales-318/",
+        "https://www.thecolumbiastar.com/articles/masters-sales-319/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -191185,7 +191929,8 @@
       "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/masters-sales-317/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-318/"
+        "https://www.thecolumbiastar.com/articles/masters-sales-318/",
+        "https://www.thecolumbiastar.com/articles/masters-sales-319/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -192389,7 +193134,8 @@
       "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/masters-sales-317/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-318/"
+        "https://www.thecolumbiastar.com/articles/masters-sales-318/",
+        "https://www.thecolumbiastar.com/articles/masters-sales-319/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -196127,7 +196873,8 @@
       "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/masters-sales-317/",
-        "https://www.thecolumbiastar.com/articles/masters-sales-318/"
+        "https://www.thecolumbiastar.com/articles/masters-sales-318/",
+        "https://www.thecolumbiastar.com/articles/masters-sales-319/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -196897,7 +197644,8 @@
       "review_flags": [],
       "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -200054,6 +200802,73 @@
         "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-888/"
       ],
       "display_recency_bucket": "Aged"
+    },
+    {
+      "lead_id": "lead_unresolved_26ES4000887",
+      "scored_lead_id": "scored_361d747e50bfe633",
+      "primary_parcel_id": null,
+      "display_address": "",
+      "display_address_street": null,
+      "display_address_city": null,
+      "display_address_state": null,
+      "display_address_zip": null,
+      "display_owner": "WALTER STITT DE WOLF",
+      "display_owner_type": "INDIVIDUAL",
+      "display_score": 55,
+      "display_tier": "Workable",
+      "display_patterns": [
+        "estate"
+      ],
+      "stack_contrib_patterns": [
+        "estate"
+      ],
+      "display_pattern_set": [
+        "estate"
+      ],
+      "display_doc_types": [
+        "letters_testamentary"
+      ],
+      "display_attributes": [],
+      "display_deal_paths": [
+        "wholesale"
+      ],
+      "display_deal_path_details": [
+        {
+          "path": "wholesale",
+          "confidence": "moderate",
+          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
+        }
+      ],
+      "display_title_complexity_tier": "None",
+      "display_lead_status": "APPROVED_FOR_DASHBOARD",
+      "display_assessed_value": null,
+      "display_last_sale_price": null,
+      "display_last_sale_date": null,
+      "display_year_built": null,
+      "display_is_absentee_owner": null,
+      "display_is_out_of_state_owner": null,
+      "display_owner_mailing_address": null,
+      "display_owner_mailing_city": null,
+      "display_owner_mailing_state": null,
+      "display_owner_mailing_zip": null,
+      "display_owner_mailing": "",
+      "display_years_tax_delinquent": null,
+      "display_match_confidence": 0,
+      "stack_depth": 1,
+      "score_reasons": [
+        {
+          "factor": "base_LETTERS_TESTAMENTARY",
+          "delta": 55
+        }
+      ],
+      "evidence_ids": [],
+      "primary_event_date": null,
+      "review_flags": [],
+      "enrichment_status": "UNENRICHED",
+      "primary_source_urls": [
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
+      ],
+      "display_recency_bucket": "Active"
     },
     {
       "lead_id": "lead_unresolved_26ES4000890",
@@ -204946,7 +205761,8 @@
       "review_flags": [],
       "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -206262,6 +207078,73 @@
       "display_recency_bucket": "Aged"
     },
     {
+      "lead_id": "lead_unresolved_26ES4001378",
+      "scored_lead_id": "scored_0905dc268d0f1ce3",
+      "primary_parcel_id": null,
+      "display_address": "",
+      "display_address_street": null,
+      "display_address_city": null,
+      "display_address_state": null,
+      "display_address_zip": null,
+      "display_owner": "VATAHA BELLCOUNT SIMPSON",
+      "display_owner_type": "INDIVIDUAL",
+      "display_score": 55,
+      "display_tier": "Workable",
+      "display_patterns": [
+        "estate"
+      ],
+      "stack_contrib_patterns": [
+        "estate"
+      ],
+      "display_pattern_set": [
+        "estate"
+      ],
+      "display_doc_types": [
+        "letters_testamentary"
+      ],
+      "display_attributes": [],
+      "display_deal_paths": [
+        "wholesale"
+      ],
+      "display_deal_path_details": [
+        {
+          "path": "wholesale",
+          "confidence": "moderate",
+          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
+        }
+      ],
+      "display_title_complexity_tier": "None",
+      "display_lead_status": "APPROVED_FOR_DASHBOARD",
+      "display_assessed_value": null,
+      "display_last_sale_price": null,
+      "display_last_sale_date": null,
+      "display_year_built": null,
+      "display_is_absentee_owner": null,
+      "display_is_out_of_state_owner": null,
+      "display_owner_mailing_address": null,
+      "display_owner_mailing_city": null,
+      "display_owner_mailing_state": null,
+      "display_owner_mailing_zip": null,
+      "display_owner_mailing": "",
+      "display_years_tax_delinquent": null,
+      "display_match_confidence": 0,
+      "stack_depth": 1,
+      "score_reasons": [
+        {
+          "factor": "base_LETTERS_TESTAMENTARY",
+          "delta": 55
+        }
+      ],
+      "evidence_ids": [],
+      "primary_event_date": "2026-08-21",
+      "review_flags": [],
+      "enrichment_status": "UNENRICHED",
+      "primary_source_urls": [
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
+      ],
+      "display_recency_bucket": "Aged"
+    },
+    {
       "lead_id": "lead_unresolved_26ES4001389",
       "scored_lead_id": "scored_7ab99fd696b29ea2",
       "primary_parcel_id": null,
@@ -206741,6 +207624,73 @@
         "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-899/",
         "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-900/",
         "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-901/"
+      ],
+      "display_recency_bucket": "Aged"
+    },
+    {
+      "lead_id": "lead_unresolved_26ES4001428",
+      "scored_lead_id": "scored_b24af79c5f473496",
+      "primary_parcel_id": null,
+      "display_address": "",
+      "display_address_street": null,
+      "display_address_city": null,
+      "display_address_state": null,
+      "display_address_zip": null,
+      "display_owner": "TERRY ANTHONY HARRIS",
+      "display_owner_type": "INDIVIDUAL",
+      "display_score": 55,
+      "display_tier": "Workable",
+      "display_patterns": [
+        "estate"
+      ],
+      "stack_contrib_patterns": [
+        "estate"
+      ],
+      "display_pattern_set": [
+        "estate"
+      ],
+      "display_doc_types": [
+        "letters_testamentary"
+      ],
+      "display_attributes": [],
+      "display_deal_paths": [
+        "wholesale"
+      ],
+      "display_deal_path_details": [
+        {
+          "path": "wholesale",
+          "confidence": "moderate",
+          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
+        }
+      ],
+      "display_title_complexity_tier": "None",
+      "display_lead_status": "APPROVED_FOR_DASHBOARD",
+      "display_assessed_value": null,
+      "display_last_sale_price": null,
+      "display_last_sale_date": null,
+      "display_year_built": null,
+      "display_is_absentee_owner": null,
+      "display_is_out_of_state_owner": null,
+      "display_owner_mailing_address": null,
+      "display_owner_mailing_city": null,
+      "display_owner_mailing_state": null,
+      "display_owner_mailing_zip": null,
+      "display_owner_mailing": "",
+      "display_years_tax_delinquent": null,
+      "display_match_confidence": 0,
+      "stack_depth": 1,
+      "score_reasons": [
+        {
+          "factor": "base_LETTERS_TESTAMENTARY",
+          "delta": 55
+        }
+      ],
+      "evidence_ids": [],
+      "primary_event_date": "2026-08-28",
+      "review_flags": [],
+      "enrichment_status": "UNENRICHED",
+      "primary_source_urls": [
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -208194,6 +209144,73 @@
       "display_recency_bucket": "Aged"
     },
     {
+      "lead_id": "lead_unresolved_26ES4001573",
+      "scored_lead_id": "scored_31dd69dab7fb6861",
+      "primary_parcel_id": null,
+      "display_address": "",
+      "display_address_street": null,
+      "display_address_city": null,
+      "display_address_state": null,
+      "display_address_zip": null,
+      "display_owner": "AMANDA HOMEL KHALIL",
+      "display_owner_type": "INDIVIDUAL",
+      "display_score": 55,
+      "display_tier": "Workable",
+      "display_patterns": [
+        "estate"
+      ],
+      "stack_contrib_patterns": [
+        "estate"
+      ],
+      "display_pattern_set": [
+        "estate"
+      ],
+      "display_doc_types": [
+        "letters_testamentary"
+      ],
+      "display_attributes": [],
+      "display_deal_paths": [
+        "wholesale"
+      ],
+      "display_deal_path_details": [
+        {
+          "path": "wholesale",
+          "confidence": "moderate",
+          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
+        }
+      ],
+      "display_title_complexity_tier": "None",
+      "display_lead_status": "APPROVED_FOR_DASHBOARD",
+      "display_assessed_value": null,
+      "display_last_sale_price": null,
+      "display_last_sale_date": null,
+      "display_year_built": null,
+      "display_is_absentee_owner": null,
+      "display_is_out_of_state_owner": null,
+      "display_owner_mailing_address": null,
+      "display_owner_mailing_city": null,
+      "display_owner_mailing_state": null,
+      "display_owner_mailing_zip": null,
+      "display_owner_mailing": "",
+      "display_years_tax_delinquent": null,
+      "display_match_confidence": 0,
+      "stack_depth": 1,
+      "score_reasons": [
+        {
+          "factor": "base_LETTERS_TESTAMENTARY",
+          "delta": 55
+        }
+      ],
+      "evidence_ids": [],
+      "primary_event_date": "2026-12-18",
+      "review_flags": [],
+      "enrichment_status": "UNENRICHED",
+      "primary_source_urls": [
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
+      ],
+      "display_recency_bucket": "Aged"
+    },
+    {
       "lead_id": "lead_unresolved_26ES4001574",
       "scored_lead_id": "scored_c0b8254e220a4cfc",
       "primary_parcel_id": null,
@@ -209222,7 +210239,8 @@
       "review_flags": [],
       "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -209703,7 +210721,8 @@
       "review_flags": [],
       "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -211288,7 +212307,8 @@
       "review_flags": [],
       "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -211362,6 +212382,73 @@
       "display_recency_bucket": "Aged"
     },
     {
+      "lead_id": "lead_unresolved_26ES4001833",
+      "scored_lead_id": "scored_4db7c22068c5c45d",
+      "primary_parcel_id": null,
+      "display_address": "",
+      "display_address_street": null,
+      "display_address_city": null,
+      "display_address_state": null,
+      "display_address_zip": null,
+      "display_owner": "MARY SMITH SIMS",
+      "display_owner_type": "INDIVIDUAL",
+      "display_score": 55,
+      "display_tier": "Workable",
+      "display_patterns": [
+        "estate"
+      ],
+      "stack_contrib_patterns": [
+        "estate"
+      ],
+      "display_pattern_set": [
+        "estate"
+      ],
+      "display_doc_types": [
+        "letters_testamentary"
+      ],
+      "display_attributes": [],
+      "display_deal_paths": [
+        "wholesale"
+      ],
+      "display_deal_path_details": [
+        {
+          "path": "wholesale",
+          "confidence": "moderate",
+          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
+        }
+      ],
+      "display_title_complexity_tier": "None",
+      "display_lead_status": "APPROVED_FOR_DASHBOARD",
+      "display_assessed_value": null,
+      "display_last_sale_price": null,
+      "display_last_sale_date": null,
+      "display_year_built": null,
+      "display_is_absentee_owner": null,
+      "display_is_out_of_state_owner": null,
+      "display_owner_mailing_address": null,
+      "display_owner_mailing_city": null,
+      "display_owner_mailing_state": null,
+      "display_owner_mailing_zip": null,
+      "display_owner_mailing": "",
+      "display_years_tax_delinquent": null,
+      "display_match_confidence": 0,
+      "stack_depth": 1,
+      "score_reasons": [
+        {
+          "factor": "base_LETTERS_TESTAMENTARY",
+          "delta": 55
+        }
+      ],
+      "evidence_ids": [],
+      "primary_event_date": "2026-10-30",
+      "review_flags": [],
+      "enrichment_status": "UNENRICHED",
+      "primary_source_urls": [
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
+      ],
+      "display_recency_bucket": "Aged"
+    },
+    {
       "lead_id": "lead_unresolved_26ES4001840",
       "scored_lead_id": "scored_a1e3c765c816fa1f",
       "primary_parcel_id": null,
@@ -211425,7 +212512,8 @@
       "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-913/",
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -211561,7 +212649,8 @@
       "review_flags": [],
       "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -211628,7 +212717,8 @@
       "review_flags": [],
       "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -211836,6 +212926,140 @@
         "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-910/",
         "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-911/",
         "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-912/"
+      ],
+      "display_recency_bucket": "Aged"
+    },
+    {
+      "lead_id": "lead_unresolved_26ES4001878",
+      "scored_lead_id": "scored_3360630a6fc1e3c2",
+      "primary_parcel_id": null,
+      "display_address": "",
+      "display_address_street": null,
+      "display_address_city": null,
+      "display_address_state": null,
+      "display_address_zip": null,
+      "display_owner": "SARAH SEASTRUNK",
+      "display_owner_type": "INDIVIDUAL",
+      "display_score": 55,
+      "display_tier": "Workable",
+      "display_patterns": [
+        "estate"
+      ],
+      "stack_contrib_patterns": [
+        "estate"
+      ],
+      "display_pattern_set": [
+        "estate"
+      ],
+      "display_doc_types": [
+        "letters_testamentary"
+      ],
+      "display_attributes": [],
+      "display_deal_paths": [
+        "wholesale"
+      ],
+      "display_deal_path_details": [
+        {
+          "path": "wholesale",
+          "confidence": "moderate",
+          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
+        }
+      ],
+      "display_title_complexity_tier": "None",
+      "display_lead_status": "APPROVED_FOR_DASHBOARD",
+      "display_assessed_value": null,
+      "display_last_sale_price": null,
+      "display_last_sale_date": null,
+      "display_year_built": null,
+      "display_is_absentee_owner": null,
+      "display_is_out_of_state_owner": null,
+      "display_owner_mailing_address": null,
+      "display_owner_mailing_city": null,
+      "display_owner_mailing_state": null,
+      "display_owner_mailing_zip": null,
+      "display_owner_mailing": "",
+      "display_years_tax_delinquent": null,
+      "display_match_confidence": 0,
+      "stack_depth": 1,
+      "score_reasons": [
+        {
+          "factor": "base_LETTERS_TESTAMENTARY",
+          "delta": 55
+        }
+      ],
+      "evidence_ids": [],
+      "primary_event_date": "2026-11-05",
+      "review_flags": [],
+      "enrichment_status": "UNENRICHED",
+      "primary_source_urls": [
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
+      ],
+      "display_recency_bucket": "Aged"
+    },
+    {
+      "lead_id": "lead_unresolved_26ES4001883",
+      "scored_lead_id": "scored_53ef1d2c764bab84",
+      "primary_parcel_id": null,
+      "display_address": "",
+      "display_address_street": null,
+      "display_address_city": null,
+      "display_address_state": null,
+      "display_address_zip": null,
+      "display_owner": "CARL MAURICE MOSES",
+      "display_owner_type": "INDIVIDUAL",
+      "display_score": 55,
+      "display_tier": "Workable",
+      "display_patterns": [
+        "estate"
+      ],
+      "stack_contrib_patterns": [
+        "estate"
+      ],
+      "display_pattern_set": [
+        "estate"
+      ],
+      "display_doc_types": [
+        "letters_testamentary"
+      ],
+      "display_attributes": [],
+      "display_deal_paths": [
+        "wholesale"
+      ],
+      "display_deal_path_details": [
+        {
+          "path": "wholesale",
+          "confidence": "moderate",
+          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
+        }
+      ],
+      "display_title_complexity_tier": "None",
+      "display_lead_status": "APPROVED_FOR_DASHBOARD",
+      "display_assessed_value": null,
+      "display_last_sale_price": null,
+      "display_last_sale_date": null,
+      "display_year_built": null,
+      "display_is_absentee_owner": null,
+      "display_is_out_of_state_owner": null,
+      "display_owner_mailing_address": null,
+      "display_owner_mailing_city": null,
+      "display_owner_mailing_state": null,
+      "display_owner_mailing_zip": null,
+      "display_owner_mailing": "",
+      "display_years_tax_delinquent": null,
+      "display_match_confidence": 0,
+      "stack_depth": 1,
+      "score_reasons": [
+        {
+          "factor": "base_LETTERS_TESTAMENTARY",
+          "delta": 55
+        }
+      ],
+      "evidence_ids": [],
+      "primary_event_date": "2026-11-06",
+      "review_flags": [],
+      "enrichment_status": "UNENRICHED",
+      "primary_source_urls": [
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -212178,7 +213402,8 @@
       "review_flags": [],
       "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -212459,6 +213684,73 @@
       "display_recency_bucket": "Aged"
     },
     {
+      "lead_id": "lead_unresolved_26ES4001950",
+      "scored_lead_id": "scored_10eb31776bb4fc08",
+      "primary_parcel_id": null,
+      "display_address": "",
+      "display_address_street": null,
+      "display_address_city": null,
+      "display_address_state": null,
+      "display_address_zip": null,
+      "display_owner": "ROBERT E. GRIFFIN",
+      "display_owner_type": "INDIVIDUAL",
+      "display_score": 55,
+      "display_tier": "Workable",
+      "display_patterns": [
+        "estate"
+      ],
+      "stack_contrib_patterns": [
+        "estate"
+      ],
+      "display_pattern_set": [
+        "estate"
+      ],
+      "display_doc_types": [
+        "letters_testamentary"
+      ],
+      "display_attributes": [],
+      "display_deal_paths": [
+        "wholesale"
+      ],
+      "display_deal_path_details": [
+        {
+          "path": "wholesale",
+          "confidence": "moderate",
+          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
+        }
+      ],
+      "display_title_complexity_tier": "None",
+      "display_lead_status": "APPROVED_FOR_DASHBOARD",
+      "display_assessed_value": null,
+      "display_last_sale_price": null,
+      "display_last_sale_date": null,
+      "display_year_built": null,
+      "display_is_absentee_owner": null,
+      "display_is_out_of_state_owner": null,
+      "display_owner_mailing_address": null,
+      "display_owner_mailing_city": null,
+      "display_owner_mailing_state": null,
+      "display_owner_mailing_zip": null,
+      "display_owner_mailing": "",
+      "display_years_tax_delinquent": null,
+      "display_match_confidence": 0,
+      "stack_depth": 1,
+      "score_reasons": [
+        {
+          "factor": "base_LETTERS_TESTAMENTARY",
+          "delta": 55
+        }
+      ],
+      "evidence_ids": [],
+      "primary_event_date": "2026-11-17",
+      "review_flags": [],
+      "enrichment_status": "UNENRICHED",
+      "primary_source_urls": [
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
+      ],
+      "display_recency_bucket": "Aged"
+    },
+    {
       "lead_id": "lead_unresolved_26ES4001952",
       "scored_lead_id": "scored_dfe176a5b0743b54",
       "primary_parcel_id": null,
@@ -212590,7 +213882,8 @@
       "review_flags": [],
       "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -212657,7 +213950,8 @@
       "review_flags": [],
       "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -213000,7 +214294,8 @@
       "review_flags": [],
       "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -213067,7 +214362,8 @@
       "review_flags": [],
       "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -213134,7 +214430,8 @@
       "review_flags": [],
       "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -213201,7 +214498,8 @@
       "review_flags": [],
       "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -213268,7 +214566,8 @@
       "review_flags": [],
       "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -213335,7 +214634,8 @@
       "review_flags": [],
       "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Aged"
     },
@@ -213402,7 +214702,75 @@
       "review_flags": [],
       "enrichment_status": "UNENRICHED",
       "primary_source_urls": [
-        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/"
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-914/",
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
+      ],
+      "display_recency_bucket": "Active"
+    },
+    {
+      "lead_id": "lead_unresolved_26ES4002128",
+      "scored_lead_id": "scored_ebd0d62ea2d70718",
+      "primary_parcel_id": null,
+      "display_address": "",
+      "display_address_street": null,
+      "display_address_city": null,
+      "display_address_state": null,
+      "display_address_zip": null,
+      "display_owner": "EVELYN LINDLER CAMPBELL",
+      "display_owner_type": "INDIVIDUAL",
+      "display_score": 55,
+      "display_tier": "Workable",
+      "display_patterns": [
+        "estate"
+      ],
+      "stack_contrib_patterns": [
+        "estate"
+      ],
+      "display_pattern_set": [
+        "estate"
+      ],
+      "display_doc_types": [
+        "letters_testamentary"
+      ],
+      "display_attributes": [],
+      "display_deal_paths": [
+        "wholesale"
+      ],
+      "display_deal_path_details": [
+        {
+          "path": "wholesale",
+          "confidence": "moderate",
+          "rationale": "Single-signal distress; lower-conviction wholesale candidate."
+        }
+      ],
+      "display_title_complexity_tier": "None",
+      "display_lead_status": "APPROVED_FOR_DASHBOARD",
+      "display_assessed_value": null,
+      "display_last_sale_price": null,
+      "display_last_sale_date": null,
+      "display_year_built": null,
+      "display_is_absentee_owner": null,
+      "display_is_out_of_state_owner": null,
+      "display_owner_mailing_address": null,
+      "display_owner_mailing_city": null,
+      "display_owner_mailing_state": null,
+      "display_owner_mailing_zip": null,
+      "display_owner_mailing": "",
+      "display_years_tax_delinquent": null,
+      "display_match_confidence": 0,
+      "stack_depth": 1,
+      "score_reasons": [
+        {
+          "factor": "base_LETTERS_TESTAMENTARY",
+          "delta": 55
+        }
+      ],
+      "evidence_ids": [],
+      "primary_event_date": "2026-12-22",
+      "review_flags": [],
+      "enrichment_status": "UNENRICHED",
+      "primary_source_urls": [
+        "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
       "display_recency_bucket": "Active"
     },
@@ -213820,7 +215188,7 @@
     }
   ],
   "recency_distribution": {
-    "Active": 2410,
-    "Aged": 518
+    "Active": 2415,
+    "Aged": 531
   }
 }
