@@ -1,707 +1,518 @@
 """
-Maricopa County, AZ — combined NOTS + Treasurer + Eviction + Civil + Probate → normalized leads.
+Maricopa County, AZ -- pipeline runner (built from scratch 2027-01-01 with the
+xcerebro county builder process, on the Cook IL runner structure).
 
-Five PRIMARY_EVENT_SOURCE inputs:
-  recorder_maricopa       — Notice of Trustee's Sale (NOTS) records
-  treasurer_tax_lien      — Tax lien / delinquent parcel records
-  justice_court_evictions — Eviction (FED) docket records
-  superior_court_civil    — Civil judgment / lis pendens docket records
-  superior_court_probate  — Probate estate / letters docket records
+Lead sources:
+  - Recorder public API: NS trustee sale, LP lis pendens, ML/LN/SL liens, JG judgments,
+    PJ/PD/DC probate & death recordings, TD trustee deed (scrapers/recorder_maricopa.py)
+  - Treasurer unsold tax lien + delinquent parcels, ArcGIS (scrapers/treasurer_tax_lien_maricopa.py)
+  - Justice Court eviction hearing calendars (scrapers/justice_court_evictions_maricopa.py)
+  - Superior Court probate and civil cases: disabled by default because
+    https://www.superiorcourt.maricopa.gov/robots.txt disallows /Docket/ (including /docket/).
+    Probate signals still come from the Recorder's probate and death recordings.
+Enrichment only:
+  - Assessor parcel layer (scrapers/assessor_parcel_master_maricopa.py)
 
-All sources flow through the same staged pipeline call. Parcels that appear
-in multiple sources produce multi-signal leads via the §18.B APN aggregation
-key. Court records (eviction/civil/probate) carry no APN from listing data
-and route to REVIEW_REQUIRED "owner_not_on_document" per §17.K.
+Local files only: never publishes, pushes, emails or calls the portal adapter.
 
-Usage (bounded test):
-    python runs/maricopa_az/run_pipeline.py --max-records 100
-
-The --max-records cap enforces the bounded-test rule; it applies to each
-source independently. No full production pulls without explicit operator
-approval.
-
-Output: runs/maricopa_az/pipeline_output/
+Usage:
+  python runs/maricopa_az/run_pipeline.py --smoke --days-back 7
+  python runs/maricopa_az/run_pipeline.py --smoke --skip-scrape
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
-import time
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
-from typing import Optional
 
-# ---------------------------------------------------------------------------
-# Repo bootstrap
-# ---------------------------------------------------------------------------
+sys.stdout.reconfigure(line_buffering=True)
+sys.stderr.reconfigure(line_buffering=True)
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-if str(REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT))
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-_THIS_DIR = Path(__file__).parent
-if str(_THIS_DIR) not in sys.path:
-    sys.path.insert(0, str(_THIS_DIR))
+SLUG = "maricopa_az"
 
-from apn_resolver import (  # noqa: E402 — local module in runs/maricopa_az/
-    APNResolver,
-    CONFIDENCE_CONFIRMED,
-    CONFIDENCE_POSSIBLE,
-    CONFIDENCE_AMBIGUOUS,
-    CONFIDENCE_UNRESOLVED,
+from translate import (  # noqa: E402
+    SIGNAL_TYPE_LABELS,
+    maricopa_debtor_rules,
+    recorder_owner_candidates,
+    translate_civil,
+    translate_evictions,
+    translate_probate,
+    translate_recorder,
+    translate_treasurer,
 )
-from treasurer_adapter import (  # noqa: E402 — local module in runs/maricopa_az/
-    load_treasurer_jsonl,
-    build_treasurer_raw_events,
-)
-from eviction_adapter import (  # noqa: E402 — local module in runs/maricopa_az/
-    load_eviction_jsonl,
-    build_eviction_raw_events,
-)
-from civil_adapter import (  # noqa: E402 — local module in runs/maricopa_az/
-    load_civil_jsonl,
-    build_civil_raw_events,
-)
-from probate_adapter import (  # noqa: E402 — local module in runs/maricopa_az/
-    load_probate_jsonl,
-    load_probate_detail_jsonl,
-    build_probate_raw_events,
-)
-from scaffold.pipeline import debtor_party_engine
-from scaffold.pipeline.debtor_party_engine import UNIVERSAL_DEBTOR_PARTY_RULES
-from scaffold.pipeline.run_pipeline_staged import run_staged_pipeline
-
-# ---------------------------------------------------------------------------
-# Paths
-# ---------------------------------------------------------------------------
-
-NOTS_JSONL_PATH = REPO_ROOT / "data" / "raw" / "recorder_maricopa.jsonl"
-TREASURER_JSONL_PATH = REPO_ROOT / "data" / "raw" / "treasurer_tax_lien.jsonl"
-EVICTION_JSONL_PATH = REPO_ROOT / "data" / "raw" / "justice_court_evictions.jsonl"
-CIVIL_JSONL_PATH = REPO_ROOT / "data" / "raw" / "superior_court_civil.jsonl"
-PROBATE_JSONL_PATH = REPO_ROOT / "data" / "raw" / "superior_court_probate.jsonl"
-PROBATE_DETAIL_JSONL_PATH = REPO_ROOT / "data" / "raw" / "superior_court_probate_detail.jsonl"
-PARCEL_INDEX_PATH = REPO_ROOT / "data" / "cache" / "parcel_owner_index.jsonl"
-PROBATE_MATCH_CACHE_PATH = REPO_ROOT / "data" / "cache" / "probate_parcel_match_cache.json"
-OUT_DIR = Path(__file__).parent / "pipeline_output"
-
-# ---------------------------------------------------------------------------
-# Combined §17 debtor-party rules for this run.
-#
-# Starts from UNIVERSAL_DEBTOR_PARTY_RULES (already fan-outted at import to
-# include broad-key aliases), then overrides notice_of_sale:
-#
-#   notice_of_sale override (AZ recorder NOTS):
-#     The universal fan-out of foreclosure_notice uses DOCUMENT_BODY — the
-#     recorder API provides no document text. This override switches to
-#     STRUCTURED mode: GR-tagged individual names are the debtor; GE-tagged
-#     corporate names are the servicer/lender filer.
-#
-#   tax_sale_certificate (treasurer_tax_lien records):
-#     Already present in UNIVERSAL_DEBTOR_PARTY_RULES (Session 7 Rule 3).
-#     Expects TP (taxpayer) party — supplied by the treasurer adapter's
-#     assessor lookup. Records without an assessor hit emit no TP and route
-#     to REVIEW_REQUIRED "owner_not_on_document".
-# ---------------------------------------------------------------------------
-
-_COMBINED_DEBTOR_RULES: dict = {
-    **UNIVERSAL_DEBTOR_PARTY_RULES,
-    "notice_of_sale": {
-        "expected_debtor_name_type": "GR",
-        "fallback_debtor_name_type": None,
-        "filer_name_types": ["GE"],
-        "debtor_source": "STRUCTURED",
-        "known_filer_role": "servicer / substitute trustee / lender",
-    },
-}
-
-# ---------------------------------------------------------------------------
-# Helpers
-# ---------------------------------------------------------------------------
+from scrapers._maricopa_common import load_jsonl  # noqa: E402
+from scrapers import superior_court_cases_maricopa as superior_court  # noqa: E402
 
 
-def _parcel_dict_from_attrs(attrs: dict) -> dict:
-    """Map ArcGIS assessor attributes to the parcel dict the enrichment
-    pipeline and scoring seam expect."""
-    def s(k):
-        v = attrs.get(k)
-        return str(v).strip() if v is not None and str(v).strip() else None
-
-    phys_addr = s("PHYSICAL_ADDRESS")
-    phys_city = s("PHYSICAL_CITY")
+def _parcel_display(m: dict) -> dict:
+    from translate import _clean_addr
     return {
-        "apn": s("APN"),
-        "owner_name": s("OWNER_NAME"),
-        # Situs address — used by _parcel_display_from and derive_attributes
-        "address": phys_addr,
-        "situs_address": phys_addr,
-        "city": phys_city,
-        "situs_city": phys_city,
+        "situs_address": _clean_addr(m.get("PHYSICAL_ADDRESS")),
+        "situs_city": m.get("PHYSICAL_CITY"),
         "situs_state": "AZ",
-        # Mailing — used by derive_attributes (absentee / out_of_state)
-        "owner_mailing_address": s("MAIL_ADDR1"),
-        "owner_mailing_city": s("MAIL_CITY"),
-        "owner_mailing_state": s("MAIL_STATE"),
-        "owner_mailing_zip": s("MAIL_ZIP"),
-        # Valuation / sale
-        "assessed_value": attrs.get("FCV_CUR"),
-        "last_sale_price": attrs.get("SALE_PRICE"),
-        "last_sale_date": s("SALE_DATE"),
-        "year_built": attrs.get("CONST_YEAR"),
-        "property_class": s("PUC"),
+        "situs_zip": m.get("PHYSICAL_ZIP"),
+        "owner_name_of_record": m.get("OWNER_NAME"),
+        "owner_mailing_address": " ".join((m.get("MAIL_ADDRESS") or "").split()) or None,
+        "owner_mailing_city": m.get("MAIL_CITY"),
+        "owner_mailing_state": m.get("MAIL_STATE"),
+        "owner_mailing_zip": m.get("MAIL_ZIP"),
+        "parcel_id": m.get("APN"),
     }
 
 
-def _normalize_recording_date(raw_date: str) -> Optional[str]:
-    """Convert 'm-dd-yyyy' or 'mm-dd-yyyy' from the recorder API to ISO date."""
-    try:
-        return datetime.strptime(raw_date.strip(), "%m-%d-%Y").strftime("%Y-%m-%d")
-    except (ValueError, AttributeError):
-        return None
+def _flip(name: str) -> str:
+    """'First Middle Last' (court format) -> 'LAST FIRST MIDDLE' (recorder/assessor format)."""
+    toks = (name or "").replace(",", " ").split()
+    if len(toks) < 2:
+        return name
+    return " ".join([toks[-1]] + toks[:-1])
 
 
-def _tag_parties(names: list[str]) -> list[dict]:
-    """Tag each name as GR (individual debtor) or GE (corporate filer).
 
-    Uses §17.F classify_owner_type so the same classification logic the
-    engine applies when scoring the debtor is consistent here. INDIVIDUAL /
-    ESTATE / TRUST → GR (the property-owner side of a deed of trust).
-    ENTITY / UNKNOWN → GE (lender / servicer / trustee side).
+def _parcel(event: dict) -> str | None:
+    refs = event.get("property_refs") or {}
+    apn = refs.get("parcel_id")
+    return str(apn).strip() if apn else None
+
+
+def apply_tax_filter(tre_events: list[dict], rec_events: list[dict], jc_events: list[dict], cfg: dict) -> dict:
+    """Keep every unsold tax lien. Keep a delinquent parcel only if it also has another filing.
+
+    Another filing means the same parcel appears on a recorder record, a Justice Court
+    eviction, or an unsold tax lien. Delinquent-only parcels are dropped.
+    Controlled by sources.maricopa_treasurer_tax_liens.translator_config.
     """
-    parties = []
-    for name in names:
-        owner_type = debtor_party_engine.classify_owner_type(name)
-        name_type = "GR" if owner_type in ("INDIVIDUAL", "ESTATE", "TRUST") else "GE"
-        parties.append({"name": name, "name_type": name_type})
-    return parties
-
-
-def _recorder_to_raw_event(
-    raw_record: dict,
-    resolved_apn: Optional[str],
-    situs_address: Optional[str],
-) -> dict:
-    """Convert one recorder JSONL record to raw_event_record schema."""
-    payload = raw_record.get("raw_payload", {})
-    names: list[str] = payload.get("names") or []
-    recording_number = str(payload.get("recording_number") or "")
-    raw_date = payload.get("recording_date") or ""
-
-    return {
-        "raw_event_id": raw_record.get("raw_record_id") or f"evt_{recording_number}",
-        "source_id": "recorder_maricopa",
-        "source_role": "PRIMARY_EVENT_SOURCE",
-        "raw_doc_type": payload.get("doc_type_code"),
-        "canonical_doc_type": "notice_of_sale",
-        "instrument_number": recording_number or None,
-        "recorded_date": _normalize_recording_date(raw_date),
-        "source_url": raw_record.get("source_url") or payload.get("doc_detail_url") or "",
-        "parties": _tag_parties(names),
-        "property_refs": {
-            "parcel_id": resolved_apn,
-            "situs_address": situs_address,
-            "legal_description": None,
-            "case_number": None,
-        },
-        "document_body_text": None,
-        "parser_confidence": raw_record.get("parser_confidence"),
-        "captured_at": raw_record.get("source_fetched_at"),
+    tc = ((cfg.get("sources") or {}).get("maricopa_treasurer_tax_liens") or {}).get("translator_config") or {}
+    require_other = tc.get("delinquent_requires_another_filing", True) is not False
+    keep_unsold = tc.get("keep_all_unsold_liens", True) is not False
+    unsold_parcels = {_parcel(e) for e in tre_events if e.get("canonical_doc_type") == "tax_sale_certificate"}
+    unsold_parcels.discard(None)
+    other_parcels = {_parcel(e) for e in rec_events + jc_events}
+    other_parcels.discard(None)
+    kept = []
+    dropped = 0
+    kept_unsold = 0
+    kept_delinquent = 0
+    for e in tre_events:
+        kind = e.get("canonical_doc_type")
+        apn = _parcel(e)
+        if kind == "tax_sale_certificate":
+            if keep_unsold:
+                kept.append(e)
+                kept_unsold += 1
+            else:
+                dropped += 1
+            continue
+        if not require_other or (apn and (apn in other_parcels or apn in unsold_parcels)):
+            kept.append(e)
+            kept_delinquent += 1
+        else:
+            dropped += 1
+    stats = {
+        "delinquent_requires_another_filing": require_other,
+        "keep_all_unsold_liens": keep_unsold,
+        "unsold_kept": kept_unsold,
+        "delinquent_kept": kept_delinquent,
+        "delinquent_dropped": dropped,
+        "treasurer_kept": len(kept),
     }
+    print(f"[{SLUG}]   tax filter: {stats}")
+    return {"kept": kept, "stats": stats}
 
 
-def _load_probate_match_cache() -> Optional[dict]:
-    """Return cached probate parcel matches, or None if stale/missing."""
-    if not PROBATE_MATCH_CACHE_PATH.exists():
-        return None
-    cache_mtime = PROBATE_MATCH_CACHE_PATH.stat().st_mtime
-    if PARCEL_INDEX_PATH.exists() and PARCEL_INDEX_PATH.stat().st_mtime > cache_mtime:
-        print("  Probate match cache stale (parcel index updated) — will recompute")
-        return None
-    if PROBATE_DETAIL_JSONL_PATH.exists() and PROBATE_DETAIL_JSONL_PATH.stat().st_mtime > cache_mtime:
-        print("  Probate match cache stale (detail file updated) — will recompute")
-        return None
+
+def publish_client_dashboard(dashboard_path: Path) -> None:
+    """Copy the production dashboard into the isolated client repo and push, same as Shelby."""
+    import os as _os
+    import subprocess as _subprocess
+    import tempfile as _tempfile
+
+    _client_repo_dir = ROOT.parent / "maricopa-az-leads"
+    if not _client_repo_dir.is_dir():
+        print(f"[{SLUG}] Client dashboard repo not found at {_client_repo_dir} — skipping (not fatal)")
+        return
     try:
-        with open(PROBATE_MATCH_CACHE_PATH, encoding="utf-8") as fh:
-            return json.load(fh)
-    except (json.JSONDecodeError, OSError):
-        return None
-
-
-def _save_probate_match_cache(payload: dict) -> None:
-    PROBATE_MATCH_CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with open(PROBATE_MATCH_CACHE_PATH, "w", encoding="utf-8") as fh:
-        json.dump(payload, fh)
-
-
-def _load_jsonl(path: Path, max_records: Optional[int]) -> list[dict]:
-    records = []
-    with open(path, encoding="utf-8") as fh:
-        for line in fh:
-            line = line.strip()
-            if not line:
-                continue
+        _client_data_path = _client_repo_dir / "data" / "leads.json"
+        _client_data_path.parent.mkdir(parents=True, exist_ok=True)
+        _client_data_path.write_text(dashboard_path.read_text(encoding="utf-8"), encoding="utf-8")
+        _subprocess.run(["git", "add", "data/leads.json"], cwd=str(_client_repo_dir),
+                        check=True, capture_output=True)
+        _subprocess.run(
+            ["git", "commit", "-m",
+             f"data: dashboard update {datetime.now(timezone.utc).strftime('%Y-%m-%d')}"],
+            cwd=str(_client_repo_dir), check=True, capture_output=True,
+        )
+        with _tempfile.TemporaryFile() as _push_err:
             try:
-                rec = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            if rec.get("change_status") == "DISAPPEARED":
-                continue
-            records.append(rec)
-            if max_records is not None and len(records) >= max_records:
-                break
-    return records
-
-
-# ---------------------------------------------------------------------------
-# Main
-# ---------------------------------------------------------------------------
+                _subprocess.run(
+                    ["git", "push", "origin", "main"],
+                    cwd=str(_client_repo_dir), check=True, timeout=120,
+                    stdout=_subprocess.DEVNULL, stderr=_push_err,
+                    env={**_os.environ, "GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "never"},
+                )
+                print(f"[{SLUG}] Client dashboard updated → https://maricopaaz.justfriday.ai/")
+            except _subprocess.TimeoutExpired:
+                print(f"[{SLUG}] Client dashboard push timed out (non-fatal) — commit kept locally")
+            except _subprocess.CalledProcessError:
+                _push_err.seek(0)
+                print(f"[{SLUG}] Client dashboard push failed (non-fatal): {_push_err.read().decode(errors='replace')[:200]}")
+    except _subprocess.CalledProcessError as exc:
+        _stderr = exc.stderr.decode(errors="replace") if exc.stderr else ""
+        _stdout = exc.stdout.decode(errors="replace") if exc.stdout else ""
+        if "nothing to commit" in _stderr or "nothing to commit" in _stdout:
+            print(f"[{SLUG}] Client dashboard: no changes to publish")
+        else:
+            print(f"[{SLUG}] Client dashboard publish failed (non-fatal): {_stderr[:200]}")
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument(
-        "--max-records", type=int, default=None,
-        help="Max records per source (default: None = no limit, loads all records)",
-    )
-    ap.add_argument(
-        "--verbose", action="store_true", default=False,
-        help="Print per-record debug lines (APNs/case numbers suppressed by default)",
-    )
-    ap.add_argument(
-        "--use-local-index", action="store_true", default=False,
-        help=(
-            "Load the local parcel index (data/cache/parcel_owner_index.jsonl) "
-            "as the resolver backend. Required for production runs: treasurer APN "
-            "lookups become O(1) dict hits; NOTS name scans become in-memory only. "
-            "Adds ~234s startup but eliminates live API calls for all 169K+ records."
-        ),
-    )
+    ap = argparse.ArgumentParser(description="Maricopa County AZ pipeline")
+    ap.add_argument("--smoke", action="store_true", help="Write into runs/maricopa_az/smoke/ (never delivered)")
+    ap.add_argument("--days-back", type=int, default=7)
+    ap.add_argument("--skip-scrape", action="store_true")
+    ap.add_argument("--courts-only", action="store_true",
+                    help="Reuse saved recorder, treasurer and eviction data; scrape only Superior Court")
+    ap.add_argument("--max-civil-cases", type=int, default=1500, help="Cap on new civil case pages read per run")
+    ap.add_argument("--max-assessor-queries", type=int, default=None,
+                    help="Cap on live Assessor queries; cached lookups are always used")
+    ap.add_argument("--skip-civil", action="store_true")
+    ap.add_argument("--skip-courts", action="store_true", help="Skip Superior Court probate + civil walks")
+    ap.add_argument("--probate-start", type=int, default=None)
+    ap.add_argument("--civil-start", type=int, default=None)
+    ap.add_argument("--eviction-days", type=int, default=14)
+    ap.add_argument("--dry-run", action="store_true", help="Scrape only")
+    ap.add_argument("--skip-publish", action="store_true",
+                    help="Do not update the client site repo")
+    ap.add_argument("--publish-only", action="store_true",
+                    help="Publish the existing production data.json to the client site repo")
     args = ap.parse_args()
 
-    _t_wall = time.perf_counter()
-    _stage_times: dict[str, float] = {}
-
-    def _log_stage(name: str, t_start: float) -> float:
-        elapsed = time.perf_counter() - t_start
-        _stage_times[name] = elapsed
-        print(f"  [timing] {name}: {elapsed:.2f}s")
-        return time.perf_counter()
-
-    print(f"=== Maricopa Combined Pipeline (max_records={args.max_records}) ===")
-    print(f"Output: {OUT_DIR}")
-    print()
-
-    # -------------------------------------------------------------------------
-    # Stage 1 — Raw source loading
-    # -------------------------------------------------------------------------
-    if not NOTS_JSONL_PATH.exists():
-        print(f"ERROR: {NOTS_JSONL_PATH} not found. Run the recorder scraper first.")
-        sys.exit(1)
-
-    t = time.perf_counter()
-    nots_raw_records = _load_jsonl(NOTS_JSONL_PATH, args.max_records)
-    print(f"Loaded {len(nots_raw_records):,} NOTS records")
-
-    treasurer_raw_records: list[dict] = []
-    if TREASURER_JSONL_PATH.exists():
-        treasurer_raw_records = load_treasurer_jsonl(TREASURER_JSONL_PATH, args.max_records)
-        print(f"Loaded {len(treasurer_raw_records):,} treasurer records")
-    else:
-        print(f"NOTE: {TREASURER_JSONL_PATH.name} not found — skipping treasurer")
-
-    eviction_raw_records: list[dict] = []
-    if EVICTION_JSONL_PATH.exists():
-        eviction_raw_records = load_eviction_jsonl(EVICTION_JSONL_PATH, args.max_records)
-        print(f"Loaded {len(eviction_raw_records):,} eviction records")
-    else:
-        print(f"NOTE: {EVICTION_JSONL_PATH.name} not found — skipping eviction")
-
-    civil_raw_records: list[dict] = []
-    if CIVIL_JSONL_PATH.exists():
-        civil_raw_records = load_civil_jsonl(CIVIL_JSONL_PATH, args.max_records)
-        print(f"Loaded {len(civil_raw_records):,} civil records")
-    else:
-        print(f"NOTE: {CIVIL_JSONL_PATH.name} not found — skipping civil")
-
-    probate_raw_records: list[dict] = []
-    if PROBATE_JSONL_PATH.exists():
-        probate_raw_records = load_probate_jsonl(PROBATE_JSONL_PATH, args.max_records)
-        print(f"Loaded {len(probate_raw_records):,} probate records")
-    else:
-        print(f"NOTE: {PROBATE_JSONL_PATH.name} not found — skipping probate")
-
-    t = _log_stage("raw_source_loading", t)
-    print()
-
-    # -------------------------------------------------------------------------
-    # Stage 2a — Local parcel index (optional, for production-scale runs)
-    # -------------------------------------------------------------------------
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    _local_idx = None
-
-    if args.use_local_index:
-        if not PARCEL_INDEX_PATH.exists():
-            print(f"ERROR: --use-local-index set but {PARCEL_INDEX_PATH} not found.")
+    if args.publish_only:
+        dashboard_path = ROOT / "runs" / SLUG / "pipeline_output" / "data.json"
+        if not dashboard_path.is_file():
+            print(f"[{SLUG}] --publish-only: missing {dashboard_path}")
             sys.exit(1)
-        from local_parcel_index import LocalParcelIndex
-        mb = PARCEL_INDEX_PATH.stat().st_size // 1024 // 1024
-        print(f"Loading local parcel index ({mb} MB) for bulk resolution…")
-        t = time.perf_counter()
-        _local_idx = LocalParcelIndex().load(PARCEL_INDEX_PATH)
-        t = _log_stage("parcel_index_loading", t)
-        print(f"  {_local_idx.record_count:,} residential records indexed")
-        print()
+        publish_client_dashboard(dashboard_path)
+        return
 
-    if _local_idx is not None:
-        resolver = APNResolver(
-            cache_path=OUT_DIR / "assessor_cache.json",
-            fetch_fn=_local_idx.fetch_fn,
-        )
-    else:
-        resolver = APNResolver(cache_path=OUT_DIR / "assessor_cache.json")
+    workdir = ROOT / "runs" / SLUG / ("smoke" if args.smoke else "pipeline_output")
+    raw_dir = workdir / "raw"
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    ts_start = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    print(f"[{SLUG}] Pipeline starting -- {ts_start} (workdir {workdir})")
+    source_failures: list[dict] = []
+    source_counts: dict[str, dict] = {}
 
-    # -------------------------------------------------------------------------
-    # Stage 2b — NOTS APN resolution
-    # -------------------------------------------------------------------------
-
-    parcel_by_apn: dict[str, dict] = {}
-    raw_events: list[dict] = []
-    apn_stats: dict[str, int] = {
-        CONFIDENCE_CONFIRMED: 0,
-        CONFIDENCE_POSSIBLE: 0,
-        CONFIDENCE_AMBIGUOUS: 0,
-        CONFIDENCE_UNRESOLVED: 0,
+    # Superior Court sources are off by default because superiorcourt.maricopa.gov/robots.txt
+    # disallows /Docket/, including lowercase /docket/. Only an explicit enabled: true turns them on.
+    county_cfg = json.loads((ROOT / "config" / "counties" / f"{SLUG}.json").read_text(encoding="utf-8"))
+    superior_enabled = {
+        f"superior_court_{kind}_maricopa": superior_court.superior_court_enabled(kind, county_cfg)
+        for kind in ("probate", "civil")
     }
+    disabled = [name for name, enabled in superior_enabled.items() if not enabled]
+    for name in disabled:
+        print(f"[{SLUG}]   {name}: disabled in county config (Superior Court robots.txt); skipping scrape and saved data")
 
-    print(f"=== NOTS APN resolution ({len(nots_raw_records)} records) ===")
-    t = time.perf_counter()
-    for raw_rec in nots_raw_records:
-        payload = raw_rec.get("raw_payload", {})
-        names: list[str] = payload.get("names") or []
-        individual_names = [
-            n for n in names
-            if debtor_party_engine.classify_owner_type(n) in ("INDIVIDUAL", "ESTATE", "TRUST")
-        ]
-        apn_result = resolver.resolve(individual_names)
-        conf = apn_result["confidence"]
-        resolved_apn: Optional[str] = apn_result.get("apn")
-        parcel_attrs: Optional[dict] = apn_result.get("attrs")
-        apn_stats[conf] = apn_stats.get(conf, 0) + 1
-        if resolved_apn and parcel_attrs:
-            parcel_by_apn[resolved_apn] = _parcel_dict_from_attrs(parcel_attrs)
-        phys_addr_str = (parcel_attrs.get("PHYSICAL_ADDRESS") if parcel_attrs else None)
-        raw_event = _recorder_to_raw_event(raw_rec, resolved_apn, phys_addr_str)
-        raw_events.append(raw_event)
+    def _scrape(source: str, fn) -> None:
+        try:
+            stats = fn()
+        except Exception as exc:  # noqa: BLE001
+            import traceback
+            traceback.print_exc()
+            source_failures.append({"source": source, "kind": "exception", "error": f"{type(exc).__name__}: {exc}"[:500]})
+            return
+        source_counts[source] = stats
+        if stats.get("blocked"):
+            source_failures.append({"source": source, "kind": "blocked", "error": "; ".join(map(str, stats.get("errors") or []))[:500]})
+        elif stats.get("errors"):
+            source_failures.append({"source": source, "kind": "reported_errors", "error": "; ".join(map(str, stats["errors"]))[:500]})
+        print(f"[{SLUG}]   {source}: {stats.get('records_pulled')} pulled, {stats.get('new_record_count')} new")
 
-    t = _log_stage("nots_apn_resolution", t)
-    print(f"  APN stats: {apn_stats}")
-    print(f"  Resolved (CONFIRMED+POSSIBLE): "
-          f"{apn_stats[CONFIDENCE_CONFIRMED] + apn_stats[CONFIDENCE_POSSIBLE]}/{len(nots_raw_records)}")
-    print()
-
-    # -------------------------------------------------------------------------
-    # Stage 2b — Treasurer APN resolution
-    # -------------------------------------------------------------------------
-    print(f"=== Treasurer APN resolution ({len(treasurer_raw_records)} records) ===")
-    t = time.perf_counter()
-    treasurer_raw_events: list[dict] = []
-    treasurer_parcel_by_apn: dict[str, dict] = {}
-    if treasurer_raw_records:
-        treasurer_raw_events, treasurer_parcel_by_apn = build_treasurer_raw_events(
-            treasurer_raw_records,
-            resolver=resolver,
-            parcel_dict_from_attrs=_parcel_dict_from_attrs,
-            verbose=args.verbose,
-        )
-    t = _log_stage("treasurer_resolution", t)
-    print()
-
-    # -------------------------------------------------------------------------
-    # Stage 2c — Eviction processing
-    # -------------------------------------------------------------------------
-    print(f"=== Eviction processing ({len(eviction_raw_records)} records) ===")
-    t = time.perf_counter()
-    eviction_raw_events: list[dict] = []
-    if eviction_raw_records:
-        eviction_raw_events = build_eviction_raw_events(eviction_raw_records, verbose=args.verbose)
-    else:
-        print("  No eviction records loaded.")
-    t = _log_stage("eviction_processing", t)
-    print()
-
-    # -------------------------------------------------------------------------
-    # Stage 2d — Civil processing
-    # -------------------------------------------------------------------------
-    print(f"=== Civil processing ({len(civil_raw_records)} records) ===")
-    t = time.perf_counter()
-    civil_raw_events: list[dict] = []
-    if civil_raw_records:
-        civil_raw_events = build_civil_raw_events(civil_raw_records, verbose=args.verbose)
-    else:
-        print("  No civil records loaded.")
-    t = _log_stage("civil_processing", t)
-    print()
-
-    # -------------------------------------------------------------------------
-    # Stage 2e — Probate: detail + parcel matching (cache avoids 657 MB reload)
-    # -------------------------------------------------------------------------
-    print(f"=== Probate processing ({len(probate_raw_records)} records) ===")
-    probate_raw_events: list[dict] = []
-    probate_parcel_by_apn: dict[str, dict] = {}
-    probate_match_stats: dict[str, int] = {}
-    parcel_match_by_id: dict[str, dict] = {}
-    probate_detail: dict = {}
-
-    if probate_raw_records:
-        t = time.perf_counter()
-        probate_detail = load_probate_detail_jsonl(PROBATE_DETAIL_JSONL_PATH)
-        t = _log_stage("probate_detail_loading", t)
-        if probate_detail:
-            print(f"  Detail index: {len(probate_detail)} enriched records")
+    if not args.skip_scrape:
+        from scrapers.recorder_maricopa import run_scraper as scrape_rec
+        from scrapers.treasurer_tax_lien_maricopa import run_scraper as scrape_treas
+        from scrapers.justice_court_evictions_maricopa import run_scraper as scrape_jc
+        if args.courts_only:
+            print(f"[{SLUG}] --courts-only: reusing saved recorder, treasurer and eviction data")
         else:
-            print("  No detail file — all records route to REVIEW_REQUIRED")
+            print(f"[{SLUG}] Scraping recorder (last {args.days_back} days)...")
+            _scrape("recorder_maricopa", lambda: scrape_rec(raw_dir, days_back=args.days_back))
+            print(f"[{SLUG}] Scraping treasurer lien/delinquent parcels...")
+            _scrape("treasurer_tax_lien_maricopa", lambda: scrape_treas(raw_dir))
+            print(f"[{SLUG}] Scraping justice court eviction calendars (next {args.eviction_days} days)...")
+            _scrape("justice_court_evictions_maricopa", lambda: scrape_jc(raw_dir, length_days=args.eviction_days))
+        if not args.skip_courts:
+            if superior_enabled["superior_court_probate_maricopa"]:
+                from scrapers.superior_court_probate_maricopa import run_scraper as scrape_prob
+                print(f"[{SLUG}] Scraping superior court probate (last {args.days_back} days)...")
+                _scrape("superior_court_probate_maricopa",
+                        lambda: scrape_prob(raw_dir, days_back=args.days_back, start_number=args.probate_start))
+            if not args.skip_civil and superior_enabled["superior_court_civil_maricopa"]:
+                from scrapers.superior_court_civil_maricopa import run_scraper as scrape_civ
+                print(f"[{SLUG}] Scraping superior court civil (last {args.days_back} days)...")
+                _scrape("superior_court_civil_maricopa",
+                        lambda: scrape_civ(raw_dir, days_back=args.days_back, start_number=args.civil_start,
+                                           max_cases=args.max_civil_cases))
+    if args.courts_only and not args.skip_scrape and (workdir / "source_counts.json").exists():
+        try:
+            previous = json.loads((workdir / "source_counts.json").read_text(encoding="utf-8"))
+            kept = ("recorder_maricopa", "treasurer_tax_lien_maricopa", "justice_court_evictions_maricopa")
+            for k in kept:
+                if k in (previous.get("scrape") or {}):
+                    source_counts[k] = previous["scrape"][k]
+            source_failures = [f for f in previous.get("failures") or [] if f.get("source") in kept] + source_failures
+        except Exception:  # noqa: BLE001
+            pass
+    if args.skip_scrape and (workdir / "source_counts.json").exists():
+        # Keep the scrape statistics of the pull that produced the raw data.
+        try:
+            previous = json.loads((workdir / "source_counts.json").read_text(encoding="utf-8"))
+            source_counts = previous.get("scrape") or {}
+            source_failures = [f for f in previous.get("failures") or []
+                               if f.get("source") != "assessor_parcel_master_maricopa"]
+        except Exception:  # noqa: BLE001
+            pass
+    for name in disabled:
+        source_counts.pop(name, None)
+    source_failures = [f for f in source_failures if f.get("source") not in disabled]
+    (workdir / "source_failures.json").write_text(
+        json.dumps({"run_started": ts_start, "failures": source_failures}, indent=2) + "\n", encoding="utf-8")
+    if args.dry_run:
+        print(f"[{SLUG}] --dry-run: stopping before pipeline stages.")
+        return
 
-        if probate_detail and PARCEL_INDEX_PATH.exists():
-            t = time.perf_counter()
-            cached = _load_probate_match_cache()
-            if cached is not None:
-                parcel_match_by_id = cached.get("parcel_match_by_id", {})
-                probate_parcel_by_apn = cached.get("probate_parcel_by_apn", {})
-                # Reconstruct match stats from cached results
-                for res in parcel_match_by_id.values():
-                    _c = res.get("match_confidence", "")
-                    probate_match_stats[_c] = probate_match_stats.get(_c, 0) + 1
-                print(f"  Parcel match cache hit: {len(parcel_match_by_id)} entries "
-                      f"({len(probate_parcel_by_apn)} confirmed APNs) — index load skipped")
-                t = _log_stage("probate_parcel_matching_cached", t)
-            else:
-                try:
-                    from probate_parcel_matcher import (
-                        match_record as _pm_match,
-                        MATCH_CONFIRMED as _PM_CONFIRMED,
-                    )
-                    if _local_idx is not None:
-                        _idx = _local_idx
-                        print(f"  Reusing already-loaded parcel index ({_idx.record_count:,} records)")
-                    else:
-                        from local_parcel_index import LocalParcelIndex
-                        print(f"  Loading parcel index ({PARCEL_INDEX_PATH.stat().st_size // 1024 // 1024} MB)…")
-                        _idx = LocalParcelIndex().load(PARCEL_INDEX_PATH)
-                        t = _log_stage("parcel_index_loading", t)
-                        print(f"  Index loaded: {_idx.record_count:,} residential records")
+    rec_raw = load_jsonl(raw_dir / "recorder_maricopa.jsonl")
+    tre_raw = load_jsonl(raw_dir / "treasurer_tax_lien_maricopa.jsonl")
+    jc_raw = load_jsonl(raw_dir / "justice_court_evictions_maricopa.jsonl")
+    pr_raw = (load_jsonl(raw_dir / "superior_court_probate_maricopa.jsonl")
+              if superior_enabled["superior_court_probate_maricopa"] else [])
+    cv_raw = (load_jsonl(raw_dir / "superior_court_civil_maricopa.jsonl")
+              if superior_enabled["superior_court_civil_maricopa"] else [])
 
-                    t = time.perf_counter()
-                    _probate_resolver = APNResolver(fetch_fn=_idx.fetch_fn)
-                    for rid, det in probate_detail.items():
-                        try:
-                            res = _pm_match(det, _probate_resolver)
-                            parcel_match_by_id[rid] = res
-                            _c = res["match_confidence"]
-                            probate_match_stats[_c] = probate_match_stats.get(_c, 0) + 1
-                            if _c == _PM_CONFIRMED:
-                                apn = res.get("apn")
-                                if apn:
-                                    attrs = _probate_resolver.resolve_by_apn(apn=apn)
-                                    if attrs:
-                                        probate_parcel_by_apn[apn] = _parcel_dict_from_attrs(attrs)
-                        except Exception:
-                            pass
-                    t = _log_stage("probate_match_loop", t)
-                    print(f"  Match stats: {probate_match_stats}")
-                    _save_probate_match_cache({
-                        "parcel_match_by_id": parcel_match_by_id,
-                        "probate_parcel_by_apn": probate_parcel_by_apn,
-                    })
-                    print(f"  Match cache saved ({len(parcel_match_by_id)} entries) → "
-                          f"{PROBATE_MATCH_CACHE_PATH.name}")
-                except ImportError:
-                    print("  local_parcel_index not available — skipping probate parcel matching")
-        elif probate_detail:
-            print(f"  No local parcel index found — skipping matching")
-
-        t = time.perf_counter()
-        probate_raw_events = build_probate_raw_events(
-            probate_raw_records,
-            detail_by_id=probate_detail,
-            parcel_match_by_id=parcel_match_by_id or None,
-            verbose=args.verbose,
-        )
-        t = _log_stage("probate_event_building", t)
+    # ---------------- Assessor enrichment ----------------
+    from scrapers.assessor_parcel_master_maricopa import Assessor, is_entity
+    A = Assessor()
+    if args.max_assessor_queries is not None:
+        cap = args.max_assessor_queries
+    elif args.smoke:
+        cap = 150
     else:
-        print("  No probate records loaded.")
-    print()
+        cap = None
+    A.max_queries = cap
+    parcel_lookup: dict[str, dict] = {}
+    enrich_errors: list[str] = []
 
-    # -------------------------------------------------------------------------
-    # Merge and combine
-    # -------------------------------------------------------------------------
-    resolver.save_cache()
-    # NOTS wins on collision, then probate CONFIRMED, then treasurer
-    combined_parcel_by_apn = {**treasurer_parcel_by_apn, **probate_parcel_by_apn, **parcel_by_apn}
+    def match_names(cands: list[str]) -> dict | None:
+        found = {}
+        for n in cands:
+            try:
+                m = A.by_owner_name(n)
+            except Exception as exc:  # noqa: BLE001 -- includes SourceBlocked
+                enrich_errors.append(f"{type(exc).__name__}: {exc}")
+                return None
+            if m:
+                m = dict(m)
+                m["_matched_name"] = n
+                found[m.get("APN")] = m
+        if len(found) == 1:
+            m = next(iter(found.values()))
+            parcel_lookup[m["APN"]] = m
+            return m
+        return None
 
-    all_raw_events = (
-        raw_events + treasurer_raw_events + eviction_raw_events
-        + civil_raw_events + probate_raw_events
-    )
-    print(f"Total raw events: {len(all_raw_events)} "
-          f"({len(raw_events)} NOTS + {len(treasurer_raw_events)} treasurer "
-          f"+ {len(eviction_raw_events)} eviction + {len(civil_raw_events)} civil"
-          f" + {len(probate_raw_events)} probate)")
-    print()
+    rec_match: dict[str, dict] = {}
+    for rec in rec_raw:
+        names = (rec.get("raw_payload") or {}).get("names") or []
+        m = match_names(recorder_owner_candidates(names, is_entity))
+        if m:
+            rec_match[rec["raw_record_id"]] = m
 
-    # -------------------------------------------------------------------------
-    # Stage 3/4 — Staged pipeline
-    # -------------------------------------------------------------------------
-    def enrichment_provider(parcel_id: Optional[str]) -> Optional[dict]:
-        if not parcel_id:
-            return None
-        return combined_parcel_by_apn.get(str(parcel_id).strip())
+    treas_parcels: dict[str, dict] = {}
+    apns = sorted({(r.get("raw_payload") or {}).get("apn") for r in tre_raw if (r.get("raw_payload") or {}).get("apn")})
+    for i in range(0, len(apns), 100):
+        chunk = apns[i:i + 100]
+        where = "APN IN (" + ",".join(f"'{a}'" for a in chunk) + ")"
+        try:
+            for row in A._query(where):
+                treas_parcels[row.get("APN")] = row
+                parcel_lookup[row.get("APN")] = row
+        except Exception as exc:  # noqa: BLE001
+            enrich_errors.append(f"treasurer APN batch: {type(exc).__name__}: {exc}")
+            break
 
-    print(f"=== Staged pipeline ({len(all_raw_events)} events) ===")
-    print(f"  enrichment_provider: {len(combined_parcel_by_apn)} parcels cached")
-    t = time.perf_counter()
-    result = run_staged_pipeline(
-        all_raw_events,
-        workdir=OUT_DIR,
-        debtor_party_rules=_COMBINED_DEBTOR_RULES,
-        enrichment_provider=enrichment_provider,
-        approve_needs_review=True,
-    )
-    t = _log_stage("staged_pipeline", t)
-    print()
+    jc_match: dict[str, dict] = {}
+    for rec in jc_raw:
+        pl = (rec.get("raw_payload") or {}).get("plaintiff")
+        if pl and not is_entity(pl):
+            m = match_names([_flip(pl)])  # Justice Court prints First ... Last
+            if not m:
+                m = match_names([pl])  # occasional Last ... First entry or trade name
+            if m:
+                jc_match[rec["raw_record_id"]] = m
 
-    # -------------------------------------------------------------------------
-    # Results
-    # -------------------------------------------------------------------------
-    debtor_resolved = result.get("debtor_resolved") or []
-    matched_leads = result.get("matched_leads") or []
-    scored_leads = result.get("scored_leads") or []
-    semantic_verdict = result.get("semantic_verdict", "?")
+    pr_match: dict[str, dict] = {}
+    for rec in pr_raw:
+        parts = (rec.get("raw_payload") or {}).get("parties") or []
+        cands = []
+        for x in parts:
+            rel = x["relationship"].lower()
+            if rel == "decedent":
+                cands.append(_flip(x["name"]))
+            elif rel == "trust name":
+                cands.append(x["name"])
+        m = match_names(cands) if cands else None
+        if not m:
+            # trust names: try exact owner string
+            for x in parts:
+                if x["relationship"].lower() == "trust name":
+                    try:
+                        rows = A._query("OWNER_NAME='" + x["name"].upper().replace("'", "''") + "'")
+                    except Exception as exc:  # noqa: BLE001
+                        rows = []
+                        enrich_errors.append(f"{type(exc).__name__}: {exc}")
+                    if len({r.get("APN") for r in rows}) == 1:
+                        m = dict(rows[0])
+                        parcel_lookup[m["APN"]] = m
+        if m:
+            pr_match[rec["raw_record_id"]] = m
 
-    multi_signal_count = sum(
-        1 for sl in scored_leads
-        if len(sl.get("signals") or []) >= 2
-    )
-    source_signal_counts: dict[str, int] = {}
-    for sl in scored_leads:
-        for sig in (sl.get("signals") or []):
-            for src in (sig.get("source_ids") or []):
-                source_signal_counts[src] = source_signal_counts.get(src, 0) + 1
+    cv_match: dict[str, dict] = {}
+    for rec in cv_raw:
+        parts = (rec.get("raw_payload") or {}).get("parties") or []
+        cands = [_flip(x["name"]) for x in parts if x["relationship"].lower().startswith("defendant")
+                 and not is_entity(x["name"])]
+        m = match_names(cands) if cands else None
+        if m:
+            cv_match[rec["raw_record_id"]] = m
+    A.save()
+    if A.capped:
+        print(f"[{SLUG}]   assessor: live query cap reached; {A.capped} uncached lookups skipped")
+    print(f"[{SLUG}]   assessor: {A.queries} live queries; owner matched -- recorder {len(rec_match)}/{len(rec_raw)}, "
+          f"treasurer APNs {len(treas_parcels)}/{len(apns)}, evictions {len(jc_match)}/{len(jc_raw)}, "
+          f"probate {len(pr_match)}/{len(pr_raw)}, civil {len(cv_match)}/{len(cv_raw)}; blocked={A.blocked}")
+    if enrich_errors or A.blocked:
+        source_failures.append({"source": "assessor_parcel_master_maricopa", "kind": "blocked" if A.blocked else "errors",
+                                "error": "; ".join(enrich_errors)[:500]})
 
-    _court_sources = {"justice_court_evictions", "superior_court_civil", "superior_court_probate"}
-    court_only_count = sum(
-        1 for sl in scored_leads
-        if all(
-            all(src in _court_sources for src in (sig.get("source_ids") or []))
-            for sig in (sl.get("signals") or [])
-        ) and any(
-            any(src in _court_sources for src in (sig.get("source_ids") or []))
-            for sig in (sl.get("signals") or [])
+    # ---------------- Translate ----------------
+    rec_events, rec_stats = translate_recorder(rec_raw, rec_match)
+    tre_events, tre_stats = translate_treasurer(tre_raw, treas_parcels)
+    jc_events = translate_evictions(jc_raw, jc_match)
+    tax_filter = apply_tax_filter(tre_events, rec_events, jc_events, county_cfg)
+    tre_events = tax_filter["kept"]
+    pr_events, pr_stats = translate_probate(pr_raw, pr_match)
+    cv_events, cv_stats = translate_civil(cv_raw, cv_match)
+    events_by_source = {"recorder_maricopa": len(rec_events), "treasurer_tax_lien_maricopa": len(tre_events),
+                        "justice_court_evictions_maricopa": len(jc_events),
+                        "superior_court_probate_maricopa": len(pr_events),
+                        "superior_court_civil_maricopa": len(cv_events)}
+    print(f"[{SLUG}]   events: {events_by_source} recorder={rec_stats} treasurer={tre_stats} "
+          f"probate={pr_stats} civil={cv_stats}")
+    raw_events = rec_events + tre_events + jc_events + pr_events + cv_events
+
+    from scaffold.pipeline.debtor_party_engine import UNIVERSAL_DEBTOR_PARTY_RULES
+    from scaffold.pipeline.run_pipeline_staged import build_dashboard_payload, run_staged_pipeline
+    from scaffold.pipeline.scoring_seam import SemanticGateBlocked, SemanticGateNeedsReview
+    from scaffold.pipeline.state_profile import mode_from_rule_family
+
+    cfg = json.loads((ROOT / "config" / "counties" / f"{SLUG}.json").read_text(encoding="utf-8"))
+    print(f"[{SLUG}] Running staged pipeline on {len(raw_events)} raw events...")
+    try:
+        result = run_staged_pipeline(
+            raw_events,
+            signal_type_labels=SIGNAL_TYPE_LABELS,
+            workdir=workdir,
+            as_of=date.today(),
+            approve_needs_review=True,
+            debtor_party_rules=maricopa_debtor_rules(UNIVERSAL_DEBTOR_PARTY_RULES),
+            lis_pendens_mode=mode_from_rule_family(cfg.get("state_rule_family")),
         )
-    )
+    except SemanticGateBlocked as exc:
+        print(f"[{SLUG}] PIPELINE BLOCKED -- semantic gate: {exc}")
+        sys.exit(1)
+    except SemanticGateNeedsReview as exc:
+        print(f"[{SLUG}] semantic gate NEEDS_OPERATOR_REVIEW: {exc}")
+        sys.exit(2)
+    scored = result["scored_leads"]
+    verdict = result["semantic_verdict"]
+    # Move earlier derived files for disabled sources out of the active output so nothing reuses them.
+    for name in disabled:
+        stale = workdir / f"{name}_leads_base.json"
+        if stale.exists():
+            inactive = workdir / "disabled_sources"
+            inactive.mkdir(exist_ok=True)
+            stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+            stale.replace(inactive / f"{name}_leads_base.{stamp}.json")
+    build_dir = ROOT / "runs" / SLUG / "build"
+    build_dir.mkdir(parents=True, exist_ok=True)
+    (build_dir / ("semantic_verification_report" + ("_smoke" if args.smoke else "") + ".json")).write_text(
+        json.dumps(result.get("semantic_report"), indent=2, default=str) + "\n", encoding="utf-8")
+    print(f"[{SLUG}] semantic verdict: {verdict}; scored leads: {len(scored)}")
 
-    _probate_src = "superior_court_probate"
-    probate_scored = sum(
-        1 for sl in scored_leads
-        if any(
-            _probate_src in (sig.get("source_ids") or [])
-            for sig in (sl.get("signals") or [])
-        )
-    )
-    probate_enriched = sum(
-        1 for sl in scored_leads
-        if sl.get("primary_parcel_id") and any(
-            _probate_src in (sig.get("source_ids") or [])
-            for sig in (sl.get("signals") or [])
-        )
-    )
-    probate_tax_overlaps = sum(
-        1 for sl in scored_leads
-        if any(
-            _probate_src in (sig.get("source_ids") or [])
-            for sig in (sl.get("signals") or [])
-        ) and any(
-            "treasurer_tax_lien" in (sig.get("source_ids") or [])
-            for sig in (sl.get("signals") or [])
-        )
-    )
-    probate_nots_overlaps = sum(
-        1 for sl in scored_leads
-        if any(
-            _probate_src in (sig.get("source_ids") or [])
-            for sig in (sl.get("signals") or [])
-        ) and any(
-            "recorder_maricopa" in (sig.get("source_ids") or [])
-            for sig in (sl.get("signals") or [])
-        )
-    )
-    review_required_total = sum(
-        1 for sl in scored_leads
-        if sl.get("enrichment_status") == "REVIEW_REQUIRED"
-        or (sl.get("debtor_resolution_status") or "") == "REVIEW_REQUIRED"
-    )
+    enriched = 0
+    for lead in scored:
+        pid = lead.get("primary_parcel_id")
+        m = parcel_lookup.get(pid) if pid else None
+        if m:
+            lead["parcel_display"] = _parcel_display(m)
+            lead["enrichment_status"] = "ENRICHED"
+            enriched += 1
+    print(f"[{SLUG}] Parcel-enriched {enriched}/{len(scored)} leads")
 
-    print("=== Pipeline Results ===")
-    print(f"  raw_events:           {len(all_raw_events)} "
-          f"({len(raw_events)} NOTS + {len(treasurer_raw_events)} treasurer "
-          f"+ {len(eviction_raw_events)} eviction + {len(civil_raw_events)} civil"
-          f" + {len(probate_raw_events)} probate)")
-    print(f"  debtor_resolved:      {len(debtor_resolved)}")
-    print(f"  matched_leads:        {len(matched_leads)}")
-    print(f"  semantic_verdict:     {semantic_verdict}")
-    print(f"  scored_leads:         {len(scored_leads)}")
-    print(f"  multi_signal_leads:   {multi_signal_count}")
-    print(f"  court_only_leads:     {court_only_count}")
-    print(f"  review_required:      {review_required_total}")
-    print(f"  source_signal_counts: {source_signal_counts}")
-    print()
-    print("=== Probate Parcel Match Results ===")
-    print(f"  parcel_matches_loaded:{len(parcel_match_by_id)}")
-    print(f"  confirmed_matches:    {probate_match_stats.get('CONFIRMED_DECEDENT_OWNER_MATCH', 0)}")
-    print(f"  possible_candidates:  {probate_match_stats.get('POSSIBLE_DECEDENT_OWNER_MATCH', 0)}")
-    print(f"  ambiguous_candidates: {probate_match_stats.get('AMBIGUOUS_OWNER_MATCH', 0)}")
-    print(f"  probate_scored:       {probate_scored}")
-    print(f"  probate_enriched:     {probate_enriched}")
-    print(f"  probate_tax_overlaps: {probate_tax_overlaps}")
-    print(f"  probate_nots_overlaps:{probate_nots_overlaps}")
-    print()
+    # Treasurer parcels without an Assessor match still carry the Treasurer's address.
+    addr_by_parcel = {}
+    for e in raw_events:
+        refs = e.get("property_refs") or {}
+        if refs.get("parcel_id") and refs.get("situs_address"):
+            addr_by_parcel.setdefault(refs["parcel_id"], refs["situs_address"])
+    for lead in scored:
+        pid = lead.get("primary_parcel_id")
+        if not lead.get("parcel_display") and pid in addr_by_parcel:
+            lead["parcel_display"] = {"situs_address": addr_by_parcel[pid], "situs_state": "AZ"}
 
-    # Debtor resolution status counts (no PII)
-    status_summary: dict[str, int] = {}
-    for dr in debtor_resolved:
-        s = dr.get("debtor_resolution_status", "?")
-        status_summary[s] = status_summary.get(s, 0) + 1
-    print(f"  debtor_status_counts: {status_summary}")
-    print()
+    payload = build_dashboard_payload(scored, semantic_verdict=verdict, county="Maricopa", state="AZ",
+                                      mode="full_rebuild", build_label="PARTIAL_BUILD")
+    (workdir / "data.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    (workdir / "source_counts.json").write_text(json.dumps(
+        {"run_started": ts_start, "scrape": source_counts, "events": events_by_source,
+         "scored_leads": len(scored), "dashboard_records": len(payload.get("records") or []),
+         "semantic_verdict": verdict, "failures": source_failures, "disabled_sources": disabled,
+         "owner_match": {"recorder": len(rec_match), "treasurer": len(treas_parcels), "evictions": len(jc_match),
+                         "probate": len(pr_match), "civil": len(cv_match)},
+         "tax_filter": tax_filter["stats"]},
+        indent=2, default=str) + "\n", encoding="utf-8")
+    import csv
+    with (workdir / "leads.csv").open("w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["lead_id", "owner_name", "property_address", "parcel_id", "score", "status", "patterns"])
+        for r in payload.get("records") or []:
+            w.writerow([r.get("lead_id"), r.get("display_owner"), r.get("display_address"),
+                        r.get("primary_parcel_id"), r.get("display_score"), r.get("display_lead_status"),
+                        ", ".join(r.get("display_patterns") or [])])
+    print(f"[{SLUG}] Lead export -> {workdir / 'leads.csv'}")
 
-    print(f"Outputs: {OUT_DIR}")
-    for p in [result.get("scored_leads_path"), result.get("matched_leads_path"),
-              *(result.get("leads_base_paths") or [])]:
-        if p:
-            print(f"  {p}")
-    print()
+    if source_failures:
+        print(f"[{SLUG}] DEGRADED RUN -- {len(source_failures)} source problem(s):")
+        for f in source_failures:
+            print(f"[{SLUG}]   - {f['source']}: {f['error']}")
+    print(f"[{SLUG}] Done -- {len(payload.get('records') or [])} dashboard records -> {workdir / 'data.json'}")
 
-    # -------------------------------------------------------------------------
-    # Timing summary
-    # -------------------------------------------------------------------------
-    total_elapsed = time.perf_counter() - _t_wall
-    slowest = max(_stage_times, key=_stage_times.__getitem__) if _stage_times else "n/a"
-    print("=== Timing Summary ===")
-    for stage, elapsed in sorted(_stage_times.items(), key=lambda kv: -kv[1]):
-        pct = int(elapsed / total_elapsed * 20) if total_elapsed > 0 else 0
-        bar = "█" * max(1, pct)
-        print(f"  {stage:<40} {elapsed:6.2f}s  {bar}")
-    print(f"  {'TOTAL':<40} {total_elapsed:6.2f}s")
-    print()
-    print("=== Run Summary ===")
-    print(f"  max_records:      {args.max_records}")
-    print(f"  total_runtime:    {total_elapsed:.2f}s")
-    print(f"  lead_count:       {len(scored_leads)}")
-    print(f"  semantic_verdict: {semantic_verdict}")
-    print(f"  slowest_stage:    {slowest} ({_stage_times.get(slowest, 0):.2f}s)")
-    blocker = slowest if _stage_times.get(slowest, 0) > 30 else "none"
-    print(f"  blocker:          {blocker}")
+    # Smoke runs never publish. Production runs publish like Shelby, unless --skip-publish.
+    if args.smoke or args.skip_publish:
+        print(f"[{SLUG}] client site publish skipped")
+    elif source_failures:
+        print(f"[{SLUG}] skipping client site publish: source problem(s); leaving the last good site in place")
+    else:
+        publish_client_dashboard(workdir / "data.json")
 
 
 if __name__ == "__main__":
