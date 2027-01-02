@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T06:32:44Z",
+  "generated_at": "2027-01-02T06:27:32Z",
   "build_label": "PARTIAL_BUILD",
   "mode": "incremental",
   "county": "Richland",
@@ -20,11 +20,11 @@
   "attribute_counts": {
     "absentee": 1501,
     "entity_owned": 495,
-    "free_and_clear": 429,
-    "high_equity": 1050,
-    "long_term_owned": 857,
-    "out_of_state": 211,
-    "senior_owner": 70,
+    "free_and_clear": 444,
+    "high_equity": 1051,
+    "long_term_owned": 884,
+    "out_of_state": 210,
+    "senior_owner": 73,
     "vacant": 6
   },
   "stack_depth_distribution": {
@@ -35,12 +35,12 @@
   "score_tier_distribution": {
     "Archive": 18,
     "Low": 77,
-    "Strong": 584,
-    "Workable": 2267
+    "Strong": 596,
+    "Workable": 2255
   },
   "deal_path_distribution": {
     "messy_title": 73,
-    "partial_interest": 119,
+    "partial_interest": 118,
     "sub_to": 6,
     "wholesale": 2946
   },
@@ -3629,7 +3629,7 @@
     },
     {
       "lead_id": "lead_parcel_R02606-01-06",
-      "scored_lead_id": "scored_ab014d1e9382bea2",
+      "scored_lead_id": "scored_aedc448ca07e49d3",
       "primary_parcel_id": "R02606-01-06",
       "display_address": "11 WHETSTONE CREEK CT, IRMO, SC",
       "display_address_street": "11 WHETSTONE CREEK CT",
@@ -3638,7 +3638,7 @@
       "display_address_zip": "29063",
       "display_owner": "CLAUDE SANDERS MOBLEY",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 58,
+      "display_score": 60,
       "display_tier": "Workable",
       "display_patterns": [
         "estate"
@@ -3653,18 +3653,12 @@
         "letters_testamentary"
       ],
       "display_attributes": [
-        "long_term_owned"
+        "high_equity"
       ],
       "display_deal_paths": [
-        "partial_interest",
         "wholesale"
       ],
       "display_deal_path_details": [
-        {
-          "path": "partial_interest",
-          "confidence": "high",
-          "rationale": "Estate pattern paired with intra-family transfer or long-held parcel; multiple heirs likely."
-        },
         {
           "path": "wholesale",
           "confidence": "moderate",
@@ -3674,16 +3668,16 @@
       "display_title_complexity_tier": "None",
       "display_lead_status": "APPROVED_FOR_DASHBOARD",
       "display_assessed_value": 237000.0,
-      "display_last_sale_price": 238969.0,
-      "display_last_sale_date": "2004-11-05",
+      "display_last_sale_price": 5.0,
+      "display_last_sale_date": "2026-11-16",
       "display_year_built": 2004,
       "display_is_absentee_owner": false,
       "display_is_out_of_state_owner": false,
       "display_owner_mailing_address": "11 WHETSTONE CREEK CT",
       "display_owner_mailing_city": "IRMO",
       "display_owner_mailing_state": "SC",
-      "display_owner_mailing_zip": "290630000",
-      "display_owner_mailing": "11 WHETSTONE CREEK CT, IRMO, SC 29063-0000",
+      "display_owner_mailing_zip": "290637848",
+      "display_owner_mailing": "11 WHETSTONE CREEK CT, IRMO, SC 29063-7848",
       "display_years_tax_delinquent": null,
       "display_match_confidence": 0,
       "stack_depth": 1,
@@ -3694,7 +3688,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 3
+          "delta": 5
         }
       ],
       "evidence_ids": [],
@@ -5400,7 +5394,7 @@
       "primary_source_urls": [
         "https://www.thecolumbiastar.com/articles/notice-to-creditors-of-estates-915/"
       ],
-      "display_recency_bucket": "Active"
+      "display_recency_bucket": "Aged"
     },
     {
       "lead_id": "lead_parcel_R03407-06-63",
@@ -13275,7 +13269,7 @@
     },
     {
       "lead_id": "lead_parcel_R06081-02-51",
-      "scored_lead_id": "scored_b8dbc90fb577a754",
+      "scored_lead_id": "scored_e47e8e784c07e7ce",
       "primary_parcel_id": "R06081-02-51",
       "display_address": "623 OLD MANOR RD, COLUMBIA, SC",
       "display_address_street": "623 OLD MANOR RD",
@@ -13284,7 +13278,7 @@
       "display_address_zip": "29210",
       "display_owner": "WRIGHT BRITTANY R",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 55,
+      "display_score": 58,
       "display_tier": "Workable",
       "display_patterns": [
         "tax"
@@ -13298,7 +13292,9 @@
       "display_doc_types": [
         "tax_foreclosure_notice"
       ],
-      "display_attributes": [],
+      "display_attributes": [
+        "long_term_owned"
+      ],
       "display_deal_paths": [
         "wholesale"
       ],
@@ -13329,6 +13325,10 @@
         {
           "factor": "base_TAX_FORECLOSURE_NOTICE",
           "delta": 55
+        },
+        {
+          "factor": "attribute_bonus",
+          "delta": 3
         }
       ],
       "evidence_ids": [],
@@ -13483,7 +13483,7 @@
     },
     {
       "lead_id": "lead_parcel_R06081-04-50",
-      "scored_lead_id": "scored_4dfd8ca42044031c",
+      "scored_lead_id": "scored_391b826a046d0b8c",
       "primary_parcel_id": "R06081-04-50",
       "display_address": "608 OLD MANOR RD, COLUMBIA, SC",
       "display_address_street": "608 OLD MANOR RD",
@@ -13492,7 +13492,7 @@
       "display_address_zip": "29210",
       "display_owner": "NEZAR PROPERTIES LLC",
       "display_owner_type": "ENTITY",
-      "display_score": 60,
+      "display_score": 63,
       "display_tier": "Workable",
       "display_patterns": [
         "tax"
@@ -13508,7 +13508,8 @@
       ],
       "display_attributes": [
         "absentee",
-        "entity_owned"
+        "entity_owned",
+        "long_term_owned"
       ],
       "display_deal_paths": [
         "wholesale"
@@ -13543,7 +13544,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 5
+          "delta": 8
         }
       ],
       "evidence_ids": [],
@@ -19142,7 +19143,7 @@
     },
     {
       "lead_id": "lead_parcel_R07403-06-02",
-      "scored_lead_id": "scored_a586e397e18ed0e2",
+      "scored_lead_id": "scored_018597f3e39b2fb6",
       "primary_parcel_id": "R07403-06-02",
       "display_address": "2515 LINDA ST, COLUMBIA, SC",
       "display_address_street": "2515 LINDA ST",
@@ -19151,7 +19152,7 @@
       "display_address_zip": "29210",
       "display_owner": "CK ACQUISITIONS LLC",
       "display_owner_type": "ENTITY",
-      "display_score": 60,
+      "display_score": 63,
       "display_tier": "Workable",
       "display_patterns": [
         "tax"
@@ -19167,7 +19168,8 @@
       ],
       "display_attributes": [
         "absentee",
-        "entity_owned"
+        "entity_owned",
+        "long_term_owned"
       ],
       "display_deal_paths": [
         "wholesale"
@@ -19202,7 +19204,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 5
+          "delta": 8
         }
       ],
       "evidence_ids": [],
@@ -21654,7 +21656,7 @@
     },
     {
       "lead_id": "lead_parcel_R07502-05-08",
-      "scored_lead_id": "scored_40a42b49b7a22860",
+      "scored_lead_id": "scored_64fef70d6a12d4c7",
       "primary_parcel_id": "R07502-05-08",
       "display_address": "NX1879 CUNNINGHAM RD SC, SC",
       "display_address_street": "NX1879 CUNNINGHAM RD SC",
@@ -21663,7 +21665,7 @@
       "display_address_zip": "",
       "display_owner": "SECRETARY OF VETERANS AFFAIR",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 65,
+      "display_score": 67,
       "display_tier": "Strong",
       "display_patterns": [
         "tax"
@@ -21680,7 +21682,9 @@
       "display_attributes": [
         "absentee",
         "entity_owned",
-        "high_equity"
+        "free_and_clear",
+        "high_equity",
+        "long_term_owned"
       ],
       "display_deal_paths": [
         "wholesale"
@@ -21715,7 +21719,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 10
+          "delta": 12
         }
       ],
       "evidence_ids": [],
@@ -35741,7 +35745,7 @@
     },
     {
       "lead_id": "lead_parcel_R09314-05-03",
-      "scored_lead_id": "scored_e961ad408253b287",
+      "scored_lead_id": "scored_cb9b279887372cb7",
       "primary_parcel_id": "R09314-05-03",
       "display_address": "620 DELVERTON RD, COLUMBIA, SC",
       "display_address_street": "620 DELVERTON RD",
@@ -35750,8 +35754,8 @@
       "display_address_zip": "29203",
       "display_owner": "CREACH BETTY E",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 67,
-      "display_tier": "Strong",
+      "display_score": 63,
+      "display_tier": "Workable",
       "display_patterns": [
         "tax"
       ],
@@ -35766,10 +35770,7 @@
       ],
       "display_attributes": [
         "absentee",
-        "free_and_clear",
-        "high_equity",
-        "long_term_owned",
-        "out_of_state"
+        "high_equity"
       ],
       "display_deal_paths": [
         "wholesale"
@@ -35784,16 +35785,16 @@
       "display_title_complexity_tier": "None",
       "display_lead_status": "APPROVED_FOR_DASHBOARD",
       "display_assessed_value": 187400.0,
-      "display_last_sale_price": 72000.0,
-      "display_last_sale_date": "1996-09-17",
+      "display_last_sale_price": 5.0,
+      "display_last_sale_date": "2026-11-24",
       "display_year_built": 1963,
       "display_is_absentee_owner": true,
-      "display_is_out_of_state_owner": true,
-      "display_owner_mailing_address": "PO BOX 512",
-      "display_owner_mailing_city": "PERRYSBURG",
-      "display_owner_mailing_state": "OH",
-      "display_owner_mailing_zip": "435510000",
-      "display_owner_mailing": "PO BOX 512, PERRYSBURG, OH 43551-0000",
+      "display_is_out_of_state_owner": false,
+      "display_owner_mailing_address": "1710 CAROUSEL CIR",
+      "display_owner_mailing_city": "COLUMBIA",
+      "display_owner_mailing_state": "SC",
+      "display_owner_mailing_zip": "292036306",
+      "display_owner_mailing": "1710 CAROUSEL CIR, COLUMBIA, SC 29203-6306",
       "display_years_tax_delinquent": null,
       "display_match_confidence": 0,
       "stack_depth": 1,
@@ -35804,7 +35805,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 12
+          "delta": 8
         }
       ],
       "evidence_ids": [],
@@ -36266,7 +36267,7 @@
     },
     {
       "lead_id": "lead_parcel_R09403-03-04",
-      "scored_lead_id": "scored_c1330640361475be",
+      "scored_lead_id": "scored_05ef360a7b8ff205",
       "primary_parcel_id": "R09403-03-04",
       "display_address": "2315 SARA MATTHEWS RD, COLUMBIA, SC",
       "display_address_street": "2315 SARA MATTHEWS RD",
@@ -36275,7 +36276,7 @@
       "display_address_zip": "29203",
       "display_owner": "RIVERSTONE PROPERTIES LLC",
       "display_owner_type": "ENTITY",
-      "display_score": 60,
+      "display_score": 63,
       "display_tier": "Workable",
       "display_patterns": [
         "tax"
@@ -36291,7 +36292,8 @@
       ],
       "display_attributes": [
         "absentee",
-        "entity_owned"
+        "entity_owned",
+        "long_term_owned"
       ],
       "display_deal_paths": [
         "wholesale"
@@ -36326,7 +36328,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 5
+          "delta": 8
         }
       ],
       "evidence_ids": [],
@@ -40551,7 +40553,9 @@
       "display_attributes": [
         "absentee",
         "entity_owned",
+        "free_and_clear",
         "high_equity",
+        "long_term_owned",
         "out_of_state"
       ],
       "display_deal_paths": [
@@ -43171,7 +43175,7 @@
     },
     {
       "lead_id": "lead_parcel_R09707-05-17",
-      "scored_lead_id": "scored_a21a2502c07d5981",
+      "scored_lead_id": "scored_6d8469b7e75a0747",
       "primary_parcel_id": "R09707-05-17",
       "display_address": "15 PLOVER CT, COLUMBIA, SC",
       "display_address_street": "15 PLOVER CT",
@@ -43180,8 +43184,8 @@
       "display_address_zip": "29203",
       "display_owner": "SMITH ASHLEY",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 63,
-      "display_tier": "Workable",
+      "display_score": 67,
+      "display_tier": "Strong",
       "display_patterns": [
         "tax"
       ],
@@ -43196,7 +43200,9 @@
       ],
       "display_attributes": [
         "absentee",
-        "high_equity"
+        "free_and_clear",
+        "high_equity",
+        "long_term_owned"
       ],
       "display_deal_paths": [
         "wholesale"
@@ -43231,7 +43237,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 8
+          "delta": 12
         }
       ],
       "evidence_ids": [],
@@ -43386,7 +43392,7 @@
     },
     {
       "lead_id": "lead_parcel_R09710-01-04",
-      "scored_lead_id": "scored_0ad42cb4e8fd5183",
+      "scored_lead_id": "scored_9f47fbc5fff2ced5",
       "primary_parcel_id": "R09710-01-04",
       "display_address": "7 AVOCET CT, COLUMBIA, SC",
       "display_address_street": "7 AVOCET CT",
@@ -43395,8 +43401,8 @@
       "display_address_zip": "29203",
       "display_owner": "DIXON LAMONICA",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 63,
-      "display_tier": "Workable",
+      "display_score": 67,
+      "display_tier": "Strong",
       "display_patterns": [
         "tax"
       ],
@@ -43411,7 +43417,9 @@
       ],
       "display_attributes": [
         "absentee",
-        "high_equity"
+        "free_and_clear",
+        "high_equity",
+        "long_term_owned"
       ],
       "display_deal_paths": [
         "wholesale"
@@ -43446,7 +43454,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 8
+          "delta": 12
         }
       ],
       "evidence_ids": [],
@@ -44790,7 +44798,7 @@
     },
     {
       "lead_id": "lead_parcel_R10100-01-12",
-      "scored_lead_id": "scored_f829961ec77dc6bd",
+      "scored_lead_id": "scored_0072d30995614063",
       "primary_parcel_id": "R10100-01-12",
       "display_address": "8391 WINNSBORO RD, BLYTHEWOOD, SC",
       "display_address_street": "8391 WINNSBORO RD",
@@ -44799,7 +44807,7 @@
       "display_address_zip": "29016",
       "display_owner": "SOUTH CAROLINA OPERATING ROO",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 60,
+      "display_score": 63,
       "display_tier": "Workable",
       "display_patterns": [
         "tax"
@@ -44815,7 +44823,8 @@
       ],
       "display_attributes": [
         "absentee",
-        "entity_owned"
+        "entity_owned",
+        "long_term_owned"
       ],
       "display_deal_paths": [
         "wholesale"
@@ -44850,7 +44859,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 5
+          "delta": 8
         }
       ],
       "evidence_ids": [],
@@ -46561,7 +46570,7 @@
     },
     {
       "lead_id": "lead_parcel_R11203-03-07",
-      "scored_lead_id": "scored_95e4afa02b6ae1c4",
+      "scored_lead_id": "scored_3f2956281008e58c",
       "primary_parcel_id": "R11203-03-07",
       "display_address": "1220 HAMRICK ST, COLUMBIA, SC",
       "display_address_street": "1220 HAMRICK ST",
@@ -46570,8 +46579,8 @@
       "display_address_zip": "29201",
       "display_owner": "SCHUMPERT DANNY RAY",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 63,
-      "display_tier": "Workable",
+      "display_score": 67,
+      "display_tier": "Strong",
       "display_patterns": [
         "tax"
       ],
@@ -46586,7 +46595,9 @@
       ],
       "display_attributes": [
         "absentee",
-        "high_equity"
+        "free_and_clear",
+        "high_equity",
+        "long_term_owned"
       ],
       "display_deal_paths": [
         "wholesale"
@@ -46621,7 +46632,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 8
+          "delta": 12
         }
       ],
       "evidence_ids": [],
@@ -59121,7 +59132,7 @@
     },
     {
       "lead_id": "lead_parcel_R11513-07-17",
-      "scored_lead_id": "scored_76c71fb0a9cebb55",
+      "scored_lead_id": "scored_ad8b64e40d05856d",
       "primary_parcel_id": "R11513-07-17",
       "display_address": "2610 SAINT PHILLIPS ST, COLUMBIA, SC",
       "display_address_street": "2610 SAINT PHILLIPS ST",
@@ -59130,8 +59141,8 @@
       "display_address_zip": "29204",
       "display_owner": "CARSWELL ROBERT & DEMETRIA",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 63,
-      "display_tier": "Workable",
+      "display_score": 67,
+      "display_tier": "Strong",
       "display_patterns": [
         "tax"
       ],
@@ -59146,7 +59157,9 @@
       ],
       "display_attributes": [
         "absentee",
-        "high_equity"
+        "free_and_clear",
+        "high_equity",
+        "long_term_owned"
       ],
       "display_deal_paths": [
         "wholesale"
@@ -59181,7 +59194,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 8
+          "delta": 12
         }
       ],
       "evidence_ids": [],
@@ -64419,7 +64432,7 @@
     },
     {
       "lead_id": "lead_parcel_R11609-10-07",
-      "scored_lead_id": "scored_971f498e35285375",
+      "scored_lead_id": "scored_5d0e6c877c5bd256",
       "primary_parcel_id": "R11609-10-07",
       "display_address": "1935 ENGLISH AVE, COLUMBIA, SC",
       "display_address_street": "1935 ENGLISH AVE",
@@ -64428,7 +64441,7 @@
       "display_address_zip": "29204",
       "display_owner": "MARATHON INVESTMENT ESTATES",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 65,
+      "display_score": 67,
       "display_tier": "Strong",
       "display_patterns": [
         "tax"
@@ -64445,7 +64458,9 @@
       "display_attributes": [
         "absentee",
         "entity_owned",
-        "high_equity"
+        "free_and_clear",
+        "high_equity",
+        "long_term_owned"
       ],
       "display_deal_paths": [
         "wholesale"
@@ -64480,7 +64495,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 10
+          "delta": 12
         }
       ],
       "evidence_ids": [],
@@ -66084,7 +66099,7 @@
     },
     {
       "lead_id": "lead_parcel_R11701-08-14",
-      "scored_lead_id": "scored_31a1616200bab1fc",
+      "scored_lead_id": "scored_c21b9a1e557cc380",
       "primary_parcel_id": "R11701-08-14",
       "display_address": "1102 STANDISH ST, COLUMBIA, SC",
       "display_address_street": "1102 STANDISH ST",
@@ -66093,8 +66108,8 @@
       "display_address_zip": "29203",
       "display_owner": "SMITH FRANCIS C JR",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 63,
-      "display_tier": "Workable",
+      "display_score": 67,
+      "display_tier": "Strong",
       "display_patterns": [
         "tax"
       ],
@@ -66109,7 +66124,9 @@
       ],
       "display_attributes": [
         "absentee",
-        "high_equity"
+        "free_and_clear",
+        "high_equity",
+        "long_term_owned"
       ],
       "display_deal_paths": [
         "wholesale"
@@ -66144,7 +66161,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 8
+          "delta": 12
         }
       ],
       "evidence_ids": [],
@@ -76694,7 +76711,7 @@
     },
     {
       "lead_id": "lead_parcel_R12008-05-10",
-      "scored_lead_id": "scored_71570f433f4cde8b",
+      "scored_lead_id": "scored_4a4588317b16153a",
       "primary_parcel_id": "R12008-05-10",
       "display_address": "338 NELSON RD, COLUMBIA, SC",
       "display_address_street": "338 NELSON RD",
@@ -76703,7 +76720,7 @@
       "display_address_zip": "29203",
       "display_owner": "DKD PROPERTIES LLC",
       "display_owner_type": "ENTITY",
-      "display_score": 60,
+      "display_score": 63,
       "display_tier": "Workable",
       "display_patterns": [
         "tax"
@@ -76719,7 +76736,8 @@
       ],
       "display_attributes": [
         "absentee",
-        "entity_owned"
+        "entity_owned",
+        "long_term_owned"
       ],
       "display_deal_paths": [
         "wholesale"
@@ -76754,7 +76772,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 5
+          "delta": 8
         }
       ],
       "evidence_ids": [],
@@ -86914,7 +86932,7 @@
     },
     {
       "lead_id": "lead_parcel_R13902-01-05",
-      "scored_lead_id": "scored_25c5b9374144795a",
+      "scored_lead_id": "scored_471195eb6792ca74",
       "primary_parcel_id": "R13902-01-05",
       "display_address": "E/S SHIRLEY ST SC, SC",
       "display_address_street": "E/S SHIRLEY ST SC",
@@ -86923,8 +86941,8 @@
       "display_address_zip": "",
       "display_owner": "J & A ESTATES LLC",
       "display_owner_type": "ENTITY",
-      "display_score": 62,
-      "display_tier": "Workable",
+      "display_score": 65,
+      "display_tier": "Strong",
       "display_patterns": [
         "tax"
       ],
@@ -86940,6 +86958,7 @@
       "display_attributes": [
         "absentee",
         "entity_owned",
+        "long_term_owned",
         "out_of_state"
       ],
       "display_deal_paths": [
@@ -86975,7 +86994,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 7
+          "delta": 10
         }
       ],
       "evidence_ids": [],
@@ -94703,7 +94722,7 @@
     },
     {
       "lead_id": "lead_parcel_R14211-01-03",
-      "scored_lead_id": "scored_a558cce2daabaeb8",
+      "scored_lead_id": "scored_531ec2274b94f321",
       "primary_parcel_id": "R14211-01-03",
       "display_address": "163 REDWOOD CT, COLUMBIA, SC",
       "display_address_street": "163 REDWOOD CT",
@@ -94712,8 +94731,8 @@
       "display_address_zip": "29223",
       "display_owner": "WILSON BERNARD",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 60,
-      "display_tier": "Workable",
+      "display_score": 66,
+      "display_tier": "Strong",
       "display_patterns": [
         "tax"
       ],
@@ -94727,7 +94746,9 @@
         "tax_foreclosure_notice"
       ],
       "display_attributes": [
-        "high_equity"
+        "free_and_clear",
+        "high_equity",
+        "long_term_owned"
       ],
       "display_deal_paths": [
         "wholesale"
@@ -94762,7 +94783,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 5
+          "delta": 11
         }
       ],
       "evidence_ids": [],
@@ -95661,7 +95682,7 @@
     },
     {
       "lead_id": "lead_parcel_R14215-14-10",
-      "scored_lead_id": "scored_34e16c7126a81ae7",
+      "scored_lead_id": "scored_c96d57ebaea10036",
       "primary_parcel_id": "R14215-14-10",
       "display_address": "3543 HUMPHREY DR, COLUMBIA, SC",
       "display_address_street": "3543 HUMPHREY DR",
@@ -95670,8 +95691,8 @@
       "display_address_zip": "29223",
       "display_owner": "HARO ROMUALDO & EVERARDO",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 63,
-      "display_tier": "Workable",
+      "display_score": 67,
+      "display_tier": "Strong",
       "display_patterns": [
         "tax"
       ],
@@ -95686,7 +95707,9 @@
       ],
       "display_attributes": [
         "absentee",
-        "high_equity"
+        "free_and_clear",
+        "high_equity",
+        "long_term_owned"
       ],
       "display_deal_paths": [
         "wholesale"
@@ -95721,7 +95744,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 8
+          "delta": 12
         }
       ],
       "evidence_ids": [],
@@ -95808,7 +95831,7 @@
     },
     {
       "lead_id": "lead_parcel_R14216-10-01",
-      "scored_lead_id": "scored_8288ef61b070257f",
+      "scored_lead_id": "scored_ecac9d1c7a4f2827",
       "primary_parcel_id": "R14216-10-01",
       "display_address": "7130 NANCY AVE, COLUMBIA, SC",
       "display_address_street": "7130 NANCY AVE",
@@ -95817,7 +95840,7 @@
       "display_address_zip": "29223",
       "display_owner": "WEST MICHAEL J JR",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 58,
+      "display_score": 61,
       "display_tier": "Workable",
       "display_patterns": [
         "tax"
@@ -95832,7 +95855,8 @@
         "tax_foreclosure_notice"
       ],
       "display_attributes": [
-        "absentee"
+        "absentee",
+        "long_term_owned"
       ],
       "display_deal_paths": [
         "wholesale"
@@ -95867,7 +95891,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 3
+          "delta": 6
         }
       ],
       "evidence_ids": [],
@@ -97196,7 +97220,9 @@
       "display_attributes": [
         "absentee",
         "entity_owned",
+        "free_and_clear",
         "high_equity",
+        "long_term_owned",
         "out_of_state"
       ],
       "display_deal_paths": [
@@ -98181,7 +98207,7 @@
     },
     {
       "lead_id": "lead_parcel_R14403-01-10",
-      "scored_lead_id": "scored_14ae0b338df5bb4e",
+      "scored_lead_id": "scored_2beb44ced109f232",
       "primary_parcel_id": "R14403-01-10",
       "display_address": "8001 WILSON BLVD, COLUMBIA, SC",
       "display_address_street": "8001 WILSON BLVD",
@@ -98190,7 +98216,7 @@
       "display_address_zip": "29203",
       "display_owner": "CORBITT DARRYL L",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 58,
+      "display_score": 61,
       "display_tier": "Workable",
       "display_patterns": [
         "tax"
@@ -98205,7 +98231,8 @@
         "tax_foreclosure_notice"
       ],
       "display_attributes": [
-        "absentee"
+        "absentee",
+        "long_term_owned"
       ],
       "display_deal_paths": [
         "wholesale"
@@ -98240,7 +98267,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 3
+          "delta": 6
         }
       ],
       "evidence_ids": [],
@@ -106400,7 +106427,7 @@
     },
     {
       "lead_id": "lead_parcel_R16461-01-07",
-      "scored_lead_id": "scored_3342bc352da3b0e5",
+      "scored_lead_id": "scored_606143b492f2873b",
       "primary_parcel_id": "R16461-01-07",
       "display_address": "120 COURTYARD HOMES DR, COLUMBIA, SC",
       "display_address_street": "120 COURTYARD HOMES DR",
@@ -106409,8 +106436,8 @@
       "display_address_zip": "29209",
       "display_owner": "BURGESS AUBRE",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 60,
-      "display_tier": "Workable",
+      "display_score": 66,
+      "display_tier": "Strong",
       "display_patterns": [
         "tax"
       ],
@@ -106424,7 +106451,9 @@
         "tax_foreclosure_notice"
       ],
       "display_attributes": [
-        "high_equity"
+        "free_and_clear",
+        "high_equity",
+        "long_term_owned"
       ],
       "display_deal_paths": [
         "wholesale"
@@ -106459,7 +106488,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 5
+          "delta": 11
         }
       ],
       "evidence_ids": [],
@@ -123625,7 +123654,7 @@
     },
     {
       "lead_id": "lead_parcel_R17600-02-04",
-      "scored_lead_id": "scored_1314db05f685fe86",
+      "scored_lead_id": "scored_2589741c9fbe894f",
       "primary_parcel_id": "R17600-02-04",
       "display_address": "E/S FARROW RD, BLYTHEWOOD, SC",
       "display_address_street": "E/S FARROW RD",
@@ -123634,8 +123663,8 @@
       "display_address_zip": "29016",
       "display_owner": "WALKER DIEDRA",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 63,
-      "display_tier": "Workable",
+      "display_score": 67,
+      "display_tier": "Strong",
       "display_patterns": [
         "tax"
       ],
@@ -123650,7 +123679,9 @@
       ],
       "display_attributes": [
         "absentee",
-        "high_equity"
+        "free_and_clear",
+        "high_equity",
+        "long_term_owned"
       ],
       "display_deal_paths": [
         "wholesale"
@@ -123685,7 +123716,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 8
+          "delta": 12
         }
       ],
       "evidence_ids": [],
@@ -124213,7 +124244,7 @@
     },
     {
       "lead_id": "lead_parcel_R17706-01-02",
-      "scored_lead_id": "scored_2bfdbc3cdf3dce91",
+      "scored_lead_id": "scored_605effb6cf062a06",
       "primary_parcel_id": "R17706-01-02",
       "display_address": "124 BENT OAK TRL, BLYTHEWOOD, SC",
       "display_address_street": "124 BENT OAK TRL",
@@ -124222,7 +124253,7 @@
       "display_address_zip": "29016",
       "display_owner": "VINSON KIMBERLY",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 55,
+      "display_score": 58,
       "display_tier": "Workable",
       "display_patterns": [
         "tax"
@@ -124236,7 +124267,9 @@
       "display_doc_types": [
         "tax_foreclosure_notice"
       ],
-      "display_attributes": [],
+      "display_attributes": [
+        "long_term_owned"
+      ],
       "display_deal_paths": [
         "wholesale"
       ],
@@ -124267,6 +124300,10 @@
         {
           "factor": "base_TAX_FORECLOSURE_NOTICE",
           "delta": 55
+        },
+        {
+          "factor": "attribute_bonus",
+          "delta": 3
         }
       ],
       "evidence_ids": [],
@@ -129508,7 +129545,7 @@
     },
     {
       "lead_id": "lead_parcel_R19701-04-08",
-      "scored_lead_id": "scored_c31605d9103cb7a5",
+      "scored_lead_id": "scored_db67620830c57377",
       "primary_parcel_id": "R19701-04-08",
       "display_address": "1809 FAIRLAMB AVE, COLUMBIA, SC",
       "display_address_street": "1809 FAIRLAMB AVE",
@@ -129517,7 +129554,7 @@
       "display_address_zip": "29223",
       "display_owner": "HAMMONDS RONNIE S & TYOSHA J",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 55,
+      "display_score": 58,
       "display_tier": "Workable",
       "display_patterns": [
         "tax"
@@ -129531,7 +129568,9 @@
       "display_doc_types": [
         "tax_foreclosure_notice"
       ],
-      "display_attributes": [],
+      "display_attributes": [
+        "long_term_owned"
+      ],
       "display_deal_paths": [
         "wholesale"
       ],
@@ -129562,6 +129601,10 @@
         {
           "factor": "base_TAX_FORECLOSURE_NOTICE",
           "delta": 55
+        },
+        {
+          "factor": "attribute_bonus",
+          "delta": 3
         }
       ],
       "evidence_ids": [],
@@ -131187,7 +131230,7 @@
     },
     {
       "lead_id": "lead_parcel_R19813-01-13",
-      "scored_lead_id": "scored_5fd8631b6fbb69b5",
+      "scored_lead_id": "scored_a52b6696890287ad",
       "primary_parcel_id": "R19813-01-13",
       "display_address": "200 TAVERN FARE RD, COLUMBIA, SC",
       "display_address_street": "200 TAVERN FARE RD",
@@ -131196,7 +131239,7 @@
       "display_address_zip": "29223",
       "display_owner": "MARK LEWIS POMEROY",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 61,
+      "display_score": 64,
       "display_tier": "Workable",
       "display_patterns": [
         "estate"
@@ -131212,7 +131255,8 @@
       ],
       "display_attributes": [
         "absentee",
-        "long_term_owned"
+        "long_term_owned",
+        "senior_owner"
       ],
       "display_deal_paths": [
         "partial_interest",
@@ -131253,7 +131297,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 6
+          "delta": 9
         }
       ],
       "evidence_ids": [],
@@ -148234,7 +148278,7 @@
     },
     {
       "lead_id": "lead_parcel_R22014-06-20",
-      "scored_lead_id": "scored_ebcd6a528746f640",
+      "scored_lead_id": "scored_e3bf9a52e5612382",
       "primary_parcel_id": "R22014-06-20",
       "display_address": "229 GUSTY LN, HOPKINS, SC",
       "display_address_street": "229 GUSTY LN",
@@ -148243,8 +148287,8 @@
       "display_address_zip": "29061",
       "display_owner": "POWELL RUSSELL L",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 63,
-      "display_tier": "Workable",
+      "display_score": 67,
+      "display_tier": "Strong",
       "display_patterns": [
         "tax"
       ],
@@ -148259,7 +148303,9 @@
       ],
       "display_attributes": [
         "absentee",
-        "high_equity"
+        "free_and_clear",
+        "high_equity",
+        "long_term_owned"
       ],
       "display_deal_paths": [
         "wholesale"
@@ -148294,7 +148340,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 8
+          "delta": 12
         }
       ],
       "evidence_ids": [],
@@ -153109,7 +153155,7 @@
     },
     {
       "lead_id": "lead_parcel_R23103-09-14",
-      "scored_lead_id": "scored_ec74dc8d47c920b4",
+      "scored_lead_id": "scored_a2343f36d70cd0be",
       "primary_parcel_id": "R23103-09-14",
       "display_address": "37 BARONY PLACE CIR, COLUMBIA, SC",
       "display_address_street": "37 BARONY PLACE CIR",
@@ -153118,7 +153164,7 @@
       "display_address_zip": "29229",
       "display_owner": "FRANCES LENORA NELSON BLANDING",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 61,
+      "display_score": 64,
       "display_tier": "Workable",
       "display_patterns": [
         "estate"
@@ -153134,7 +153180,8 @@
       ],
       "display_attributes": [
         "absentee",
-        "long_term_owned"
+        "long_term_owned",
+        "senior_owner"
       ],
       "display_deal_paths": [
         "partial_interest",
@@ -153175,7 +153222,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 6
+          "delta": 9
         }
       ],
       "evidence_ids": [],
@@ -154317,7 +154364,7 @@
     },
     {
       "lead_id": "lead_parcel_R23114-03-11",
-      "scored_lead_id": "scored_3ddc9b5b156b09cf",
+      "scored_lead_id": "scored_f4b41043d858ed09",
       "primary_parcel_id": "R23114-03-11",
       "display_address": "124 BELLE GROVE CIR, COLUMBIA, SC",
       "display_address_street": "124 BELLE GROVE CIR",
@@ -154326,7 +154373,7 @@
       "display_address_zip": "29229",
       "display_owner": "GEORGE WILLHOITE",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 58,
+      "display_score": 61,
       "display_tier": "Workable",
       "display_patterns": [
         "estate"
@@ -154341,7 +154388,8 @@
         "letters_testamentary"
       ],
       "display_attributes": [
-        "long_term_owned"
+        "long_term_owned",
+        "senior_owner"
       ],
       "display_deal_paths": [
         "partial_interest",
@@ -154382,7 +154430,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 3
+          "delta": 6
         }
       ],
       "evidence_ids": [],
@@ -168492,7 +168540,7 @@
     },
     {
       "lead_id": "lead_parcel_R26107-07-04",
-      "scored_lead_id": "scored_2ce9d10d8fc27875",
+      "scored_lead_id": "scored_6d0cab8217bf1bf7",
       "primary_parcel_id": "R26107-07-04",
       "display_address": "516 BOWMAN AVE, ELGIN, SC",
       "display_address_street": "516 BOWMAN AVE",
@@ -168501,7 +168549,7 @@
       "display_address_zip": "29045",
       "display_owner": "EEE INVESTMENTS LLC",
       "display_owner_type": "ENTITY",
-      "display_score": 60,
+      "display_score": 63,
       "display_tier": "Workable",
       "display_patterns": [
         "tax"
@@ -168517,7 +168565,8 @@
       ],
       "display_attributes": [
         "absentee",
-        "entity_owned"
+        "entity_owned",
+        "long_term_owned"
       ],
       "display_deal_paths": [
         "wholesale"
@@ -168552,7 +168601,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 5
+          "delta": 8
         }
       ],
       "evidence_ids": [],
@@ -174529,7 +174578,7 @@
     },
     {
       "lead_id": "lead_parcel_R30200-04-46",
-      "scored_lead_id": "scored_402c257cbf79104a",
+      "scored_lead_id": "scored_0b1178aa8a361aec",
       "primary_parcel_id": "R30200-04-46",
       "display_address": "500 GOODWIN WAY, GADSDEN, SC",
       "display_address_street": "500 GOODWIN WAY",
@@ -174538,8 +174587,8 @@
       "display_address_zip": "29052",
       "display_owner": "NANCE KENNETH GRAY",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 63,
-      "display_tier": "Workable",
+      "display_score": 67,
+      "display_tier": "Strong",
       "display_patterns": [
         "tax"
       ],
@@ -174554,7 +174603,9 @@
       ],
       "display_attributes": [
         "absentee",
-        "high_equity"
+        "free_and_clear",
+        "high_equity",
+        "long_term_owned"
       ],
       "display_deal_paths": [
         "wholesale"
@@ -174589,7 +174640,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 8
+          "delta": 12
         }
       ],
       "evidence_ids": [],
@@ -179314,7 +179365,7 @@
     },
     {
       "lead_id": "lead_parcel_R32600-03-33",
-      "scored_lead_id": "scored_75327347a8d07631",
+      "scored_lead_id": "scored_aaf0a4f28c4e4a7b",
       "primary_parcel_id": "R32600-03-33",
       "display_address": "1029 OLD ISAAC RD, EASTOVER, SC",
       "display_address_street": "1029 OLD ISAAC RD",
@@ -179323,7 +179374,7 @@
       "display_address_zip": "29044",
       "display_owner": "RIVERSTONE PROPERTIES LLC",
       "display_owner_type": "ENTITY",
-      "display_score": 60,
+      "display_score": 63,
       "display_tier": "Workable",
       "display_patterns": [
         "tax"
@@ -179339,7 +179390,8 @@
       ],
       "display_attributes": [
         "absentee",
-        "entity_owned"
+        "entity_owned",
+        "long_term_owned"
       ],
       "display_deal_paths": [
         "wholesale"
@@ -179374,7 +179426,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 5
+          "delta": 8
         }
       ],
       "evidence_ids": [],
@@ -179978,7 +180030,7 @@
     },
     {
       "lead_id": "lead_parcel_R33100-01-18",
-      "scored_lead_id": "scored_d9dc8763a75cafff",
+      "scored_lead_id": "scored_b626eb0e853f38dc",
       "primary_parcel_id": "R33100-01-18",
       "display_address": "W/S TOMS CREEK RD SC, SC",
       "display_address_street": "W/S TOMS CREEK RD SC",
@@ -179987,8 +180039,8 @@
       "display_address_zip": "",
       "display_owner": "JONES DAVID L",
       "display_owner_type": "INDIVIDUAL",
-      "display_score": 63,
-      "display_tier": "Workable",
+      "display_score": 67,
+      "display_tier": "Strong",
       "display_patterns": [
         "tax"
       ],
@@ -180003,7 +180055,9 @@
       ],
       "display_attributes": [
         "absentee",
-        "high_equity"
+        "free_and_clear",
+        "high_equity",
+        "long_term_owned"
       ],
       "display_deal_paths": [
         "wholesale"
@@ -180038,7 +180092,7 @@
         },
         {
           "factor": "attribute_bonus",
-          "delta": 8
+          "delta": 12
         }
       ],
       "evidence_ids": [],
@@ -215188,7 +215242,7 @@
     }
   ],
   "recency_distribution": {
-    "Active": 2415,
-    "Aged": 531
+    "Active": 2414,
+    "Aged": 532
   }
 }
